@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dh8i0ghcedhh8"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_5ilrp"]
+[ext_resource type="Texture2D" uid="uid://b0m4o60sxsujd" path="res://resources/card_art/028_dimension_rift.png" id="1_6c0gr"]
+
+[resource]
+script = ExtResource("1_5ilrp")
+card_name = "Dimension Rift"
+card_id = "028"
+description = "Dimension Rift bends reality to your will. Sing: Return a card from your discard pile to your hand."
+card_type = 1
+hp = 40
+attack = 21
+defense = 20
+energy_cost = 1
+card_art = ExtResource("1_6c0gr")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "028"

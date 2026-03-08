@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://mdoeuawie81i"]
+
+[ext_resource type="Script" uid="uid://bpyen6j0totjb" path="res://scripts/checkout_counter_3d.gd" id="1_checkout_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter"]
+size = Vector3(2.6, 0.9, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_counter"]
+size = Vector3(2.6, 0.9, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape_detector"]
+size = Vector3(2.8, 1.2, 1.1)
+
+[node name="CheckoutCounter3D" type="Node3D" unique_id=1478679974]
+script = ExtResource("1_checkout_script")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=352233053]
+
+[node name="Mesh" type="MeshInstance3D" parent="Body" unique_id=1914204572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_counter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body" unique_id=33643654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape_counter")
+
+[node name="CheckoutDetector" type="Area3D" parent="." unique_id=835022372]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CheckoutDetector" unique_id=1485322098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape_detector")
+
+[node name="TypeLabel" type="Label3D" parent="." unique_id=419272948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+pixel_size = 0.01
+billboard = 1
+text = "Checkout"
+font_size = 20
+
+[node name="CardTray" type="Node3D" parent="." unique_id=743846345]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.053469, -0.2)
+
+[node name="WaitPoint" type="Node3D" parent="." unique_id=432685926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)

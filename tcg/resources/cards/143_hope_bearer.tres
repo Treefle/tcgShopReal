@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://csnbu78xiljsq"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ctjbv"]
+[ext_resource type="Texture2D" uid="uid://vobgs1cpn4vy" path="res://resources/card_art/143_hope_bearer.png" id="1_wjfuj"]
+
+[resource]
+script = ExtResource("1_ctjbv")
+card_name = "Hope Bearer"
+card_id = "143"
+description = "Hope Bearer strikes with overwhelming force. Sing: Create a 1/1 token."
+rarity = 1
+hp = 68
+attack = 36
+defense = 25
+energy_cost = 2
+card_art = ExtResource("1_wjfuj")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "143"

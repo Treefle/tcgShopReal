@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" path="res://resources/card_art/009_wind_spirit.png" id="1_a1t27"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Wind Spirit"
+card_id = "009"
+description = "A swift spirit that rides the wind. Can evade most attacks."
+hp = 60
+attack = 50
+defense = 20
+energy_cost = 2
+card_art = ExtResource("1_a1t27")
+background_color = Color(0.9, 1, 1, 1)
+frame_color = Color(0.5, 0.8, 0.9, 1)
+set_number = "009"

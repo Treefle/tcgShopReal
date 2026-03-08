@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b76m77xdmqy2n"]
+
+[ext_resource type="Texture2D" uid="uid://26y7a3lj4frf" path="res://resources/card_art/141_frostbolt.png" id="1_k7wlp"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_m1foj"]
+
+[resource]
+script = ExtResource("1_m1foj")
+card_name = "Frostbolt"
+card_id = "141"
+description = "The power of Frostbolt cannot be denied. Sing: Reduce cost of your next spell by 1."
+card_type = 1
+hp = 41
+attack = 23
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_k7wlp")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "141"

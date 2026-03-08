@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cy05jx6pr6ix3"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1pjwe"]
+[ext_resource type="Texture2D" uid="uid://dyjapoildy808" path="res://resources/card_art/021_sapphire_seeker.png" id="1_ppryx"]
+
+[resource]
+script = ExtResource("1_1pjwe")
+card_name = "Sapphire Seeker"
+card_id = "021"
+description = "This light being commands great strength."
+rarity = 3
+hp = 91
+attack = 72
+defense = 59
+energy_cost = 4
+card_art = ExtResource("1_ppryx")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "021"
+is_foil = true

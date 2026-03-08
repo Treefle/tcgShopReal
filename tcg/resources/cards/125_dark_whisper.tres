@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bn7cj6hfrpcol"]
+
+[ext_resource type="Texture2D" uid="uid://d6uvgtolut2j" path="res://resources/card_art/125_dark_whisper.png" id="1_6xd0m"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kc43c"]
+
+[resource]
+script = ExtResource("1_kc43c")
+card_name = "Dark Whisper"
+card_id = "125"
+description = "A mighty wind warrior with ancient powers. Sing: A character gains 2 defense."
+rarity = 1
+hp = 56
+attack = 43
+defense = 27
+energy_cost = 2
+card_art = ExtResource("1_6xd0m")
+background_color = Color(0.7, 0.9, 1, 1)
+frame_color = Color(0.49, 0.63, 0.7, 1)
+set_name = "Generated Set"
+set_number = "125"

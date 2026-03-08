@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dr4w5wbkam04d"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_0wajd"]
+[ext_resource type="Texture2D" uid="uid://ch6lrfa2s04k6" path="res://resources/card_art/150_rewind.png" id="1_8tmea"]
+
+[resource]
+script = ExtResource("1_0wajd")
+card_name = "Rewind"
+card_id = "150"
+description = "Rewind reshapes the battlefield."
+card_type = 1
+rarity = 2
+hp = 77
+attack = 48
+defense = 39
+energy_cost = 3
+card_art = ExtResource("1_8tmea")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "150"

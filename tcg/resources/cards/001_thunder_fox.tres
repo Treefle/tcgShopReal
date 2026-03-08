@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ps3a4enuhvv6"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://pi82etsb7j52" path="res://resources/card_art/001_thunder_fox.png" id="1_vknts"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Thunder Fox"
+card_id = "001"
+description = "A swift fox with lightning powers. When it attacks, it can paralyze the opponent."
+hp = 80
+attack = 45
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_vknts")
+background_color = Color(1, 0.95, 0.8, 1)
+frame_color = Color(1, 0.843, 0, 1)
+price = 5

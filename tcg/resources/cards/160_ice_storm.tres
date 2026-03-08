@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://gaytwsnx0ui"]
+
+[ext_resource type="Texture2D" uid="uid://ded6r7jicqyg0" path="res://resources/card_art/160_ice_storm.png" id="1_du2wt"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_sl3ib"]
+
+[resource]
+script = ExtResource("1_sl3ib")
+card_name = "Ice Storm"
+card_id = "160"
+description = "Ice Storm reshapes the battlefield. Quest: Deal 1 damage whenever opponent plays a spell."
+card_type = 1
+hp = 44
+attack = 19
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_du2wt")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "160"

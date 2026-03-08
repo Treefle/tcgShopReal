@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ygq4ph1cgok8"]
+
+[ext_resource type="Texture2D" uid="uid://cphg45k1fn2x5" path="res://resources/card_art/167_amulet_of_protection.png" id="1_6w0vq"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_hmcw0"]
+
+[resource]
+script = ExtResource("1_hmcw0")
+card_name = "Amulet of Protection"
+card_id = "167"
+description = "Wield Amulet of Protection to triumph."
+card_type = 2
+rarity = 3
+hp = 99
+attack = 67
+defense = 52
+energy_cost = 4
+card_art = ExtResource("1_6w0vq")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "167"
+is_foil = true

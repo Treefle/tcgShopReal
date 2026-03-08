@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://k4poft54kicq"]
+
+[ext_resource type="Texture2D" uid="uid://c0tvp1wb78o7c" path="res://resources/card_art/051_flame_torch.png" id="1_3sdka"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_uqh38"]
+
+[resource]
+script = ExtResource("1_uqh38")
+card_name = "Flame Torch"
+card_id = "051"
+description = "Equip Flame Torch for power. Sing: Deal 3 damage to opponent."
+card_type = 2
+rarity = 2
+hp = 78
+attack = 49
+defense = 48
+energy_cost = 3
+card_art = ExtResource("1_3sdka")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "051"

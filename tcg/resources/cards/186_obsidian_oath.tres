@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://debrosemtc1"]
+
+[ext_resource type="Texture2D" uid="uid://tvb6shfbjima" path="res://resources/card_art/186_obsidian_oath.png" id="1_f7h3o"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_v85jj"]
+
+[resource]
+script = ExtResource("1_v85jj")
+card_name = "Obsidian Oath"
+card_id = "186"
+description = "Obsidian Oath brings arcane power to the battle. Quest: Deal 1 damage whenever opponent plays a spell."
+hp = 41
+attack = 18
+defense = 14
+energy_cost = 1
+card_art = ExtResource("1_f7h3o")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "186"

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://d3ps0t1u6e8ja"]
+
+[ext_resource type="Script" path="res://scripts/customer_3d.gd" id="1_customer_script"]
+[ext_resource type="Script" path="res://scripts/credit_card_3d.gd" id="1_credit_card_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_customer"]
+height = 1.4
+radius = 0.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_customer"]
+height = 1.4
+radius = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_card"]
+size = Vector3(0.15, 0.1, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_card"]
+size = Vector3(0.15, 0.1, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_card"]
+albedo_color = Color(1, 0.817, 0, 1)
+metallic = 0.5
+
+[node name="Customer3D" type="CharacterBody3D"]
+script = ExtResource("1_customer_script")
+collision_layer = 16
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape_customer")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_customer")
+position = Vector3(0, 0.7, 0)
+
+[node name="StatusLabel" type="Label3D" parent="."]
+position = Vector3(0, 1.9, 0)
+text = ""
+font_size = 18
+pixel_size = 0.01
+billboard = 1
+
+[node name="PriceLabel" type="Label3D" parent="."]
+position = Vector3(0, 1.4, 0)
+text = "$0"
+font_size = 16
+pixel_size = 0.01
+billboard = 1
+
+[node name="CardHold" type="Node3D" parent="."]
+position = Vector3(0, 1.2, -0.5)
+
+[node name="CreditCardArea" type="Area3D" parent="."]
+script = ExtResource("1_credit_card_script")
+position = Vector3(0.5, 1.0, -0.3)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CreditCardArea"]
+shape = SubResource("BoxShape3D_card")
+
+[node name="CreditCardMesh" type="MeshInstance3D" parent="CreditCardArea"]
+mesh = SubResource("BoxMesh_card")
+material_override = SubResource("StandardMaterial3D_card")
+

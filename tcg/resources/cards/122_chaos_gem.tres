@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dgapvyh55fymv"]
+
+[ext_resource type="Texture2D" uid="uid://ccsdjm01hb8t4" path="res://resources/card_art/122_chaos_gem.png" id="1_01h7c"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ntxer"]
+
+[resource]
+script = ExtResource("1_ntxer")
+card_name = "Chaos Gem"
+card_id = "122"
+description = "Wield Chaos Gem to triumph. Sing: Create a 1/1 token."
+card_type = 2
+hp = 42
+attack = 27
+defense = 13
+energy_cost = 1
+card_art = ExtResource("1_01h7c")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "122"

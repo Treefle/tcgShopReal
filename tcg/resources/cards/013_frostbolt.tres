@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2i2inrtei1ai"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_2g2tr"]
+[ext_resource type="Texture2D" uid="uid://cngg1gcm4dvho" path="res://resources/card_art/013_frostbolt.png" id="1_jtci8"]
+
+[resource]
+script = ExtResource("1_2g2tr")
+card_name = "Frostbolt"
+card_id = "013"
+description = "Unleash Frostbolt on your enemies. Cannot be targeted by opponent's spells."
+card_type = 1
+rarity = 2
+hp = 77
+attack = 49
+defense = 48
+energy_cost = 3
+card_art = ExtResource("1_jtci8")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "013"

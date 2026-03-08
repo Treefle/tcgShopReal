@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ds2bwrq458dci"]
+
+[ext_resource type="Texture2D" uid="uid://cvvm42he20py7" path="res://resources/card_art/029_monk_fists.png" id="1_vlt3x"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xflbe"]
+
+[resource]
+script = ExtResource("1_xflbe")
+card_name = "Monk Fists"
+card_id = "029"
+description = "Monk Fists amplifies your magic. At end of turn: Draw a card if you have less than 3 cards."
+card_type = 2
+rarity = 2
+hp = 79
+attack = 53
+defense = 47
+energy_cost = 3
+card_art = ExtResource("1_vlt3x")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "029"

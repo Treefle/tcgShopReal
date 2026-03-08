@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2vxbwtvsupuu"]
+
+[ext_resource type="Texture2D" uid="uid://cgku0p1jb8juc" path="res://resources/card_art/080_amulet_of_protection.png" id="1_bb167"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_nemrd"]
+
+[resource]
+script = ExtResource("1_nemrd")
+card_name = "Amulet of Protection"
+card_id = "080"
+description = "Wield Amulet of Protection to triumph. Quest: Deal 1 damage whenever opponent plays a spell."
+card_type = 2
+hp = 50
+attack = 25
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_bb167")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "080"

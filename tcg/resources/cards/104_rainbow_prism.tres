@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dyubnir3cqhb7"]
+
+[ext_resource type="Texture2D" uid="uid://be1winmtjnhms" path="res://resources/card_art/104_rainbow_prism.png" id="1_3p3g3"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_15lhi"]
+
+[resource]
+script = ExtResource("1_15lhi")
+card_name = "Rainbow Prism"
+card_id = "104"
+description = "Rainbow Prism protects the bearer. Sing: Give a character +1/+1 until end of turn."
+card_type = 3
+rarity = 3
+hp = 100
+attack = 67
+defense = 57
+energy_cost = 4
+card_art = ExtResource("1_3p3g3")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "104"
+is_foil = true

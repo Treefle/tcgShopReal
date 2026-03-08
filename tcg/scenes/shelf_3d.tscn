@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://bpocmt372630i"]
+
+[ext_resource type="Script" path="res://scripts/shelf_3d.gd" id="1_shelf_script"]
+[ext_resource type="Script" path="res://scripts/shelf_slot_3d.gd" id="2_slot_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(2.0, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+size = Vector3(2.0, 2.0, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+size = Vector3(0.08, 2.0, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape_slot"]
+size = Vector3(0.2, 0.32, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape_detector"]
+size = Vector3(2.0, 2.1, 0.7)
+
+[node name="Shelf3D" type="Node3D"]
+script = ExtResource("1_shelf_script")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_back")
+position = Vector3(0, 1.0, -0.25)
+
+[node name="SideLeft" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_side")
+position = Vector3(-0.96, 1.0, 0.0)
+
+[node name="SideRight" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_side")
+position = Vector3(0.96, 1.0, 0.0)
+
+[node name="BoardBottom" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_board")
+position = Vector3(0, 0.35, 0.0)
+
+[node name="BoardMiddle" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_board")
+position = Vector3(0, 1.0, 0.0)
+
+[node name="BoardTop" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_board")
+position = Vector3(0, 1.65, 0.0)
+
+[node name="SummaryLabel" type="Label3D" parent="."]
+position = Vector3(1.35, 1.1, 0.25)
+billboard = 1
+text = ""
+font_size = 20
+pixel_size = 0.012
+visible = false
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="ShelfDetector" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+position = Vector3(0, 1.0, 0.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShelfDetector"]
+shape = SubResource("BoxShape_detector")
+
+[node name="SlotA1" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.75, 0.45, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotA1"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotA1"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotA2" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.25, 0.45, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotA2"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotA2"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotA3" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.25, 0.45, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotA3"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotA3"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotA4" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.75, 0.45, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotA4"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotA4"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotB1" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.75, 1.05, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotB1"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotB1"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotB2" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.25, 1.05, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotB2"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotB2"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotB3" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.25, 1.05, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotB3"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotB3"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotB4" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.75, 1.05, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotB4"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotB4"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotC1" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.75, 1.65, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotC1"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotC1"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotC2" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(-0.25, 1.65, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotC2"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotC2"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotC3" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.25, 1.65, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotC3"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotC3"]
+shape = SubResource("BoxShape_slot")
+
+[node name="SlotC4" type="Area3D" parent="."]
+script = ExtResource("2_slot_script")
+position = Vector3(0.75, 1.65, 0.2)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CardAnchor" type="Node3D" parent="SlotC4"]
+position = Vector3(0, 0.18, 0.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlotC4"]
+shape = SubResource("BoxShape_slot")

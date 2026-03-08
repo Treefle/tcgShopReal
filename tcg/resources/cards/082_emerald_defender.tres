@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bbx1h86f6lsqb"]
+
+[ext_resource type="Texture2D" uid="uid://25j73upgu6fr" path="res://resources/card_art/082_emerald_defender.png" id="1_qn5s4"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_qyj45"]
+
+[resource]
+script = ExtResource("1_qyj45")
+card_name = "Emerald Defender"
+card_id = "082"
+description = "A mighty arcane warrior with ancient powers. Sing: Put a counter on this card."
+hp = 43
+attack = 21
+defense = 16
+energy_cost = 1
+card_art = ExtResource("1_qn5s4")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "082"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://djibxr1chfqdp"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_a4mk4"]
+[ext_resource type="Texture2D" uid="uid://c76ixjhha74vh" path="res://resources/card_art/130_phantom_rogue.png" id="1_l33gs"]
+
+[resource]
+script = ExtResource("1_a4mk4")
+card_name = "Phantom Rogue"
+card_id = "130"
+description = "This nature being commands great strength. Sing: Draw a card if you control a character."
+rarity = 2
+hp = 73
+attack = 58
+defense = 38
+energy_cost = 3
+card_art = ExtResource("1_l33gs")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "130"

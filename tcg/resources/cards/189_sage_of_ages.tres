@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cu6ohyq5e7bes"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_aptir"]
+[ext_resource type="Texture2D" uid="uid://bc45uhliypjfb" path="res://resources/card_art/189_sage_of_ages.png" id="1_doaia"]
+
+[resource]
+script = ExtResource("1_aptir")
+card_name = "Sage of Ages"
+card_id = "189"
+description = "This shadow being commands great strength."
+hp = 50
+attack = 25
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_doaia")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "189"

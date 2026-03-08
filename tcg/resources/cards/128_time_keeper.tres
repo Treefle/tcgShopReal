@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bll4efejl06x"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_nqc36"]
+[ext_resource type="Texture2D" uid="uid://dgwh2cjn3okto" path="res://resources/card_art/128_time_keeper.png" id="1_ouoog"]
+
+[resource]
+script = ExtResource("1_nqc36")
+card_name = "Time Keeper"
+card_id = "128"
+description = "Time Keeper brings earth power to the battle. At end of turn: Draw a card if you have less than 3 cards."
+rarity = 2
+hp = 80
+attack = 49
+defense = 46
+energy_cost = 3
+card_art = ExtResource("1_ouoog")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "128"

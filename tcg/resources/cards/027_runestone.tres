@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://fxpy7ojl5v7q"]
+
+[ext_resource type="Texture2D" uid="uid://c8kerj778ulg5" path="res://resources/card_art/027_runestone.png" id="1_5ub6n"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xqxx5"]
+
+[resource]
+script = ExtResource("1_xqxx5")
+card_name = "Runestone"
+card_id = "027"
+description = "Wield Runestone to triumph. Sing: Gain 1 life."
+card_type = 2
+hp = 37
+attack = 18
+defense = 23
+energy_cost = 1
+card_art = ExtResource("1_5ub6n")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "027"

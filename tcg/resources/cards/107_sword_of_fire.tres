@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dsgoi8ej1627g"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_016d2"]
+[ext_resource type="Texture2D" uid="uid://d02xo5cygen8h" path="res://resources/card_art/107_sword_of_fire.png" id="1_f3w1r"]
+
+[resource]
+script = ExtResource("1_016d2")
+card_name = "Sword of Fire"
+card_id = "107"
+description = "Sword of Fire amplifies your magic. Sing: Put a counter on this card."
+card_type = 2
+rarity = 2
+hp = 74
+attack = 48
+defense = 44
+energy_cost = 3
+card_art = ExtResource("1_f3w1r")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "107"

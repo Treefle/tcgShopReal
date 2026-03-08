@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://brb5b4ngt5lii"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_dcx2x"]
+[ext_resource type="Texture2D" uid="uid://cr2e2ieo5o8l" path="res://resources/card_art/172_frostbolt.png" id="1_sh7uu"]
+
+[resource]
+script = ExtResource("1_dcx2x")
+card_name = "Frostbolt"
+card_id = "172"
+description = "Frostbolt reshapes the battlefield. Whenever an opponent's character enters: Deal 2 damage to it."
+card_type = 1
+rarity = 1
+hp = 62
+attack = 43
+defense = 24
+energy_cost = 2
+card_art = ExtResource("1_sh7uu")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "172"

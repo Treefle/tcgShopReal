@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bdccdja8h5c6k"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_66p4s"]
+[ext_resource type="Texture2D" uid="uid://dkicyeslhi6in" path="res://resources/card_art/169_death_mark.png" id="1_mmvdv"]
+
+[resource]
+script = ExtResource("1_66p4s")
+card_name = "Death Mark"
+card_id = "169"
+description = "Cast Death Mark to gain the advantage. Quest: Deal 3 damage whenever opponent plays a spell."
+card_type = 1
+rarity = 2
+hp = 71
+attack = 51
+defense = 44
+energy_cost = 3
+card_art = ExtResource("1_mmvdv")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "169"

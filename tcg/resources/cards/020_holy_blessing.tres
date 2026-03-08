@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cwe1ud1hbjlsn"]
+
+[ext_resource type="Texture2D" uid="uid://ctu07h32awhgn" path="res://resources/card_art/020_holy_blessing.png" id="1_2l01m"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_yyp24"]
+
+[resource]
+script = ExtResource("1_yyp24")
+card_name = "Holy Blessing"
+card_id = "020"
+description = "Holy Blessing reshapes the battlefield. Sing: Draw a card if you control a character."
+card_type = 1
+hp = 36
+attack = 20
+defense = 12
+energy_cost = 1
+card_art = ExtResource("1_2l01m")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "020"

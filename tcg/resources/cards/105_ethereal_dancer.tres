@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dcvn3u8l24116"]
+
+[ext_resource type="Texture2D" uid="uid://ctx3xxn7fjkjj" path="res://resources/card_art/105_ethereal_dancer.png" id="1_4ixjk"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_iu1on"]
+
+[resource]
+script = ExtResource("1_iu1on")
+card_name = "Ethereal Dancer"
+card_id = "105"
+description = "Ethereal Dancer brings earth power to the battle. Sing: Gain 4 life."
+rarity = 3
+hp = 97
+attack = 65
+defense = 58
+energy_cost = 4
+card_art = ExtResource("1_4ixjk")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "105"
+is_foil = true

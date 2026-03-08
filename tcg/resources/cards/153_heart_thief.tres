@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dsr8rad5lskfq"]
+
+[ext_resource type="Texture2D" uid="uid://cad5bveqeal3j" path="res://resources/card_art/153_heart_thief.png" id="1_e8qar"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ee6sb"]
+
+[resource]
+script = ExtResource("1_ee6sb")
+card_name = "Heart Thief"
+card_id = "153"
+description = "Heart Thief brings cosmic power to the battle. Sing: Deal 3 damage to opponent."
+rarity = 2
+hp = 71
+attack = 52
+defense = 45
+energy_cost = 3
+card_art = ExtResource("1_e8qar")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "153"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dkghnnkskurku"]
+
+[ext_resource type="Texture2D" uid="uid://cwdnaebcnim01" path="res://resources/card_art/163_chaos_energy.png" id="1_at5b6"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_djnr4"]
+
+[resource]
+script = ExtResource("1_djnr4")
+card_name = "Chaos Energy"
+card_id = "163"
+description = "Chaos Energy amplifies your magic. Sing: Gain 1 life."
+card_type = 3
+hp = 42
+attack = 25
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_at5b6")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "163"

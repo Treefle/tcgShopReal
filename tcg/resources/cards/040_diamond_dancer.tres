@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ciw7gkeievetf"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_mow7y"]
+[ext_resource type="Texture2D" uid="uid://e80onubh4df6" path="res://resources/card_art/040_diamond_dancer.png" id="1_yy81c"]
+
+[resource]
+script = ExtResource("1_mow7y")
+card_name = "Diamond Dancer"
+card_id = "040"
+description = "Diamond Dancer strikes with overwhelming force. Sing: Return a card from your discard pile to your hand."
+hp = 48
+attack = 27
+defense = 21
+energy_cost = 1
+card_art = ExtResource("1_yy81c")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "040"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2ojx2ra6fk7x"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_cguut"]
+[ext_resource type="Texture2D" uid="uid://bcahbyb3iwalk" path="res://resources/card_art/091_diamond_dancer.png" id="1_jetos"]
+
+[resource]
+script = ExtResource("1_cguut")
+card_name = "Diamond Dancer"
+card_id = "091"
+description = "Diamond Dancer, guardian of the Western Seas. Cannot be targeted by opponent's spells."
+rarity = 1
+hp = 62
+attack = 36
+defense = 33
+energy_cost = 2
+card_art = ExtResource("1_jetos")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "091"

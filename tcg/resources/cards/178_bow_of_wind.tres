@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dm2tf4o2xgavw"]
+
+[ext_resource type="Texture2D" uid="uid://dqjlo2q43u57x" path="res://resources/card_art/178_bow_of_wind.png" id="1_1wcm4"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_h3iq4"]
+
+[resource]
+script = ExtResource("1_h3iq4")
+card_name = "Bow of Wind"
+card_id = "178"
+description = "Wield Bow of Wind to triumph. Sing: Put a counter on this card."
+card_type = 2
+rarity = 3
+hp = 93
+attack = 63
+defense = 57
+energy_cost = 4
+card_art = ExtResource("1_1wcm4")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "178"
+is_foil = true

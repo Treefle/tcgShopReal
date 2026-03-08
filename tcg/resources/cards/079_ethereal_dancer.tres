@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://303n58oiu5md"]
+
+[ext_resource type="Texture2D" uid="uid://bqcvmttegdrpj" path="res://resources/card_art/079_ethereal_dancer.png" id="1_dhk8y"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_k23fh"]
+
+[resource]
+script = ExtResource("1_k23fh")
+card_name = "Ethereal Dancer"
+card_id = "079"
+description = "Ethereal Dancer, guardian of the Void. At end of turn: Draw a card if you have less than 3 cards."
+hp = 46
+attack = 21
+defense = 17
+energy_cost = 1
+card_art = ExtResource("1_dhk8y")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "079"

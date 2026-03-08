@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cx7ak4lino1s2"]
+
+[ext_resource type="Texture2D" uid="uid://ci6mkgn625g3t" path="res://resources/card_art/039_pure_mirror.png" id="1_tgwj4"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_uihxs"]
+
+[resource]
+script = ExtResource("1_uihxs")
+card_name = "Pure Mirror"
+card_id = "039"
+description = "A mighty lightning warrior with ancient powers. Whenever an opponent's character enters: Deal 1 damage to it."
+hp = 37
+attack = 26
+defense = 13
+energy_cost = 1
+card_art = ExtResource("1_tgwj4")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "039"

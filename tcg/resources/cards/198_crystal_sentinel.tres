@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cbfcgqapho0h2"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_326nf"]
+[ext_resource type="Texture2D" uid="uid://b0xgefxbpda5a" path="res://resources/card_art/198_crystal_sentinel.png" id="1_cqqmo"]
+
+[resource]
+script = ExtResource("1_326nf")
+card_name = "Crystal Sentinel"
+card_id = "198"
+description = "Crystal Sentinel, guardian of the Western Seas. Sing: A character gains 1 defense."
+hp = 39
+attack = 18
+defense = 12
+energy_cost = 1
+card_art = ExtResource("1_cqqmo")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "198"

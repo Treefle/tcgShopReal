@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://us566lqlgjvd"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_a67g7"]
+[ext_resource type="Texture2D" uid="uid://cv2agdjkgsrs2" path="res://resources/card_art/152_growth_spell.png" id="1_s0sjv"]
+
+[resource]
+script = ExtResource("1_a67g7")
+card_name = "Growth Spell"
+card_id = "152"
+description = "Cast Growth Spell to gain the advantage. Quest: Deal 4 damage whenever opponent plays a spell."
+card_type = 1
+rarity = 3
+hp = 95
+attack = 72
+defense = 57
+energy_cost = 4
+card_art = ExtResource("1_s0sjv")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "152"
+is_foil = true

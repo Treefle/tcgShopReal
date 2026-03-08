@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://br7pofw87oedo"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_vprno"]
+[ext_resource type="Texture2D" uid="uid://doylw6mnu0dwu" path="res://resources/card_art/094_forest_fury.png" id="1_vxuih"]
+
+[resource]
+script = ExtResource("1_vprno")
+card_name = "Forest Fury"
+card_id = "094"
+description = "Forest Fury bends reality to your will."
+card_type = 1
+hp = 48
+attack = 28
+defense = 17
+energy_cost = 1
+card_art = ExtResource("1_vxuih")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "094"

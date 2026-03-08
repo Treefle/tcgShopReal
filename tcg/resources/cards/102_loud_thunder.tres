@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d1b8qpah63oa1"]
+
+[ext_resource type="Texture2D" uid="uid://c2jg4ksqa3h83" path="res://resources/card_art/102_loud_thunder.png" id="1_d75ox"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kbyhh"]
+
+[resource]
+script = ExtResource("1_kbyhh")
+card_name = "Loud Thunder"
+card_id = "102"
+description = "This earth being commands great strength. Cannot be targeted by opponent's spells."
+rarity = 4
+hp = 119
+attack = 85
+defense = 69
+energy_cost = 5
+card_art = ExtResource("1_d75ox")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "102"
+is_foil = true

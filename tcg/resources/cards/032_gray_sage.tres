@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ya5t4scsskku"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_4gpiq"]
+[ext_resource type="Texture2D" uid="uid://ciem8sm2emk3l" path="res://resources/card_art/032_gray_sage.png" id="1_iin52"]
+
+[resource]
+script = ExtResource("1_4gpiq")
+card_name = "Gray Sage"
+card_id = "032"
+description = "This cosmic being commands great strength."
+hp = 50
+attack = 20
+defense = 19
+energy_cost = 1
+card_art = ExtResource("1_iin52")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "032"

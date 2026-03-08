@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dylijf4k23cxl"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_jojl1"]
+[ext_resource type="Texture2D" uid="uid://bbggeqvkguew5" path="res://resources/card_art/089_frost_orb.png" id="1_kg2yd"]
+
+[resource]
+script = ExtResource("1_jojl1")
+card_name = "Frost Orb"
+card_id = "089"
+description = "Equip Frost Orb for power. Sing: Return a card from your discard pile to your hand."
+card_type = 2
+hp = 36
+attack = 26
+defense = 23
+energy_cost = 1
+card_art = ExtResource("1_kg2yd")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "089"

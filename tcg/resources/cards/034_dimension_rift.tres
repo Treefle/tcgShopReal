@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cpp8068fo6epj"]
+
+[ext_resource type="Texture2D" uid="uid://wtteqc2xmu3r" path="res://resources/card_art/034_dimension_rift.png" id="1_8vwv7"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_anv8r"]
+
+[resource]
+script = ExtResource("1_anv8r")
+card_name = "Dimension Rift"
+card_id = "034"
+description = "The power of Dimension Rift cannot be denied. Sing: A character gains 2 defense."
+card_type = 1
+rarity = 1
+hp = 69
+attack = 35
+defense = 23
+energy_cost = 2
+card_art = ExtResource("1_8vwv7")
+background_color = Color(0.7, 0.9, 1, 1)
+frame_color = Color(0.49, 0.63, 0.7, 1)
+set_name = "Generated Set"
+set_number = "034"

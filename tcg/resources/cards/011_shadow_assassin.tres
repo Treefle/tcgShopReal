@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cywinxfi1clef"]
+
+[ext_resource type="Texture2D" uid="uid://dmpqvt70ync8" path="res://resources/card_art/011_shadow_assassin.png" id="1_0v053"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Shadow Assassin"
+card_id = "011"
+description = "Strikes from the shadows with deadly precision."
+rarity = 1
+hp = 70
+attack = 70
+defense = 20
+energy_cost = 3
+card_art = ExtResource("1_0v053")
+background_color = Color(0.8, 0.8, 0.85, 1)
+frame_color = Color(0.3, 0.2, 0.4, 1)
+set_number = "011"

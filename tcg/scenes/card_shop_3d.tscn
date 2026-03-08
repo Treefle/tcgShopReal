@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://c4p0g5jldp3nq"]
+
+[ext_resource type="Script" uid="uid://c3glct6aive8m" path="res://scripts/card_shop_3d.gd" id="1_shop_script"]
+[ext_resource type="Script" uid="uid://ccsjcmveemk14" path="res://scripts/third_person_controller.gd" id="2_player_script"]
+[ext_resource type="PackedScene" uid="uid://bpocmt372630i" path="res://scenes/shelf_3d.tscn" id="3_shelf_scene"]
+[ext_resource type="Script" uid="uid://dxuj545wjpwcm" path="res://scripts/inventory_3d.gd" id="4_inventory_script"]
+[ext_resource type="PackedScene" uid="uid://mdoeuawie81i" path="res://scenes/checkout_counter_3d.tscn" id="5_checkout_scene"]
+[ext_resource type="Script" uid="uid://dk61625f4qvsl" path="res://scripts/center_reticle.gd" id="6_reticle_script"]
+
+[sub_resource type="Environment" id="Environment_shop"]
+background_mode = 1
+background_color = Color(0.08, 0.09, 0.12, 1)
+ambient_light_color = Color(0.6, 0.62, 0.7, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(22, 0.2, 22)
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(22, 0.2, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(22, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape_wall"]
+size = Vector3(22, 3, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.35
+height = 1.4
+
+[node name="CardShop3D" type="Node3D" unique_id=1969373058]
+script = ExtResource("1_shop_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1532329388]
+environment = SubResource("Environment_shop")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1217555940]
+transform = Transform3D(0.7648422, -0.4150164, 0.49272487, 0, 0.7648422, 0.64421767, -0.64421767, -0.49272487, 0.5849836, 0, 0, 0)
+light_energy = 2.2
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1369825236]
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=921109502]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=757363922]
+shape = SubResource("BoxShape_floor")
+
+[node name="BackWall" type="StaticBody3D" parent="." unique_id=135694969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -11)
+
+[node name="Mesh" type="MeshInstance3D" parent="BackWall" unique_id=784089844]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall" unique_id=121544787]
+shape = SubResource("BoxShape_wall")
+
+[node name="FrontWall" type="StaticBody3D" parent="." unique_id=176116944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 11)
+
+[node name="Mesh" type="MeshInstance3D" parent="FrontWall" unique_id=866892679]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontWall" unique_id=1558807441]
+shape = SubResource("BoxShape_wall")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=383607780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 6)
+script = ExtResource("2_player_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=843610275]
+shape = SubResource("CapsuleShape_player")
+
+[node name="Pivot" type="Node3D" parent="Player" unique_id=1069376507]
+
+[node name="Camera3D" type="Camera3D" parent="Player/Pivot" unique_id=999738274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01884532, 0.5219072, 0)
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="Player/Pivot/Camera3D" unique_id=2130807327]
+target_position = Vector3(0, 0, -4.5)
+collision_mask = 63
+collide_with_areas = true
+
+[node name="CardSpawn" type="Node3D" parent="Player" unique_id=1626956188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1.3, -0.6)
+
+[node name="Shelves" type="Node3D" parent="." unique_id=1445704676]
+
+[node name="ShelfA" parent="Shelves" unique_id=77998227 instance=ExtResource("3_shelf_scene")]
+transform = Transform3D(0.921061, 0, 0.38941833, 0, 1, 0, -0.38941833, 0, 0.921061, -3, 0, -1.5)
+
+[node name="ShelfB" parent="Shelves" unique_id=327998312 instance=ExtResource("3_shelf_scene")]
+transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, 3, 0, -1.5)
+
+[node name="Inventory" type="Node" parent="." unique_id=1456298754]
+script = ExtResource("4_inventory_script")
+
+[node name="Checkouts" type="Node3D" parent="." unique_id=1375117921]
+
+[node name="CheckoutA" parent="Checkouts" unique_id=768386575 instance=ExtResource("5_checkout_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="CustomerSpawn" type="Node3D" parent="." unique_id=1568258503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Customers" type="Node3D" parent="." unique_id=2122156643]
+
+[node name="CashUI" type="CanvasLayer" parent="." unique_id=1435702934]
+
+[node name="CashLabel" type="Label" parent="CashUI" unique_id=1012187722]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 260.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 18
+text = "Cash: $0"
+
+[node name="ClockLabel" type="Label" parent="CashUI" unique_id=1012187723]
+offset_left = 16.0
+offset_top = 60.0
+offset_right = 260.0
+offset_bottom = 94.0
+theme_override_font_sizes/font_size = 18
+text = "Time: 06:00"
+
+[node name="StoreStatusLabel" type="Label" parent="CashUI" unique_id=1012187724]
+offset_left = 16.0
+offset_top = 104.0
+offset_right = 260.0
+offset_bottom = 138.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "Status: CLOSED (Press O to open)"
+
+[node name="CenterReticle" type="Control" parent="CashUI" unique_id=1570855988]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(7, 7)
+mouse_filter = 2
+script = ExtResource("6_reticle_script")

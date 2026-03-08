@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dxqnfiujlr6dj"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_6kjc0"]
+[ext_resource type="Texture2D" uid="uid://db5ha5dh4aqrs" path="res://resources/card_art/057_phantom_rogue.png" id="1_o2kyf"]
+
+[resource]
+script = ExtResource("1_6kjc0")
+card_name = "Phantom Rogue"
+card_id = "057"
+description = "Phantom Rogue, guardian of the Western Seas. Sing: Create a 1/1 token."
+hp = 40
+attack = 26
+defense = 21
+energy_cost = 1
+card_art = ExtResource("1_o2kyf")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "057"

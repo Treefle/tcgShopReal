@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c517tqpm5ew2r"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://bpg4qj2xgkwab" path="res://resources/card_art/004_flame_warrior.png" id="1_rrs37"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Flame Warrior"
+card_id = "004"
+description = "A fierce warrior wielding the power of fire. Deals massive damage but has low defense."
+rarity = 1
+hp = 90
+attack = 65
+defense = 25
+energy_cost = 3
+card_art = ExtResource("1_rrs37")
+background_color = Color(1, 0.85, 0.8, 1)
+frame_color = Color(1, 0.3, 0, 1)
+set_number = "004"

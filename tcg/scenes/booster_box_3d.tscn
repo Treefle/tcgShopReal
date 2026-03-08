@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cg88cw68da8ax"]
+
+[ext_resource type="Script" path="res://scripts/booster_box_3d.gd" id="1_booster_box_script"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+size = Vector3(0.45, 0.65, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape_box"]
+size = Vector3(0.45, 0.65, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial_box"]
+albedo_color = Color(1, 0.85, 0.3, 1)
+
+[node name="BoosterBox3D" type="Node3D"]
+script = ExtResource("1_booster_box_script")
+
+[node name="BoxMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_box")
+material_override = SubResource("StandardMaterial_box")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_box")
+
+[node name="PriceLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+pixel_size = 0.0025
+billboard = 1
+double_sided = false
+fixed_size = true
+text = "$45"
+font_size = 20
+
+[node name="InfoLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.2)
+pixel_size = 0.0025
+billboard = 1
+double_sided = false
+fixed_size = true
+text = "10 Packs"
+font_size = 16
+modulate = Color(0.9, 0.9, 0.9, 1)

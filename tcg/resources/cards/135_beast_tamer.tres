@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c4dgtgwd285g0"]
+
+[ext_resource type="Texture2D" uid="uid://wav6riiq3trr" path="res://resources/card_art/135_beast_tamer.png" id="1_b20nc"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_h5khy"]
+
+[resource]
+script = ExtResource("1_h5khy")
+card_name = "Beast Tamer"
+card_id = "135"
+description = "This light being commands great strength. Sing: Draw a card if you control a character."
+hp = 43
+attack = 22
+defense = 14
+energy_cost = 1
+card_art = ExtResource("1_b20nc")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "135"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bk28crysownpy"]
+
+[ext_resource type="Texture2D" uid="uid://d0yw4kiqfqj14" path="res://resources/card_art/197_thunder_wizard.png" id="1_6rwch"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_15da1"]
+
+[resource]
+script = ExtResource("1_15da1")
+card_name = "Thunder Wizard"
+card_id = "197"
+description = "Thunder Wizard, guardian of the Void."
+hp = 46
+attack = 23
+defense = 14
+energy_cost = 1
+card_art = ExtResource("1_6rwch")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "197"

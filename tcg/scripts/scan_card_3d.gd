@@ -1,0 +1,90 @@
+extends Area3D
+class_name ScanCard3D
+
+signal scanned(scan_card: ScanCard3D)
+
+@export var card_data: CardData:
+	set(value):
+		card_data = value
+		if is_node_ready():
+			_update_display()
+
+@onready var card_mesh: MeshInstance3D = $CardMesh
+@onready var price_label: Label3D = $PriceLabel
+@onready var card_viewport: SubViewport = $CardViewport
+
+const CARD_UI_SCENE := preload("res://scenes/card.tscn")
+const CARD_UI_BASE_SIZE := Vector2(200, 320)
+const CARD_UI_SCALE := 4.0
+
+var card_ui: Card = null
+
+func _ready() -> void:
+	_ensure_card_ui()
+	_update_display()
+
+func set_card_data(data: CardData) -> void:
+	card_data = data
+	_update_display()
+
+func scan() -> void:
+	scanned.emit(self)
+
+func _update_display() -> void:
+	if not card_mesh:
+		return
+
+	var material := StandardMaterial3D.new()
+	var texture: Texture2D = null
+
+	if card_viewport and card_ui and card_data:
+		card_ui.card_data = card_data
+		texture = card_viewport.get_texture()
+	elif card_data and card_data.card_art:
+		texture = card_data.card_art
+	elif card_data:
+		texture = _try_load_card_art(card_data)
+
+	if texture:
+		material.albedo_texture = texture
+	else:
+		material.albedo_color = Color(0.9, 0.9, 0.92)
+
+	material.uv1_scale = Vector3(-1.0, -1.0, 1.0)
+	material.uv1_offset = Vector3(1.0, 1.0, 0.0)
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	material.roughness = 0.9
+	material.metallic = 0.0
+	card_mesh.material_override = material
+
+	if price_label:
+		if card_data:
+			price_label.text = "$%d" % card_data.price
+			price_label.visible = true
+		else:
+			price_label.visible = false
+
+func _try_load_card_art(card: CardData) -> Texture2D:
+	var art_path = "res://resources/card_art/%s_%s.png" % [card.card_id, card.card_name.to_snake_case()]
+	var texture = load(art_path)
+	if texture:
+		return texture
+
+	art_path = "res://resources/card_art/%s.png" % card.card_name.to_snake_case()
+	texture = load(art_path)
+	if texture:
+		return texture
+
+	return null
+
+func _ensure_card_ui() -> void:
+	if not card_viewport:
+		return
+	if not card_ui:
+		card_ui = CARD_UI_SCENE.instantiate()
+		card_ui.position = Vector2.ZERO
+		card_ui.scale = Vector2.ONE * CARD_UI_SCALE
+		card_viewport.add_child(card_ui)
+	card_viewport.size = (CARD_UI_BASE_SIZE * CARD_UI_SCALE).round()
+	card_viewport.transparent_bg = true
+	card_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS

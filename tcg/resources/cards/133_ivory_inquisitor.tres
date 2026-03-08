@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://g02qrpbrvedw"]
+
+[ext_resource type="Texture2D" uid="uid://caar1poo4s348" path="res://resources/card_art/133_ivory_inquisitor.png" id="1_i1lpj"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_lnwsa"]
+
+[resource]
+script = ExtResource("1_lnwsa")
+card_name = "Ivory Inquisitor"
+card_id = "133"
+description = "Ivory Inquisitor strikes with swift force. Sing: Give a character +1/+1 until end of turn."
+rarity = 1
+hp = 65
+attack = 38
+defense = 31
+energy_cost = 2
+card_art = ExtResource("1_i1lpj")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "133"

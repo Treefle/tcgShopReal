@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://yr4ysghq8c7d"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_i3705"]
+[ext_resource type="Texture2D" uid="uid://fuaexe174kb5" path="res://resources/card_art/036_shadow_emperor.png" id="1_jgg1e"]
+
+[resource]
+script = ExtResource("1_i3705")
+card_name = "Shadow Emperor"
+card_id = "036"
+description = "Shadow Emperor, guardian of the Western Seas. Sing: Put a counter on this card."
+rarity = 3
+hp = 97
+attack = 62
+defense = 58
+energy_cost = 4
+card_art = ExtResource("1_jgg1e")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "036"
+is_foil = true

@@ -1,0 +1,313 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/card_data_generator/card_data_dock.gd" id="1_0xk1r"]
+
+[node name="CardDataDock" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xk1r")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Card Data Generator"
+theme_override_font_sizes/font_size = 18
+
+[node name="StatusPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+clip_contents = true
+
+[node name="StatusLabel" type="Label" parent="VBox/StatusPanel"]
+layout_mode = 2
+text = "Ready"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="HSplit" type="HSplitContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPanel" type="VBoxContainer" parent="VBox/HSplit"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="CardsPanel" type="PanelContainer" parent="VBox/HSplit/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="VBox/HSplit/LeftPanel/CardsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="VBox/HSplit/LeftPanel/CardsPanel/VBox"]
+layout_mode = 2
+text = "Cards"
+theme_override_font_sizes/font_size = 12
+
+[node name="CardList" type="ItemList" parent="VBox/HSplit/LeftPanel/CardsPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightPanel" type="VBoxContainer" parent="VBox/HSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PropertiesPanel" type="PanelContainer" parent="VBox/HSplit/RightPanel"]
+layout_mode = 2
+clip_contents = true
+
+[node name="VBox" type="VBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+text = "Card Properties"
+theme_override_font_sizes/font_size = 12
+
+[node name="NameContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/NameContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Name:"
+
+[node name="NameInput" type="LineEdit" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/NameContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IDContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+
+[node name="IDLabel" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/IDContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Card ID:"
+
+[node name="IDInput" type="LineEdit" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/IDContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TypeContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/TypeContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Type:"
+
+[node name="TypeOption" type="OptionButton" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/TypeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RarityContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+
+[node name="RarityLabel" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/RarityContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Rarity:"
+
+[node name="RarityOption" type="OptionButton" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/RarityContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FoilContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox"]
+layout_mode = 2
+
+[node name="FoilLabel" type="Label" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/FoilContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Foil:"
+
+[node name="FoilCheck" type="CheckBox" parent="VBox/HSplit/RightPanel/PropertiesPanel/VBox/FoilContainer"]
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="VBox/HSplit/RightPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 100)
+clip_contents = true
+
+[node name="VBox" type="VBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+text = "Stats"
+theme_override_font_sizes/font_size = 12
+
+[node name="HPContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/HPContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "HP:"
+
+[node name="HPSpinner" type="SpinBox" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/HPContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AttackContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="AttackLabel" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/AttackContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Attack:"
+
+[node name="AttackSpinner" type="SpinBox" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/AttackContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DefenseContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="DefenseLabel" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/DefenseContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Defense:"
+
+[node name="DefenseSpinner" type="SpinBox" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/DefenseContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CostContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="CostLabel" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/CostContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Cost:"
+
+[node name="CostSpinner" type="SpinBox" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/CostContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="PriceContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/PriceContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Price:"
+
+[node name="PriceSpinner" type="SpinBox" parent="VBox/HSplit/RightPanel/StatsPanel/VBox/PriceContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+[node name="DescriptionPanel" type="PanelContainer" parent="VBox/HSplit/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 2
+clip_contents = true
+
+[node name="VBox" type="VBoxContainer" parent="VBox/HSplit/RightPanel/DescriptionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="VBox/HSplit/RightPanel/DescriptionPanel/VBox"]
+layout_mode = 2
+text = "Description"
+theme_override_font_sizes/font_size = 12
+
+[node name="DescriptionInput" type="TextEdit" parent="VBox/HSplit/RightPanel/DescriptionPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+wrap_mode = 1
+clip_contents = true
+
+[node name="AIPanel" type="PanelContainer" parent="VBox/HSplit/RightPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+clip_contents = true
+
+[node name="VBox" type="VBoxContainer" parent="VBox/HSplit/RightPanel/AIPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="VBox/HSplit/RightPanel/AIPanel/VBox"]
+layout_mode = 2
+text = "AI Generation"
+theme_override_font_sizes/font_size = 12
+
+[node name="ProviderContainer" type="HBoxContainer" parent="VBox/HSplit/RightPanel/AIPanel/VBox"]
+layout_mode = 2
+
+[node name="ProviderLabel" type="Label" parent="VBox/HSplit/RightPanel/AIPanel/VBox/ProviderContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+text = "Provider:"
+
+[node name="ProviderOption" type="OptionButton" parent="VBox/HSplit/RightPanel/AIPanel/VBox/ProviderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PromptLabel" type="Label" parent="VBox/HSplit/RightPanel/AIPanel/VBox"]
+layout_mode = 2
+text = "Custom Prompt (optional):"
+theme_override_font_sizes/font_size = 10
+
+[node name="PromptInput" type="TextEdit" parent="VBox/HSplit/RightPanel/AIPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 60)
+wrap_mode = 1
+clip_contents = true
+
+[node name="ActionsPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+
+[node name="VBox" type="VBoxContainer" parent="VBox/ActionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="VBox/ActionsPanel/VBox"]
+layout_mode = 2
+text = "Actions"
+theme_override_font_sizes/font_size = 12
+
+[node name="HBox0" type="HBoxContainer" parent="VBox/ActionsPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NewCardButton" type="Button" parent="VBox/ActionsPanel/VBox/HBox0"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "✨ Create New Card"
+
+[node name="IncludeArtCheck" type="CheckBox" parent="VBox/ActionsPanel/VBox/HBox0"]
+layout_mode = 2
+text = "Include Art"
+button_pressed = true
+
+[node name="HBox1" type="HBoxContainer" parent="VBox/ActionsPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GenerateButton" type="Button" parent="VBox/ActionsPanel/VBox/HBox1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "🤖 Generate Description"
+
+[node name="SaveButton" type="Button" parent="VBox/ActionsPanel/VBox/HBox1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "💾 Save Card"
+
+[node name="DeleteButton" type="Button" parent="VBox/ActionsPanel/VBox/HBox1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "🗑️ Delete Card"

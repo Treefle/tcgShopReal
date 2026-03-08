@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dwnludqw3rog1"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_8tg8h"]
+[ext_resource type="Texture2D" uid="uid://dcts2dyfhd6vw" path="res://resources/card_art/121_temporal_loop.png" id="1_hwws7"]
+
+[resource]
+script = ExtResource("1_8tg8h")
+card_name = "Temporal Loop"
+card_id = "121"
+description = "The power of Temporal Loop cannot be denied."
+card_type = 1
+hp = 38
+attack = 27
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_hwws7")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "121"

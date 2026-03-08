@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" path="res://resources/card_art/006_phoenix_king.png" id="1_umk4i"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Phoenix King"
+card_id = "006"
+description = "The immortal phoenix rises from ashes. When defeated, it returns with half HP."
+rarity = 3
+hp = 140
+attack = 95
+defense = 60
+energy_cost = 5
+card_art = ExtResource("1_umk4i")
+background_color = Color(1, 0.95, 0.85, 1)
+frame_color = Color(1, 0.65, 0, 1)
+set_number = "006"
+is_foil = true

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bdxkdh3yfp7dy"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_8deu5"]
+[ext_resource type="Texture2D" uid="uid://mru61uyyd4et" path="res://resources/card_art/207_inferno_lord.png" id="1_3343l"]
+
+[resource]
+script = ExtResource("1_8deu5")
+card_name = "Inferno Lord"
+card_id = "207"
+description = "Inferno Lord brings cosmic power to the battle."
+rarity = 4
+hp = 114
+attack = 88
+defense = 78
+energy_cost = 5
+card_art = ExtResource("1_3343l")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "207"
+is_foil = true

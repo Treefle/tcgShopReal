@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://j2v0141cmmw6"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_sxqpc"]
+[ext_resource type="Texture2D" uid="uid://kff0i1e3kqm8" path="res://resources/card_art/201_silent_killer.png" id="1_uj7f8"]
+
+[resource]
+script = ExtResource("1_sxqpc")
+card_name = "Silent Killer"
+card_id = "201"
+description = "Silent Killer, guardian of the Eastern Peaks. Sing: Give a character +1/+1 until end of turn."
+hp = 38
+attack = 23
+defense = 14
+energy_cost = 1
+card_art = ExtResource("1_uj7f8")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "201"

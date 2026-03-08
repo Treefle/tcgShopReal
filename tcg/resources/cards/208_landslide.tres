@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://fei5lc0x2502"]
+
+[ext_resource type="Texture2D" uid="uid://bvdqrokyprgul" path="res://resources/card_art/208_landslide.png" id="1_h4a2g"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_lv442"]
+
+[resource]
+script = ExtResource("1_lv442")
+card_name = "Landslide"
+card_id = "208"
+description = "Cast Landslide to gain the advantage. Sing: Put a counter on this card."
+card_type = 1
+rarity = 1
+hp = 56
+attack = 41
+defense = 29
+energy_cost = 2
+card_art = ExtResource("1_h4a2g")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "208"

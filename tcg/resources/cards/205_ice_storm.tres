@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dl1qh8iveao3t"]
+
+[ext_resource type="Texture2D" uid="uid://bam0kvyduv0f2" path="res://resources/card_art/205_ice_storm.png" id="1_3uf8p"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kr35q"]
+
+[resource]
+script = ExtResource("1_kr35q")
+card_name = "Ice Storm"
+card_id = "205"
+description = "Ice Storm bends reality to your will. Sing: Create a 1/1 token."
+card_type = 1
+hp = 45
+attack = 19
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_3uf8p")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "205"

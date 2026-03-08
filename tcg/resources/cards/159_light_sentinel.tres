@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2m2gkfgb027h"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_6s1u6"]
+[ext_resource type="Texture2D" uid="uid://d2ceo3qmkkbva" path="res://resources/card_art/159_light_sentinel.png" id="1_r284q"]
+
+[resource]
+script = ExtResource("1_6s1u6")
+card_name = "Light Sentinel"
+card_id = "159"
+description = "Light Sentinel, guardian of the Burning South."
+hp = 44
+attack = 25
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_r284q")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "159"

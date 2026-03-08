@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dooq2p071xrkk"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xf73o"]
+[ext_resource type="Texture2D" uid="uid://ds21u16quyo34" path="res://resources/card_art/096_silver_savior.png" id="1_yc85f"]
+
+[resource]
+script = ExtResource("1_xf73o")
+card_name = "Silver Savior"
+card_id = "096"
+description = "This arcane being commands great strength. Sing: A character gains 2 defense."
+rarity = 1
+hp = 57
+attack = 39
+defense = 27
+energy_cost = 2
+card_art = ExtResource("1_yc85f")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "096"

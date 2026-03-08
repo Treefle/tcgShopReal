@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://yqxgs8yctnyo"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_2mk7u"]
+[ext_resource type="Texture2D" uid="uid://crhjdj63ydk4s" path="res://resources/card_art/188_celestial_angel.png" id="1_n1feg"]
+
+[resource]
+script = ExtResource("1_2mk7u")
+card_name = "Celestial Angel"
+card_id = "188"
+description = "Celestial Angel strikes with overwhelming force. At end of turn: Draw a card if you have less than 3 cards."
+rarity = 2
+hp = 85
+attack = 47
+defense = 42
+energy_cost = 3
+card_art = ExtResource("1_n1feg")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "188"

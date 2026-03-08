@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dhvbyhkk86ubv"]
+
+[ext_resource type="Texture2D" uid="uid://cvup5x5dejs45" path="res://resources/card_art/175_moonlight_archer.png" id="1_u18pi"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_vydja"]
+
+[resource]
+script = ExtResource("1_vydja")
+card_name = "Moonlight Archer"
+card_id = "175"
+description = "Moonlight Archer strikes with precise force. Protect your other characters from the first damage each turn."
+rarity = 2
+hp = 74
+attack = 47
+defense = 42
+energy_cost = 3
+card_art = ExtResource("1_u18pi")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "175"

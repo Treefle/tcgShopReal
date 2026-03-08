@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bh03ixujtf1hd"]
+
+[ext_resource type="Texture2D" uid="uid://6tksbmthm6pu" path="res://resources/card_art/176_loud_thunder.png" id="1_7nkay"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_tgt1m"]
+
+[resource]
+script = ExtResource("1_tgt1m")
+card_name = "Loud Thunder"
+card_id = "176"
+description = "Loud Thunder brings lightning power to the battle."
+rarity = 1
+hp = 57
+attack = 43
+defense = 29
+energy_cost = 2
+card_art = ExtResource("1_7nkay")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "176"

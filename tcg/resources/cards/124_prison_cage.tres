@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b0gb6chht6hmr"]
+
+[ext_resource type="Texture2D" uid="uid://d4unx22oupup" path="res://resources/card_art/124_prison_cage.png" id="1_dtpou"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ibpld"]
+
+[resource]
+script = ExtResource("1_ibpld")
+card_name = "Prison Cage"
+card_id = "124"
+description = "Cast Prison Cage to gain the advantage. Protect your other characters from the first damage each turn."
+card_type = 1
+rarity = 1
+hp = 68
+attack = 41
+defense = 33
+energy_cost = 2
+card_art = ExtResource("1_dtpou")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "124"

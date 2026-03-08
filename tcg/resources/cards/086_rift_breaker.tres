@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cwg8s6xi6l5hc"]
+
+[ext_resource type="Texture2D" uid="uid://djid8bbmkwu13" path="res://resources/card_art/086_rift_breaker.png" id="1_6cilk"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_w75w6"]
+
+[resource]
+script = ExtResource("1_w75w6")
+card_name = "Rift Breaker"
+card_id = "086"
+description = "Rift Breaker, guardian of the Western Seas. Sing: Give a character +1/+1 until end of turn."
+rarity = 1
+hp = 65
+attack = 34
+defense = 22
+energy_cost = 2
+card_art = ExtResource("1_6cilk")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "086"

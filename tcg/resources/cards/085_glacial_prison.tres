@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://hocr0a7g5ij"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_37v6w"]
+[ext_resource type="Texture2D" uid="uid://b4mgkdg1v65dv" path="res://resources/card_art/085_glacial_prison.png" id="1_ihlet"]
+
+[resource]
+script = ExtResource("1_37v6w")
+card_name = "Glacial Prison"
+card_id = "085"
+description = "The power of Glacial Prison cannot be denied."
+card_type = 1
+hp = 44
+attack = 28
+defense = 14
+energy_cost = 1
+card_art = ExtResource("1_ihlet")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "085"

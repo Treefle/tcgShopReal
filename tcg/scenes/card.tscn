@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://ck1diriinc4wi"]
+
+[ext_resource type="Script" uid="uid://bdeywxu0m05gj" path="res://scripts/card.gd" id="1_2r3s4"]
+[ext_resource type="Material" path="res://resources/materials/foil_material.tres" id="2_foil"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.9, 0.9, 0.85, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.7, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 9
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6u4wf"]
+border_width_left = 3
+border_width_top = 4
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+shadow_size = 3
+shadow_offset = Vector2(4, 3)
+
+[sub_resource type="Theme" id="Theme_6u4wf"]
+
+[node name="Card" type="Control" unique_id=1687386124]
+custom_minimum_size = Vector2(200, 320)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 320.0
+pivot_offset = Vector2(100, 140)
+script = ExtResource("1_2r3s4")
+
+[node name="CardPanel" type="Panel" parent="." unique_id=414628271]
+custom_minimum_size = Vector2(200, 280)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -280.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(3, 3)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CardPanel" unique_id=1928414406]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="CardName" type="Label" parent="CardPanel/VBoxContainer" unique_id=571820195]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.22352941)
+theme_override_colors/font_outline_color = Color(0.22094142, 0.22094142, 0.22094142, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "Card Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ArtContainer" type="PanelContainer" parent="CardPanel/VBoxContainer" unique_id=1828712208]
+z_index = 1
+clip_contents = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6u4wf")
+
+[node name="CardArt" type="TextureRect" parent="CardPanel/VBoxContainer/ArtContainer" unique_id=12052447]
+layout_mode = 2
+mouse_filter = 2
+theme = SubResource("Theme_6u4wf")
+expand_mode = 2
+stretch_mode = 6
+
+[node name="InfoContainer" type="HBoxContainer" parent="CardPanel/VBoxContainer" unique_id=753941884]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="CardPanel/VBoxContainer/InfoContainer" unique_id=860909932]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.38, 0.38, 0.38, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 9
+text = "Character"
+
+[node name="RarityLabel" type="Label" parent="CardPanel/VBoxContainer/InfoContainer" unique_id=1145267028]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 8
+text = "Common"
+horizontal_alignment = 2
+
+[node name="StatsContainer" type="HBoxContainer" parent="CardPanel/VBoxContainer" unique_id=1427555160]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HPContainer" type="HBoxContainer" parent="CardPanel/VBoxContainer/StatsContainer" unique_id=1288125967]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HPSymbol" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/HPContainer" unique_id=1288125968]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "❤️"
+
+[node name="HPValue" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/HPContainer" unique_id=1288125969]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "100"
+
+[node name="AttackContainer" type="HBoxContainer" parent="CardPanel/VBoxContainer/StatsContainer" unique_id=1157725586]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="AttackSymbol" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/AttackContainer" unique_id=1157725587]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "⚔️"
+
+[node name="AttackValue" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/AttackContainer" unique_id=1157725588]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "50"
+horizontal_alignment = 1
+
+[node name="DefenseContainer" type="HBoxContainer" parent="CardPanel/VBoxContainer/StatsContainer" unique_id=976002006]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="DefenseSymbol" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/DefenseContainer" unique_id=976002007]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "🛡️"
+
+[node name="DefenseValue" type="Label" parent="CardPanel/VBoxContainer/StatsContainer/DefenseContainer" unique_id=976002008]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 11
+text = "30"
+horizontal_alignment = 2
+
+[node name="DescriptionLabel" type="Label" parent="CardPanel/VBoxContainer" unique_id=1562979414]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 12
+text = "Card description goes here. This text describes what the card does."
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="FoilEffect" type="ColorRect" parent="CardPanel" unique_id=2034170284]
+visible = false
+material = ExtResource("2_foil")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

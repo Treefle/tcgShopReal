@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bckosvu7si2vh"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1nmwv"]
+[ext_resource type="Texture2D" uid="uid://cga1boaiubati" path="res://resources/card_art/202_ruby_rage.png" id="1_66wab"]
+
+[resource]
+script = ExtResource("1_1nmwv")
+card_name = "Ruby Rage"
+card_id = "202"
+description = "Ruby Rage strikes with unstoppable force."
+hp = 44
+attack = 18
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_66wab")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "202"

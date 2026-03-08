@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://doq3ma3iw2w1x"]
+
+[ext_resource type="Texture2D" uid="uid://2lr7gj1ghcv2" path="res://resources/card_art/200_stone_guardian.png" id="1_lgcpk"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_wje3t"]
+
+[resource]
+script = ExtResource("1_wje3t")
+card_name = "Stone Guardian"
+card_id = "200"
+description = "Stone Guardian strikes with devastating force."
+hp = 49
+attack = 20
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_lgcpk")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "200"

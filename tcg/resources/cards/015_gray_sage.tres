@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bwx6xskbqrhab"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_8qukq"]
+[ext_resource type="Texture2D" uid="uid://chljocx6dydd3" path="res://resources/card_art/015_gray_sage.png" id="1_jqhgr"]
+
+[resource]
+script = ExtResource("1_8qukq")
+card_name = "Gray Sage"
+card_id = "015"
+description = "This arcane being commands great strength."
+rarity = 1
+hp = 63
+attack = 32
+defense = 24
+energy_cost = 2
+card_art = ExtResource("1_jqhgr")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "015"

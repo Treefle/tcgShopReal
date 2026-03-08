@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bq8c5i6wgb2p0"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ekdip"]
+[ext_resource type="Texture2D" uid="uid://ckecsb3e7bq81" path="res://resources/card_art/131_memory_thief.png" id="1_t4wxm"]
+
+[resource]
+script = ExtResource("1_ekdip")
+card_name = "Memory Thief"
+card_id = "131"
+description = "Memory Thief brings fire power to the battle. Sing: Give a character +1/+1 until end of turn."
+rarity = 3
+hp = 94
+attack = 69
+defense = 62
+energy_cost = 4
+card_art = ExtResource("1_t4wxm")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "131"
+is_foil = true

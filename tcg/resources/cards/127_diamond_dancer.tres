@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dl46bc3go6aep"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_4ru5k"]
+[ext_resource type="Texture2D" uid="uid://bv7ctgmqkhdyb" path="res://resources/card_art/127_diamond_dancer.png" id="1_pf5lk"]
+
+[resource]
+script = ExtResource("1_4ru5k")
+card_name = "Diamond Dancer"
+card_id = "127"
+description = "Diamond Dancer strikes with devastating force. At end of turn: Draw a card if you have less than 3 cards."
+rarity = 4
+hp = 115
+attack = 80
+defense = 69
+energy_cost = 5
+card_art = ExtResource("1_pf5lk")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "127"
+is_foil = true

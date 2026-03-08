@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cuef6382xyva8"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_mo8ti"]
+[ext_resource type="Texture2D" uid="uid://cu00dgq8hd5lu" path="res://resources/card_art/024_holy_blessing.png" id="1_qgl5g"]
+
+[resource]
+script = ExtResource("1_mo8ti")
+card_name = "Holy Blessing"
+card_id = "024"
+description = "Holy Blessing reshapes the battlefield. Sing: Reduce cost of your next spell by 1."
+card_type = 1
+rarity = 3
+hp = 88
+attack = 72
+defense = 60
+energy_cost = 4
+card_art = ExtResource("1_qgl5g")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "024"
+is_foil = true

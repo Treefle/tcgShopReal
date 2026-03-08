@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://w8fixrn6l6ey"]
+
+[ext_resource type="Texture2D" uid="uid://bk1bkv4j24m7d" path="res://resources/card_art/138_soul_bind.png" id="1_x5rm2"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xy3yp"]
+
+[resource]
+script = ExtResource("1_xy3yp")
+card_name = "Soul Bind"
+card_id = "138"
+description = "Soul Bind reshapes the battlefield."
+card_type = 1
+rarity = 1
+hp = 58
+attack = 37
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_x5rm2")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "138"

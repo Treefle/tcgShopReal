@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/foil_shimmer.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/shimmer_offset = 0.0
+shader_parameter/shimmer_speed = 1.5
+shader_parameter/shimmer_width = 0.5
+shader_parameter/shimmer_color1 = Color(1, 0.8, 0.9, 0.4)
+shader_parameter/shimmer_color2 = Color(0.8, 0.9, 1, 0.4)
+shader_parameter/shimmer_color3 = Color(0.9, 1, 0.8, 0.4)

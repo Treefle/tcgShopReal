@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b4kek517nwdxq"]
+
+[ext_resource type="Texture2D" uid="uid://ca68auevqc03w" path="res://resources/card_art/144_temporal_loop.png" id="1_jld0a"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_moqgb"]
+
+[resource]
+script = ExtResource("1_moqgb")
+card_name = "Temporal Loop"
+card_id = "144"
+description = "Temporal Loop bends reality to your will."
+card_type = 1
+rarity = 1
+hp = 56
+attack = 35
+defense = 28
+energy_cost = 2
+card_art = ExtResource("1_jld0a")
+background_color = Color(0.7, 0.9, 1, 1)
+frame_color = Color(0.49, 0.63, 0.7, 1)
+set_name = "Generated Set"
+set_number = "144"

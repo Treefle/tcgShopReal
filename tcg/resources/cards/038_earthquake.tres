@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b74b7c6dbvfwq"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_blblp"]
+[ext_resource type="Texture2D" uid="uid://cd17mv5y6yabs" path="res://resources/card_art/038_earthquake.png" id="1_e1cwn"]
+
+[resource]
+script = ExtResource("1_blblp")
+card_name = "Earthquake"
+card_id = "038"
+description = "Earthquake bends reality to your will. At end of turn: Draw a card if you have less than 3 cards."
+card_type = 1
+rarity = 2
+hp = 71
+attack = 56
+defense = 44
+energy_cost = 3
+card_art = ExtResource("1_e1cwn")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "038"

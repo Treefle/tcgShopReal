@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c4jrxm0yoxk61"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_qu0f7"]
+[ext_resource type="Texture2D" uid="uid://bf8yumh7wjxmd" path="res://resources/card_art/058_despair_reaper.png" id="1_x62hi"]
+
+[resource]
+script = ExtResource("1_qu0f7")
+card_name = "Despair Reaper"
+card_id = "058"
+description = "This cosmic being commands great strength. Cannot be targeted by opponent's spells."
+rarity = 2
+hp = 80
+attack = 54
+defense = 44
+energy_cost = 3
+card_art = ExtResource("1_x62hi")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "058"

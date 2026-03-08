@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cmxcoljiywiqo"]
+
+[ext_resource type="Texture2D" uid="uid://dvk5h70s13d73" path="res://resources/card_art/061_flame_dancer.png" id="1_drklf"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_o1nt1"]
+
+[resource]
+script = ExtResource("1_o1nt1")
+card_name = "Flame Dancer"
+card_id = "061"
+description = "Flame Dancer strikes with devastating force. Cannot be targeted by opponent's spells."
+rarity = 3
+hp = 98
+attack = 65
+defense = 54
+energy_cost = 4
+card_art = ExtResource("1_drklf")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "061"
+is_foil = true

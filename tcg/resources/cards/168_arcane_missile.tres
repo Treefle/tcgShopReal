@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://gu2okt6alcva"]
+
+[ext_resource type="Texture2D" uid="uid://bwcu6vfn2lnfr" path="res://resources/card_art/168_arcane_missile.png" id="1_0cigk"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_27g5m"]
+
+[resource]
+script = ExtResource("1_27g5m")
+card_name = "Arcane Missile"
+card_id = "168"
+description = "Arcane Missile reshapes the battlefield. Sing: A character gains 1 defense."
+card_type = 1
+hp = 46
+attack = 20
+defense = 12
+energy_cost = 1
+card_art = ExtResource("1_0cigk")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "168"

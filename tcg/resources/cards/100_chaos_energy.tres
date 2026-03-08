@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dl02hfjx2ayj4"]
+
+[ext_resource type="Texture2D" uid="uid://diuv1m26lunke" path="res://resources/card_art/100_chaos_energy.png" id="1_m8vvj"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_urp0x"]
+
+[resource]
+script = ExtResource("1_urp0x")
+card_name = "Chaos Energy"
+card_id = "100"
+description = "Chaos Energy protects the bearer. Sing: Return a card from your discard pile to your hand."
+card_type = 3
+rarity = 2
+hp = 79
+attack = 55
+defense = 37
+energy_cost = 3
+card_art = ExtResource("1_m8vvj")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "100"

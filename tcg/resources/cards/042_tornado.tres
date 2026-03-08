@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bf5envlqnd31l"]
+
+[ext_resource type="Texture2D" uid="uid://bphj5whdsfk2f" path="res://resources/card_art/042_tornado.png" id="1_dvpbt"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kj6ju"]
+
+[resource]
+script = ExtResource("1_kj6ju")
+card_name = "Tornado"
+card_id = "042"
+description = "Cast Tornado to gain the advantage. Sing: You may tap 1 resource to reduce opponent's health by 1."
+card_type = 1
+hp = 38
+attack = 18
+defense = 20
+energy_cost = 1
+card_art = ExtResource("1_dvpbt")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "042"

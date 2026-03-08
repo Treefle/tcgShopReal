@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b07x23ntvgm01"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ait8x"]
+[ext_resource type="Texture2D" uid="uid://c0p54sdqmm5b7" path="res://resources/card_art/093_soul_warden.png" id="1_ih1gv"]
+
+[resource]
+script = ExtResource("1_ait8x")
+card_name = "Soul Warden"
+card_id = "093"
+description = "This cosmic being commands great strength. At end of turn: Draw a card if you have less than 3 cards."
+rarity = 1
+hp = 64
+attack = 39
+defense = 23
+energy_cost = 2
+card_art = ExtResource("1_ih1gv")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "093"

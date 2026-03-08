@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://yxxgsqv22b3s"]
+
+[ext_resource type="Texture2D" uid="uid://bodgunifkrp7c" path="res://resources/card_art/151_thunderstorm.png" id="1_2tntm"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_rr8gj"]
+
+[resource]
+script = ExtResource("1_rr8gj")
+card_name = "Thunderstorm"
+card_id = "151"
+description = "The power of Thunderstorm cannot be denied. Sing: Gain 3 life."
+card_type = 1
+rarity = 2
+hp = 75
+attack = 57
+defense = 44
+energy_cost = 3
+card_art = ExtResource("1_2tntm")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "151"

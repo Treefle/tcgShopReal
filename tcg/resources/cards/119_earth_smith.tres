@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b2h3ohhd2h5qr"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_c87qu"]
+[ext_resource type="Texture2D" uid="uid://cnbar7scah7n" path="res://resources/card_art/119_earth_smith.png" id="1_k5u2a"]
+
+[resource]
+script = ExtResource("1_c87qu")
+card_name = "Earth Smith"
+card_id = "119"
+description = "Wield Earth Smith to triumph. Sing: Gain 5 life."
+card_type = 2
+rarity = 4
+hp = 112
+attack = 87
+defense = 78
+energy_cost = 5
+card_art = ExtResource("1_k5u2a")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "119"
+is_foil = true

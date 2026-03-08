@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bs4dsfaf3hm12"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ibrq3"]
+[ext_resource type="Texture2D" uid="uid://bq7fftrl2yxxe" path="res://resources/card_art/075_void_seal.png" id="1_uy2o4"]
+
+[resource]
+script = ExtResource("1_ibrq3")
+card_name = "Void Seal"
+card_id = "075"
+description = "The power of Void Seal cannot be denied. Sing: Draw a card if you control a character."
+card_type = 1
+rarity = 1
+hp = 56
+attack = 37
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_uy2o4")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "075"

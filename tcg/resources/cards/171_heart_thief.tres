@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c1bm713n00bfk"]
+
+[ext_resource type="Texture2D" uid="uid://wr0qlvem64l1" path="res://resources/card_art/171_heart_thief.png" id="1_1d3ut"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_fxyno"]
+
+[resource]
+script = ExtResource("1_fxyno")
+card_name = "Heart Thief"
+card_id = "171"
+description = "This earth being commands great strength. Quest: Deal 1 damage whenever opponent plays a spell."
+hp = 48
+attack = 27
+defense = 21
+energy_cost = 1
+card_art = ExtResource("1_1d3ut")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "171"

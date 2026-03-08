@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cc84cdwhfnihm"]
+
+[ext_resource type="Texture2D" uid="uid://davahmoio7fwk" path="res://resources/card_art/019_dusk_wanderer.png" id="1_0u0gi"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_m3smo"]
+
+[resource]
+script = ExtResource("1_m3smo")
+card_name = "Dusk Wanderer"
+card_id = "019"
+description = "A mighty ice warrior with ancient powers. Cannot be targeted by opponent's spells."
+rarity = 2
+hp = 75
+attack = 55
+defense = 48
+energy_cost = 3
+card_art = ExtResource("1_0u0gi")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "019"

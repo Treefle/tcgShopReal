@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b73r6bjgvnwgp"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_k57k1"]
+[ext_resource type="Texture2D" uid="uid://dlckyie5a1r8i" path="res://resources/card_art/067_abyss_walker.png" id="1_sjfn6"]
+
+[resource]
+script = ExtResource("1_k57k1")
+card_name = "Abyss Walker"
+card_id = "067"
+description = "Abyss Walker, guardian of the Western Seas."
+rarity = 3
+hp = 92
+attack = 69
+defense = 55
+energy_cost = 4
+card_art = ExtResource("1_sjfn6")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "067"
+is_foil = true

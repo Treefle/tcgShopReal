@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bx4sfx2457t4e"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://blbodpndcpnla" path="res://resources/card_art/010_forest_guardian.png" id="1_bc3a8"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Forest Guardian"
+card_id = "010"
+description = "Protects the ancient forest from all threats. Gains power from nature."
+hp = 90
+attack = 40
+defense = 45
+energy_cost = 3
+card_art = ExtResource("1_bc3a8")
+background_color = Color(0.85, 1, 0.85, 1)
+frame_color = Color(0.2, 0.6, 0.2, 1)
+set_number = "010"

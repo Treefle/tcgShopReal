@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://06ddv7d4rv06"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_p8rsk"]
+[ext_resource type="Texture2D" uid="uid://db2e5cswx1oel" path="res://resources/card_art/043_dagger_of_shadow.png" id="1_rqsqx"]
+
+[resource]
+script = ExtResource("1_p8rsk")
+card_name = "Dagger of Shadow"
+card_id = "043"
+description = "Dagger of Shadow protects the bearer. Whenever an opponent's character enters: Deal 4 damage to it."
+card_type = 2
+rarity = 3
+hp = 94
+attack = 64
+defense = 59
+energy_cost = 4
+card_art = ExtResource("1_rqsqx")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "043"
+is_foil = true

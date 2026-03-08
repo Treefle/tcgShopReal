@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://kevpqaccjguw"]
+
+[ext_resource type="Texture2D" uid="uid://4fccho8a63wb" path="res://resources/card_art/123_time_warp.png" id="1_kt0fl"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ps2uc"]
+
+[resource]
+script = ExtResource("1_ps2uc")
+card_name = "Time Warp"
+card_id = "123"
+description = "Unleash Time Warp on your enemies."
+card_type = 1
+hp = 44
+attack = 24
+defense = 13
+energy_cost = 1
+card_art = ExtResource("1_kt0fl")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "123"

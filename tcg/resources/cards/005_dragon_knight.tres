@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c16kx5nem2se7"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://dp2u4vqiarvat" path="res://resources/card_art/005_dragon_knight.png" id="1_nw4bc"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Dragon Knight"
+card_id = "005"
+description = "A legendary knight who rides a dragon into battle. Commands respect and fear."
+rarity = 2
+hp = 120
+attack = 80
+defense = 50
+energy_cost = 4
+card_art = ExtResource("1_nw4bc")
+background_color = Color(0.95, 0.9, 1, 1)
+frame_color = Color(0.5, 0, 1, 1)
+set_number = "005"

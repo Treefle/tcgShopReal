@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://opwl52km3o30"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_51vvv"]
+[ext_resource type="Texture2D" uid="uid://deisdaservbnx" path="res://resources/card_art/129_mountain_giant.png" id="1_suqlb"]
+
+[resource]
+script = ExtResource("1_51vvv")
+card_name = "Mountain Giant"
+card_id = "129"
+description = "A mighty fire warrior with ancient powers."
+hp = 39
+attack = 17
+defense = 17
+energy_cost = 1
+card_art = ExtResource("1_suqlb")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "129"

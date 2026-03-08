@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://qoqhttlfv4eb"]
+
+[ext_resource type="Texture2D" uid="uid://c0atr8lwovmum" path="res://resources/card_art/048_twilight_prince.png" id="1_b7tno"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_rd2a1"]
+
+[resource]
+script = ExtResource("1_rd2a1")
+card_name = "Twilight Prince"
+card_id = "048"
+description = "Twilight Prince brings light power to the battle. Sing: Gain 2 life."
+rarity = 1
+hp = 59
+attack = 38
+defense = 24
+energy_cost = 2
+card_art = ExtResource("1_b7tno")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "048"

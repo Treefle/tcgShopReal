@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dbjq2yplhljpd"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_3ad76"]
+[ext_resource type="Texture2D" uid="uid://dr2gs86p6k0iv" path="res://resources/card_art/066_binding_chain.png" id="1_jeowh"]
+
+[resource]
+script = ExtResource("1_3ad76")
+card_name = "Binding Chain"
+card_id = "066"
+description = "Wield Binding Chain to triumph."
+card_type = 2
+rarity = 3
+hp = 85
+attack = 71
+defense = 58
+energy_cost = 4
+card_art = ExtResource("1_jeowh")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "066"
+is_foil = true

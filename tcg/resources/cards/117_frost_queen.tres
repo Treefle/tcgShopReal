@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cahuhoo0fyfwi"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_lk1al"]
+[ext_resource type="Texture2D" uid="uid://crqhtrs41t2n4" path="res://resources/card_art/117_frost_queen.png" id="1_map16"]
+
+[resource]
+script = ExtResource("1_lk1al")
+card_name = "Frost Queen"
+card_id = "117"
+description = "This ice being commands great strength."
+rarity = 2
+hp = 79
+attack = 52
+defense = 48
+energy_cost = 3
+card_art = ExtResource("1_map16")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "117"

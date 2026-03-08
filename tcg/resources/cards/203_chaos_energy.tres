@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bgiwo2oqyeakh"]
+
+[ext_resource type="Texture2D" uid="uid://cuyax12okx2q" path="res://resources/card_art/203_chaos_energy.png" id="1_7khby"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_j4dur"]
+
+[resource]
+script = ExtResource("1_j4dur")
+card_name = "Chaos Energy"
+card_id = "203"
+description = "Chaos Energy protects the bearer. Sing: Gain 1 life."
+card_type = 3
+hp = 47
+attack = 22
+defense = 17
+energy_cost = 1
+card_art = ExtResource("1_7khby")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "203"

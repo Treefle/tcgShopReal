@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cyarutp7gbd1e"]
+
+[ext_resource type="Texture2D" uid="uid://dp6jnbxx8s6l2" path="res://resources/card_art/136_earth_shaper.png" id="1_8xxh6"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_wsy11"]
+
+[resource]
+script = ExtResource("1_wsy11")
+card_name = "Earth Shaper"
+card_id = "136"
+description = "Earth Shaper strikes with devastating force. Sing: A character gains 3 defense."
+rarity = 2
+hp = 71
+attack = 56
+defense = 45
+energy_cost = 3
+card_art = ExtResource("1_8xxh6")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "136"

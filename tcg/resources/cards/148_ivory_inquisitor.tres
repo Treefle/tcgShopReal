@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bd4rdmvysy4dk"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_cvbs2"]
+[ext_resource type="Texture2D" uid="uid://c2p1j11s2od1c" path="res://resources/card_art/148_ivory_inquisitor.png" id="1_lsdu7"]
+
+[resource]
+script = ExtResource("1_cvbs2")
+card_name = "Ivory Inquisitor"
+card_id = "148"
+description = "A mighty light warrior with ancient powers. Sing: Draw a card if you control a character."
+rarity = 1
+hp = 57
+attack = 38
+defense = 23
+energy_cost = 2
+card_art = ExtResource("1_lsdu7")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "148"

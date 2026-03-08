@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d34mabun1t02t"]
+
+[ext_resource type="Texture2D" uid="uid://3qntnpmd0i5n" path="res://resources/card_art/063_corruption.png" id="1_3dnxa"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_qv7sb"]
+
+[resource]
+script = ExtResource("1_qv7sb")
+card_name = "Corruption"
+card_id = "063"
+description = "Corruption reshapes the battlefield. At end of turn: Draw a card if you have less than 3 cards."
+card_type = 1
+hp = 49
+attack = 21
+defense = 15
+energy_cost = 1
+card_art = ExtResource("1_3dnxa")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "063"

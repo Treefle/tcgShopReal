@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://sqopjfgmft4r"]
+
+[ext_resource type="Texture2D" uid="uid://b6yv82yxpp0tk" path="res://resources/card_art/115_cleric_mace.png" id="1_fkow3"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kawic"]
+
+[resource]
+script = ExtResource("1_kawic")
+card_name = "Cleric Mace"
+card_id = "115"
+description = "Cleric Mace protects the bearer. Sing: Return a card from your discard pile to your hand."
+card_type = 2
+rarity = 2
+hp = 85
+attack = 51
+defense = 40
+energy_cost = 3
+card_art = ExtResource("1_fkow3")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "115"

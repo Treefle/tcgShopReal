@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ddk6d22gy1x2g"]
+
+[ext_resource type="Script" path="res://scripts/scan_card_3d.gd" id="1_scan_script"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_scan"]
+size = Vector2(0.24, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape_scan"]
+size = Vector3(0.24, 0.34, 0.02)
+
+[node name="ScanCard3D" type="Area3D"]
+script = ExtResource("1_scan_script")
+collision_layer = 8
+collision_mask = 0
+
+[node name="CardMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_scan")
+rotation_degrees = Vector3(-90, 180, 0)
+
+[node name="PriceLabel" type="Label3D" parent="."]
+position = Vector3(0.06, 0.1, 0.01)
+billboard = 1
+text = "$0"
+font_size = 18
+pixel_size = 0.0012
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95, 0.85, 0.25, 1)
+
+[node name="CardViewport" type="SubViewport" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_scan")

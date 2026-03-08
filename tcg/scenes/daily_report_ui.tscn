@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dpsbnn1xvhv8h"]
+
+[ext_resource type="Script" path="res://scripts/daily_report_ui.gd" id="1_script"]
+
+[node name="DailyReportUI" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+anchors_left = 0.5
+anchors_top = 0.5
+anchors_right = 0.5
+anchors_bottom = 0.5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = 300.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_rect_changed.connect(get_parent_control.get_theme_rect_size)
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DAY 1 COMPLETE"
+alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Total Revenue: $0"
+alignment = 0
+
+[node name="SalesLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+text = "Cards Sold:
+No sales today"
+text_overrun_behavior = 3
+
+[node name="ContinueLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Press any key to continue..."
+alignment = 1

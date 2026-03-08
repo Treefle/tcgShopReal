@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bqa3g0ut2wcw2"]
+
+[ext_resource type="Texture2D" uid="uid://by8x43ju71n6a" path="res://resources/card_art/185_inferno_lord.png" id="1_db3pe"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_piose"]
+
+[resource]
+script = ExtResource("1_piose")
+card_name = "Inferno Lord"
+card_id = "185"
+description = "Inferno Lord strikes with overwhelming force. Sing: Put a counter on this card."
+hp = 50
+attack = 25
+defense = 18
+energy_cost = 1
+card_art = ExtResource("1_db3pe")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "185"

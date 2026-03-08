@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cyitm8qdrnxps"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_0381w"]
+[ext_resource type="Texture2D" uid="uid://doy2gt8vhukb3" path="res://resources/card_art/088_portal_open.png" id="1_psfea"]
+
+[resource]
+script = ExtResource("1_0381w")
+card_name = "Portal Open"
+card_id = "088"
+description = "The power of Portal Open cannot be denied. Sing: Create a 1/1 token."
+card_type = 1
+rarity = 1
+hp = 62
+attack = 40
+defense = 28
+energy_cost = 2
+card_art = ExtResource("1_psfea")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "088"

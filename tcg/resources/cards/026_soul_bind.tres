@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://booupp7sd1tp3"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_e5gwm"]
+[ext_resource type="Texture2D" uid="uid://dwfp3jphirlwk" path="res://resources/card_art/026_soul_bind.png" id="1_sne46"]
+
+[resource]
+script = ExtResource("1_e5gwm")
+card_name = "Soul Bind"
+card_id = "026"
+description = "The power of Soul Bind cannot be denied."
+card_type = 1
+hp = 35
+attack = 26
+defense = 17
+energy_cost = 1
+card_art = ExtResource("1_sne46")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "026"

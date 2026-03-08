@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dyjc8v3dax2d0"]
+
+[ext_resource type="Texture2D" uid="uid://c2l3rkuo37yvv" path="res://resources/card_art/206_ice_storm.png" id="1_i5aot"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_o5pk7"]
+
+[resource]
+script = ExtResource("1_o5pk7")
+card_name = "Ice Storm"
+card_id = "206"
+description = "Ice Storm reshapes the battlefield. Sing: Deal 3 damage to opponent."
+card_type = 1
+rarity = 2
+hp = 85
+attack = 58
+defense = 46
+energy_cost = 3
+card_art = ExtResource("1_i5aot")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "206"

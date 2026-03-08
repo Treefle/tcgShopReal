@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://voxsgx77k1tw"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_bnlg8"]
+[ext_resource type="Texture2D" uid="uid://bwr3qkgtw6hwb" path="res://resources/card_art/103_void_seeker.png" id="1_foevn"]
+
+[resource]
+script = ExtResource("1_bnlg8")
+card_name = "Void Seeker"
+card_id = "103"
+description = "Void Seeker brings shadow power to the battle. Whenever an opponent's character enters: Deal 1 damage to it."
+hp = 45
+attack = 25
+defense = 16
+energy_cost = 1
+card_art = ExtResource("1_foevn")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "103"

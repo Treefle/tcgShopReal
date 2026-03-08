@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cd4b6bav5w0x4"]
+
+[ext_resource type="Texture2D" uid="uid://dua6o1w4piefr" path="res://resources/card_art/194_sapphire_seeker.png" id="1_cjjbi"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xxo2j"]
+
+[resource]
+script = ExtResource("1_xxo2j")
+card_name = "Sapphire Seeker"
+card_id = "194"
+description = "Sapphire Seeker strikes with precise force. Sing: Give a character +1/+1 until end of turn."
+hp = 37
+attack = 17
+defense = 22
+energy_cost = 1
+card_art = ExtResource("1_cjjbi")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "194"

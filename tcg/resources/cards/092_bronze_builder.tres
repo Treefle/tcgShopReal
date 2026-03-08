@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d1sog1v3wouis"]
+
+[ext_resource type="Texture2D" uid="uid://dvcqsa5brjl4e" path="res://resources/card_art/092_bronze_builder.png" id="1_ruduk"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_s3ri6"]
+
+[resource]
+script = ExtResource("1_s3ri6")
+card_name = "Bronze Builder"
+card_id = "092"
+description = "A mighty earth warrior with ancient powers. Sing: Draw a card if you control a character."
+rarity = 1
+hp = 68
+attack = 33
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_ruduk")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "092"

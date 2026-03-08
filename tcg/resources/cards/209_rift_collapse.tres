@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://baa6ym153vqgd"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_12r1u"]
+[ext_resource type="Texture2D" uid="uid://dd13wfwgaadxb" path="res://resources/card_art/209_rift_collapse.png" id="1_qwrwt"]
+
+[resource]
+script = ExtResource("1_12r1u")
+card_name = "Rift Collapse"
+card_id = "209"
+description = "Unleash Rift Collapse on your enemies."
+card_type = 1
+hp = 36
+attack = 26
+defense = 23
+energy_cost = 1
+card_art = ExtResource("1_qwrwt")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "209"

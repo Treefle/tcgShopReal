@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dl8s05k4fmy4e"]
+
+[ext_resource type="Texture2D" uid="uid://c7plfjw3odotu" path="res://resources/card_art/108_plague_doctor.png" id="1_4w4l6"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_8q6ua"]
+
+[resource]
+script = ExtResource("1_8q6ua")
+card_name = "Plague Doctor"
+card_id = "108"
+description = "This nature being commands great strength. Sing: Return a card from your discard pile to your hand."
+rarity = 3
+hp = 97
+attack = 67
+defense = 62
+energy_cost = 4
+card_art = ExtResource("1_4w4l6")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "108"
+is_foil = true

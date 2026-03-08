@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://biel373itbqyr"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_kruye"]
+[ext_resource type="Texture2D" uid="uid://bbcr01de1sh67" path="res://resources/card_art/204_pearl_dreamer.png" id="1_o1lcq"]
+
+[resource]
+script = ExtResource("1_kruye")
+card_name = "Pearl Dreamer"
+card_id = "204"
+description = "A mighty nature warrior with ancient powers. Sing: You may tap 1 resource to reduce opponent's health by 2."
+rarity = 1
+hp = 56
+attack = 32
+defense = 22
+energy_cost = 2
+card_art = ExtResource("1_o1lcq")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "204"

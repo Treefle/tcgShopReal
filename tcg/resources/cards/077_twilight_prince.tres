@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://86i8rvm4h63j"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_0u0cd"]
+[ext_resource type="Texture2D" uid="uid://b2lui0wv3rsx5" path="res://resources/card_art/077_twilight_prince.png" id="1_fjoj3"]
+
+[resource]
+script = ExtResource("1_0u0cd")
+card_name = "Twilight Prince"
+card_id = "077"
+description = "This nature being commands great strength. Whenever an opponent's character enters: Deal 2 damage to it."
+rarity = 1
+hp = 63
+attack = 41
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_fjoj3")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "077"

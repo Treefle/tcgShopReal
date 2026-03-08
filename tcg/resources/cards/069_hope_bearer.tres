@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dn21jmubn3krp"]
+
+[ext_resource type="Texture2D" uid="uid://clrtqvp3gobj0" path="res://resources/card_art/069_hope_bearer.png" id="1_mrsqa"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_q4y6q"]
+
+[resource]
+script = ExtResource("1_q4y6q")
+card_name = "Hope Bearer"
+card_id = "069"
+description = "This arcane being commands great strength. Sing: Reduce cost of your next spell by 1."
+hp = 40
+attack = 17
+defense = 16
+energy_cost = 1
+card_art = ExtResource("1_mrsqa")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "069"

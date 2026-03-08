@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://btywix7005jc4"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_gv8ap"]
+[ext_resource type="Texture2D" uid="uid://fbc7qjqh2qeu" path="res://resources/card_art/062_earth_smith.png" id="1_v1f1p"]
+
+[resource]
+script = ExtResource("1_gv8ap")
+card_name = "Earth Smith"
+card_id = "062"
+description = "Earth Smith protects the bearer. Cannot be targeted by opponent's spells."
+card_type = 2
+hp = 45
+attack = 24
+defense = 21
+energy_cost = 1
+card_art = ExtResource("1_v1f1p")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "062"

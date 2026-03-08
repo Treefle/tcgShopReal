@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bnqt0gnuddbvr"]
+
+[ext_resource type="Texture2D" uid="uid://c1rym1teeg2xt" path="res://resources/card_art/014_temporal_loop.png" id="1_rswf8"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_vh2a2"]
+
+[resource]
+script = ExtResource("1_vh2a2")
+card_name = "Temporal Loop"
+card_id = "014"
+description = "Temporal Loop bends reality to your will. At end of turn: Draw a card if you have less than 3 cards."
+card_type = 1
+rarity = 1
+hp = 57
+attack = 35
+defense = 25
+energy_cost = 2
+card_art = ExtResource("1_rswf8")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "014"

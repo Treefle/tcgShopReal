@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://3cskqmdkb1yw"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://c346s164y3m88" path="res://resources/card_art/012_crystal_guardian.png" id="1_yvc5k"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Crystal Guardian"
+card_id = "012"
+description = "Sing: Deal 2 damage to opponent. You may tap 2 resources to draw a card."
+card_type = 1
+rarity = 1
+hp = 75
+attack = 35
+defense = 50
+energy_cost = 3
+card_art = ExtResource("1_yvc5k")
+background_color = Color(0.85, 0.92, 1, 1)
+frame_color = Color(0.2, 0.6, 1, 1)
+set_name = "Enchanted Realms"
+set_number = "012"

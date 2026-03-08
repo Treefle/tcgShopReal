@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bcp7pa17741sh"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_80yc3"]
+[ext_resource type="Texture2D" uid="uid://d21fyyxflcvc6" path="res://resources/card_art/013_abyssal_demon.png" id="1_na2kv"]
+
+[resource]
+script = ExtResource("1_80yc3")
+card_name = "Abyssal Demon"
+card_id = "013"
+description = "New card - add description"
+rarity = 4
+hp = 50
+attack = 30
+defense = 20
+energy_cost = 2
+card_art = ExtResource("1_na2kv")
+set_name = "Enchanted Realms"

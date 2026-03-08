@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ch1ribqll4du4"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_4fn6l"]
+[ext_resource type="Texture2D" uid="uid://x01kw6rcana6" path="res://resources/card_art/190_light_bearer.png" id="1_qes4s"]
+
+[resource]
+script = ExtResource("1_4fn6l")
+card_name = "Light Bearer"
+card_id = "190"
+description = "Light Bearer strikes with precise force. Cannot be targeted by opponent's spells."
+rarity = 1
+hp = 66
+attack = 34
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_qes4s")
+background_color = Color(0.4, 0.8, 0.5, 1)
+frame_color = Color(0.28, 0.56, 0.35, 1)
+set_name = "Generated Set"
+set_number = "190"

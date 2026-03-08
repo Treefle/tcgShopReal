@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bc2qagia564fj"]
+
+[ext_resource type="Texture2D" uid="uid://c0j2hvsv02qgy" path="res://resources/card_art/180_despair_reaper.png" id="1_hqlds"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_mbir0"]
+
+[resource]
+script = ExtResource("1_mbir0")
+card_name = "Despair Reaper"
+card_id = "180"
+description = "Despair Reaper brings lightning power to the battle. Whenever an opponent's character enters: Deal 2 damage to it."
+rarity = 1
+hp = 64
+attack = 37
+defense = 23
+energy_cost = 2
+card_art = ExtResource("1_hqlds")
+background_color = Color(1, 1, 0.2, 1)
+frame_color = Color(0.7, 0.7, 0.14, 1)
+set_name = "Generated Set"
+set_number = "180"

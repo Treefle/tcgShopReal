@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dj515b7kp8ecv"]
+
+[ext_resource type="Texture2D" uid="uid://dtqiya35f8yrb" path="res://resources/card_art/182_storm_caller.png" id="1_ft0m8"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_l1s3x"]
+
+[resource]
+script = ExtResource("1_l1s3x")
+card_name = "Storm Caller"
+card_id = "182"
+description = "A mighty shadow warrior with ancient powers. Protect your other characters from the first damage each turn."
+hp = 46
+attack = 25
+defense = 23
+energy_cost = 1
+card_art = ExtResource("1_ft0m8")
+background_color = Color(0.3, 0.2, 0.4, 1)
+frame_color = Color(0.21, 0.14, 0.28, 1)
+set_name = "Generated Set"
+set_number = "182"

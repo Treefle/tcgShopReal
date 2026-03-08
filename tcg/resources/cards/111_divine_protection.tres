@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cdlcge7rx36kj"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_d61pl"]
+[ext_resource type="Texture2D" uid="uid://bfums4m1vmmon" path="res://resources/card_art/111_divine_protection.png" id="1_sykx3"]
+
+[resource]
+script = ExtResource("1_d61pl")
+card_name = "Divine Protection"
+card_id = "111"
+description = "Cast Divine Protection to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to it."
+card_type = 1
+hp = 47
+attack = 26
+defense = 22
+energy_cost = 1
+card_art = ExtResource("1_sykx3")
+background_color = Color(0.4, 0.8, 1, 1)
+frame_color = Color(0.28, 0.56, 0.7, 1)
+set_name = "Generated Set"
+set_number = "111"

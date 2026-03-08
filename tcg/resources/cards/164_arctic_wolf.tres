@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://byvad7jt05hml"]
+
+[ext_resource type="Texture2D" uid="uid://bvhbanm7lwxvx" path="res://resources/card_art/164_arctic_wolf.png" id="1_7fl2j"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_gwd4v"]
+
+[resource]
+script = ExtResource("1_gwd4v")
+card_name = "Arctic Wolf"
+card_id = "164"
+description = "This cosmic being commands great strength. Sing: You may tap 1 resource to reduce opponent's health by 1."
+hp = 49
+attack = 24
+defense = 16
+energy_cost = 1
+card_art = ExtResource("1_7fl2j")
+background_color = Color(0.5, 0.3, 1, 1)
+frame_color = Color(0.35, 0.21, 0.7, 1)
+set_name = "Generated Set"
+set_number = "164"

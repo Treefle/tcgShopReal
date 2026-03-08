@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ddpn2e8bh5jk"]
+
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1"]
+[ext_resource type="Texture2D" uid="uid://c1cl5chjfmbi4" path="res://resources/card_art/003_water_sprite.png" id="1_n5iuw"]
+
+[resource]
+script = ExtResource("1_1")
+card_name = "Water Sprite"
+card_id = "003"
+description = "A mystical water spirit that can heal allies and create defensive barriers."
+rarity = 1
+hp = 70
+attack = 40
+defense = 35
+energy_cost = 2
+card_art = ExtResource("1_n5iuw")
+background_color = Color(0.8, 0.9, 1, 1)
+frame_color = Color(0, 0.5, 1, 1)
+set_number = "003"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d4dewmrkq5gt7"]
+
+[ext_resource type="Texture2D" uid="uid://rvctyor8sm2w" path="res://resources/card_art/211_loud_thunder.png" id="1_d2kbh"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_siwh8"]
+
+[resource]
+script = ExtResource("1_siwh8")
+card_name = "Loud Thunder"
+card_id = "211"
+description = "Loud Thunder, guardian of the Void. Sing: A character gains 2 defense."
+rarity = 1
+hp = 60
+attack = 39
+defense = 30
+energy_cost = 2
+card_art = ExtResource("1_d2kbh")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "211"

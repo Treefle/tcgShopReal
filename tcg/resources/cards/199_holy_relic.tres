@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://t6dqmgrwixcs"]
+
+[ext_resource type="Texture2D" uid="uid://cpabkn35gcpbw" path="res://resources/card_art/199_holy_relic.png" id="1_pxhph"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_yt0go"]
+
+[resource]
+script = ExtResource("1_yt0go")
+card_name = "Holy Relic"
+card_id = "199"
+description = "Holy Relic protects the bearer. Cannot be targeted by opponent's spells."
+card_type = 2
+rarity = 3
+hp = 91
+attack = 64
+defense = 59
+energy_cost = 4
+card_art = ExtResource("1_pxhph")
+background_color = Color(1, 1, 0.8, 1)
+frame_color = Color(0.7, 0.7, 0.56, 1)
+set_name = "Generated Set"
+set_number = "199"
+is_foil = true

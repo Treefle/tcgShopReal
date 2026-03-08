@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c5nfvhoks6qbk"]
+
+[ext_resource type="Texture2D" uid="uid://bayylambp52iw" path="res://resources/card_art/149_soul_warden.png" id="1_8aqx6"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_lq4t5"]
+
+[resource]
+script = ExtResource("1_lq4t5")
+card_name = "Soul Warden"
+card_id = "149"
+description = "Soul Warden strikes with unstoppable force. Cannot be targeted by opponent's spells."
+rarity = 2
+hp = 80
+attack = 49
+defense = 38
+energy_cost = 3
+card_art = ExtResource("1_8aqx6")
+background_color = Color(0.6, 0.4, 0.2, 1)
+frame_color = Color(0.42, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "149"

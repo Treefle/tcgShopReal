@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b66kr7ec0mbjt"]
+
+[ext_resource type="Texture2D" uid="uid://lir3ov46o3iu" path="res://resources/card_art/037_neutral_force.png" id="1_0o1se"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_1mysj"]
+
+[resource]
+script = ExtResource("1_1mysj")
+card_name = "Neutral Force"
+card_id = "037"
+description = "This legendary Neutral Force grants strength. Whenever an opponent's character enters: Deal 2 damage to it."
+card_type = 3
+rarity = 1
+hp = 59
+attack = 35
+defense = 26
+energy_cost = 2
+card_art = ExtResource("1_0o1se")
+background_color = Color(0.8, 0.6, 1, 1)
+frame_color = Color(0.56, 0.42, 0.7, 1)
+set_name = "Generated Set"
+set_number = "037"

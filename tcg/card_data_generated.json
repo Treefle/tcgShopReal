@@ -1,0 +1,4402 @@
+[
+  {
+    "name": "Frostbolt",
+    "id": "013",
+    "desc": "Unleash Frostbolt on your enemies. Cannot be targeted by opponent's spells.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 77,
+    "atk": 49,
+    "def": 48,
+    "cost": 3,
+    "price": 16,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Hope Bearer",
+    "id": "014",
+    "desc": "Hope Bearer strikes with unstoppable force.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 41,
+    "atk": 20,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Bronze Builder",
+    "id": "015",
+    "desc": "Bronze Builder, guardian of the Eastern Peaks.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 40,
+    "atk": 28,
+    "def": 18,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Sky Lord",
+    "id": "016",
+    "desc": "This light being commands great strength. Sing: Give a character +1/+1 until end of turn.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 43,
+    "atk": 17,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Rift Collapse",
+    "id": "017",
+    "desc": "Unleash Rift Collapse on your enemies. Sing: Gain 2 life.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 61,
+    "atk": 43,
+    "def": 23,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Yellow Power",
+    "id": "018",
+    "desc": "Yellow Power amplifies your magic.",
+    "type": 3,
+    "rarity": 3,
+    "hp": 93,
+    "atk": 69,
+    "def": 62,
+    "cost": 4,
+    "price": 29,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Dusk Wanderer",
+    "id": "019",
+    "desc": "A mighty ice warrior with ancient powers. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 75,
+    "atk": 55,
+    "def": 48,
+    "cost": 3,
+    "price": 17,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Wild Hunt",
+    "id": "020",
+    "desc": "The power of Wild Hunt cannot be denied.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 62,
+    "atk": 32,
+    "def": 27,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Order Blade",
+    "id": "021",
+    "desc": "Wield Order Blade to triumph. Protect your other characters from the first damage each turn.",
+    "type": 2,
+    "rarity": 3,
+    "hp": 91,
+    "atk": 72,
+    "def": 59,
+    "cost": 4,
+    "price": 31,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Nature Warden",
+    "id": "022",
+    "desc": "This nature being commands great strength. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 43,
+    "atk": 28,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Druid of the Forest",
+    "id": "023",
+    "desc": "Druid of the Forest strikes with swift force. Quest: Deal 4 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 90,
+    "atk": 72,
+    "def": 58,
+    "cost": 4,
+    "price": 32,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Emerald Defender",
+    "id": "024",
+    "desc": "Emerald Defender, guardian of the Eastern Peaks.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 88,
+    "atk": 72,
+    "def": 60,
+    "cost": 4,
+    "price": 26,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Dawn Singer",
+    "id": "025",
+    "desc": "Dawn Singer strikes with precise force.",
+    "type": 0,
+    "rarity": 4,
+    "hp": 108,
+    "atk": 87,
+    "def": 71,
+    "cost": 5,
+    "price": 84,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Lawful Judge",
+    "id": "026",
+    "desc": "Lawful Judge brings cosmic power to the battle.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 95,
+    "atk": 69,
+    "def": 52,
+    "cost": 4,
+    "price": 27,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Amulet of Protection",
+    "id": "027",
+    "desc": "This legendary Amulet of Protection grants strength. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 25,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Pearl Dreamer",
+    "id": "028",
+    "desc": "This earth being commands great strength. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 61,
+    "atk": 43,
+    "def": 26,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Void Seeker",
+    "id": "029",
+    "desc": "Void Seeker brings cosmic power to the battle.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 26,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Dagger of Shadow",
+    "id": "030",
+    "desc": "This legendary Dagger of Shadow grants strength. Cannot be targeted by opponent's spells.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 35,
+    "def": 30,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Arcane Missile",
+    "id": "031",
+    "desc": "The power of Arcane Missile cannot be denied. Sing: Give a character +1/+1 until end of turn.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 76,
+    "atk": 48,
+    "def": 38,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Bow of Wind",
+    "id": "032",
+    "desc": "Bow of Wind amplifies your magic. Sing: Draw a card if you control a character.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 56,
+    "atk": 38,
+    "def": 33,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Chromatic Prism",
+    "id": "033",
+    "desc": "A mighty shadow warrior with ancient powers. Sing: A character gains 2 defense.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 60,
+    "atk": 36,
+    "def": 29,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Gray Sage",
+    "id": "034",
+    "desc": "This ice being commands great strength. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 77,
+    "atk": 49,
+    "def": 43,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Flame Dancer",
+    "id": "035",
+    "desc": "Flame Dancer strikes with precise force.",
+    "type": 0,
+    "rarity": 4,
+    "hp": 119,
+    "atk": 81,
+    "def": 73,
+    "cost": 5,
+    "price": 66,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Chaos Energy",
+    "id": "036",
+    "desc": "Chaos Energy protects the bearer. Cannot be targeted by opponent's spells.",
+    "type": 3,
+    "rarity": 2,
+    "hp": 80,
+    "atk": 47,
+    "def": 37,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Earthquake",
+    "id": "037",
+    "desc": "Unleash Earthquake on your enemies. Sing: Return a card from your discard pile to your hand.",
+    "type": 1,
+    "rarity": 4,
+    "hp": 110,
+    "atk": 78,
+    "def": 76,
+    "cost": 5,
+    "price": 72,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Sapphire Seeker",
+    "id": "038",
+    "desc": "This cosmic being commands great strength. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 36,
+    "atk": 26,
+    "def": 13,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Cosmic Explorer",
+    "id": "039",
+    "desc": "Cosmic Explorer, guardian of the Western Seas. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 27,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Ivory Inquisitor",
+    "id": "040",
+    "desc": "Ivory Inquisitor strikes with precise force. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 5,
+    "hp": 137,
+    "atk": 105,
+    "def": 85,
+    "cost": 6,
+    "price": 124,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Portal Key",
+    "id": "041",
+    "desc": "Portal Key protects the bearer.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 26,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Ring of Power",
+    "id": "042",
+    "desc": "Ring of Power protects the bearer.",
+    "type": 2,
+    "rarity": 3,
+    "hp": 93,
+    "atk": 63,
+    "def": 53,
+    "cost": 4,
+    "price": 28,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Essence Drain",
+    "id": "043",
+    "desc": "Unleash Essence Drain on your enemies. Sing: A character gains 1 defense.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 50,
+    "atk": 21,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Iron Forge Master",
+    "id": "044",
+    "desc": "Iron Forge Master strikes with unstoppable force.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 75,
+    "atk": 58,
+    "def": 44,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Paladin Sword",
+    "id": "045",
+    "desc": "Paladin Sword protects the bearer.",
+    "type": 2,
+    "rarity": 3,
+    "hp": 86,
+    "atk": 67,
+    "def": 61,
+    "cost": 4,
+    "price": 26,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Frost Queen",
+    "id": "046",
+    "desc": "A mighty fire warrior with ancient powers. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 96,
+    "atk": 65,
+    "def": 62,
+    "cost": 4,
+    "price": 30,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Green Stone",
+    "id": "047",
+    "desc": "Equip Green Stone for power.",
+    "type": 3,
+    "rarity": 3,
+    "hp": 90,
+    "atk": 64,
+    "def": 58,
+    "cost": 4,
+    "price": 29,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Protective Aura",
+    "id": "048",
+    "desc": "Unleash Protective Aura on your enemies. Sing: Deal 3 damage to opponent.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 78,
+    "atk": 49,
+    "def": 48,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Celestial Angel",
+    "id": "049",
+    "desc": "A mighty arcane warrior with ancient powers. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 81,
+    "atk": 51,
+    "def": 40,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Star Gazer",
+    "id": "050",
+    "desc": "Star Gazer, guardian of the Frozen North. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 47,
+    "atk": 27,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Pyroclasm",
+    "id": "051",
+    "desc": "Pyroclasm reshapes the battlefield. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 22,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Gold Giver",
+    "id": "052",
+    "desc": "Gold Giver strikes with overwhelming force. Protect your other characters from the first damage each turn.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 17,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Curse Hex",
+    "id": "053",
+    "desc": "Curse Hex reshapes the battlefield. Sing: Create a 1/1 token.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 79,
+    "atk": 57,
+    "def": 43,
+    "cost": 3,
+    "price": 16,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Nightmare King",
+    "id": "054",
+    "desc": "Nightmare King, guardian of the Western Seas. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 60,
+    "atk": 41,
+    "def": 31,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Silver Savior",
+    "id": "055",
+    "desc": "A mighty light warrior with ancient powers. Sing: Gain 2 life.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 39,
+    "def": 29,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Plague Doctor",
+    "id": "056",
+    "desc": "Plague Doctor, guardian of the Burning South.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 45,
+    "atk": 18,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Silent Killer",
+    "id": "057",
+    "desc": "Silent Killer strikes with swift force. Sing: Return a card from your discard pile to your hand.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 38,
+    "def": 32,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Fireball",
+    "id": "058",
+    "desc": "Fireball bends reality to your will. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 1,
+    "rarity": 3,
+    "hp": 98,
+    "atk": 65,
+    "def": 54,
+    "cost": 4,
+    "price": 27,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Cloak of Invisibility",
+    "id": "059",
+    "desc": "Cloak of Invisibility protects the bearer. Cannot be targeted by opponent's spells.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 65,
+    "atk": 39,
+    "def": 31,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Radiant Phoenix",
+    "id": "060",
+    "desc": "Radiant Phoenix, guardian of the Void. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 84,
+    "atk": 51,
+    "def": 40,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Rift Breaker",
+    "id": "061",
+    "desc": "A mighty light warrior with ancient powers. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 45,
+    "atk": 25,
+    "def": 13,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Dream Weaver",
+    "id": "062",
+    "desc": "This arcane being commands great strength. Sing: Deal 1 damage to opponent.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 17,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Blaze Guardian",
+    "id": "063",
+    "desc": "Blaze Guardian strikes with precise force. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 25,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Abyss Walker",
+    "id": "064",
+    "desc": "Abyss Walker strikes with devastating force. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 40,
+    "atk": 24,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Hope Bearer",
+    "id": "065",
+    "desc": "This arcane being commands great strength. Sing: Reduce cost of your next spell by 1.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 40,
+    "atk": 17,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Nightmare King",
+    "id": "066",
+    "desc": "Nightmare King strikes with overwhelming force.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 50,
+    "atk": 17,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Guard Ward",
+    "id": "067",
+    "desc": "Guard Ward bends reality to your will.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 20,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Inferno Lord",
+    "id": "068",
+    "desc": "Inferno Lord, guardian of the Burning South. Sing: Put a counter on this card.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 43,
+    "def": 26,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Radiant Phoenix",
+    "id": "069",
+    "desc": "This ice being commands great strength.",
+    "type": 0,
+    "rarity": 4,
+    "hp": 105,
+    "atk": 81,
+    "def": 76,
+    "cost": 5,
+    "price": 82,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Confusing Mask",
+    "id": "070",
+    "desc": "Confusing Mask amplifies your magic. Protect your other characters from the first damage each turn.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 38,
+    "atk": 26,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Sand Sculptor",
+    "id": "071",
+    "desc": "Sand Sculptor, guardian of the Western Seas. Sing: Put a counter on this card.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 50,
+    "atk": 18,
+    "def": 18,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Renewal",
+    "id": "072",
+    "desc": "Renewal bends reality to your will.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 38,
+    "def": 33,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Amulet of Protection",
+    "id": "073",
+    "desc": "Amulet of Protection protects the bearer. Sing: Reduce cost of your next spell by 1.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 24,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Ethereal Dancer",
+    "id": "074",
+    "desc": "Ethereal Dancer, guardian of the Void. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 21,
+    "def": 17,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Dream Weaver",
+    "id": "075",
+    "desc": "This earth being commands great strength.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 42,
+    "def": 33,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Blessed Healer",
+    "id": "076",
+    "desc": "Blessed Healer strikes with swift force. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 24,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Lost Wanderer",
+    "id": "077",
+    "desc": "A mighty wind warrior with ancient powers. Sing: Gain 1 life.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 18,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Loud Thunder",
+    "id": "078",
+    "desc": "Loud Thunder, guardian of the Burning South.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 18,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Dimension Rift",
+    "id": "079",
+    "desc": "The power of Dimension Rift cannot be denied.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 28,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Magic Bolt",
+    "id": "080",
+    "desc": "The power of Magic Bolt cannot be denied.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 60,
+    "atk": 32,
+    "def": 26,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Light Bearer",
+    "id": "081",
+    "desc": "Light Bearer, guardian of the Frozen North.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 34,
+    "def": 31,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Resurrection",
+    "id": "082",
+    "desc": "Resurrection reshapes the battlefield. Sing: Give a character +1/+1 until end of turn.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 67,
+    "atk": 39,
+    "def": 29,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Earthquake",
+    "id": "083",
+    "desc": "Earthquake reshapes the battlefield. Sing: You may tap 1 resource to reduce opponent's health by 2.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 61,
+    "atk": 42,
+    "def": 25,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Light Bearer",
+    "id": "084",
+    "desc": "This shadow being commands great strength.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 49,
+    "atk": 28,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Beast Call",
+    "id": "085",
+    "desc": "Cast Beast Call to gain the advantage. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 43,
+    "atk": 27,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Renewal",
+    "id": "086",
+    "desc": "Renewal reshapes the battlefield. Sing: A character gains 1 defense.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 17,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Found Champion",
+    "id": "087",
+    "desc": "This shadow being commands great strength. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 63,
+    "atk": 40,
+    "def": 30,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Portal Open",
+    "id": "088",
+    "desc": "Portal Open bends reality to your will. Sing: Gain 1 life.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 27,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Thunderstorm",
+    "id": "089",
+    "desc": "Thunderstorm bends reality to your will. Sing: A character gains 3 defense.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 84,
+    "atk": 51,
+    "def": 39,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Rainbow Prism",
+    "id": "090",
+    "desc": "This legendary Rainbow Prism grants strength. Sing: Put a counter on this card.",
+    "type": 3,
+    "rarity": 0,
+    "hp": 45,
+    "atk": 27,
+    "def": 13,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Shadow Emperor",
+    "id": "091",
+    "desc": "Shadow Emperor, guardian of the Eastern Peaks.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 71,
+    "atk": 54,
+    "def": 38,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Pure Mirror",
+    "id": "092",
+    "desc": "A mighty fire warrior with ancient powers. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 84,
+    "atk": 53,
+    "def": 37,
+    "cost": 3,
+    "price": 17,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Druid of the Forest",
+    "id": "093",
+    "desc": "This nature being commands great strength. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 21,
+    "def": 19,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Stone Throw",
+    "id": "094",
+    "desc": "Unleash Stone Throw on your enemies. Sing: Draw a card if you control a character.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 68,
+    "atk": 33,
+    "def": 25,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Death Scythe",
+    "id": "095",
+    "desc": "Wield Death Scythe to triumph.",
+    "type": 2,
+    "rarity": 3,
+    "hp": 93,
+    "atk": 68,
+    "def": 59,
+    "cost": 4,
+    "price": 32,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Arctic Wolf",
+    "id": "096",
+    "desc": "This nature being commands great strength.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 89,
+    "atk": 63,
+    "def": 56,
+    "cost": 4,
+    "price": 24,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Heart Thief",
+    "id": "097",
+    "desc": "Heart Thief strikes with overwhelming force. Sing: Gain 3 life.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 85,
+    "atk": 49,
+    "def": 44,
+    "cost": 3,
+    "price": 16,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Ethereal Dancer",
+    "id": "098",
+    "desc": "Ethereal Dancer brings earth power to the battle. Sing: Gain 4 life.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 97,
+    "atk": 65,
+    "def": 58,
+    "cost": 4,
+    "price": 30,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Twilight Prince",
+    "id": "099",
+    "desc": "Twilight Prince, guardian of the Frozen North.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 40,
+    "def": 31,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Thunder Wizard",
+    "id": "100",
+    "desc": "Thunder Wizard, guardian of the Void. Sing: A character gains 2 defense.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 57,
+    "atk": 39,
+    "def": 26,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Void Orb",
+    "id": "101",
+    "desc": "Void Orb protects the bearer.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 50,
+    "atk": 25,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Blue Gem",
+    "id": "102",
+    "desc": "Blue Gem amplifies your magic. Sing: Deal 2 damage to opponent.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 58,
+    "atk": 39,
+    "def": 24,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Wind Gust",
+    "id": "103",
+    "desc": "The power of Wind Gust cannot be denied. Sing: Gain 1 life.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 20,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Plague Doctor",
+    "id": "104",
+    "desc": "A mighty shadow warrior with ancient powers. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 62,
+    "atk": 39,
+    "def": 31,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Corruption",
+    "id": "105",
+    "desc": "Corruption reshapes the battlefield. Sing: Create a 1/1 token.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 75,
+    "atk": 48,
+    "def": 44,
+    "cost": 3,
+    "price": 17,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Purple Energy",
+    "id": "106",
+    "desc": "Equip Purple Energy for power.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 61,
+    "atk": 38,
+    "def": 29,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Chain Binder",
+    "id": "107",
+    "desc": "Chain Binder, guardian of the Frozen North. Sing: Gain 6 life.",
+    "type": 0,
+    "rarity": 5,
+    "hp": 135,
+    "atk": 107,
+    "def": 88,
+    "cost": 6,
+    "price": 167,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Chaos Energy",
+    "id": "108",
+    "desc": "This legendary Chaos Energy grants strength. Whenever an opponent's character enters: Deal 3 damage to it.",
+    "type": 3,
+    "rarity": 2,
+    "hp": 77,
+    "atk": 56,
+    "def": 42,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Blazing Inferno",
+    "id": "109",
+    "desc": "Unleash Blazing Inferno on your enemies. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 73,
+    "atk": 57,
+    "def": 47,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Blazing Inferno",
+    "id": "110",
+    "desc": "Cast Blazing Inferno to gain the advantage.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 45,
+    "atk": 28,
+    "def": 18,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Renewal",
+    "id": "111",
+    "desc": "Renewal reshapes the battlefield. Quest: Deal 1 damage whenever opponent plays a spell.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 43,
+    "atk": 24,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Memory Thief",
+    "id": "112",
+    "desc": "Memory Thief brings shadow power to the battle.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 96,
+    "atk": 63,
+    "def": 58,
+    "cost": 4,
+    "price": 29,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Growth Spell",
+    "id": "113",
+    "desc": "Cast Growth Spell to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 18,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Soul Gem",
+    "id": "114",
+    "desc": "Equip Soul Gem for power.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 64,
+    "atk": 42,
+    "def": 28,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Bright Beacon",
+    "id": "115",
+    "desc": "Bright Beacon, guardian of the Void. Sing: Put a counter on this card.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 23,
+    "def": 19,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Orc Axe",
+    "id": "116",
+    "desc": "Orc Axe amplifies your magic.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 21,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "White Light",
+    "id": "117",
+    "desc": "White Light amplifies your magic.",
+    "type": 3,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 17,
+    "def": 18,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Earth Smith",
+    "id": "118",
+    "desc": "This legendary Earth Smith grants strength. Sing: Gain 1 life.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 35,
+    "atk": 17,
+    "def": 17,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Emerald Defender",
+    "id": "119",
+    "desc": "Emerald Defender strikes with overwhelming force. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 22,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Annihilation",
+    "id": "120",
+    "desc": "Cast Annihilation to gain the advantage. Sing: Deal 1 damage to opponent.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 17,
+    "def": 17,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Phantom Rogue",
+    "id": "121",
+    "desc": "This nature being commands great strength. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 73,
+    "atk": 58,
+    "def": 38,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Bind Spirit",
+    "id": "122",
+    "desc": "Unleash Bind Spirit on your enemies.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 24,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Frost Orb",
+    "id": "123",
+    "desc": "Frost Orb amplifies your magic. Sing: Draw a card if you control a character.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 33,
+    "def": 23,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Silver Savior",
+    "id": "124",
+    "desc": "Silver Savior, guardian of the Western Seas. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 67,
+    "atk": 41,
+    "def": 30,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Emerald Defender",
+    "id": "125",
+    "desc": "This earth being commands great strength. Sing: Put a counter on this card.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 83,
+    "atk": 54,
+    "def": 40,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Cosmic Explorer",
+    "id": "126",
+    "desc": "Cosmic Explorer brings light power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 42,
+    "def": 29,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Teleport",
+    "id": "127",
+    "desc": "Teleport bends reality to your will. Sing: Draw a card if you control a character.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 71,
+    "atk": 56,
+    "def": 45,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Hope Bearer",
+    "id": "128",
+    "desc": "Hope Bearer, guardian of the Frozen North. Sing: You may tap 1 resource to reduce opponent's health by 4.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 94,
+    "atk": 71,
+    "def": 56,
+    "cost": 4,
+    "price": 34,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Moonlight Archer",
+    "id": "129",
+    "desc": "Moonlight Archer strikes with swift force. Sing: Gain 1 life.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 18,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Curse Hex",
+    "id": "130",
+    "desc": "Curse Hex reshapes the battlefield. Sing: Reduce cost of your next spell by 1.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 70,
+    "atk": 49,
+    "def": 41,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Thunder Wizard",
+    "id": "131",
+    "desc": "Thunder Wizard brings shadow power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 57,
+    "atk": 34,
+    "def": 33,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Radiant Phoenix",
+    "id": "132",
+    "desc": "A mighty light warrior with ancient powers. Sing: Create a 1/1 token.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 17,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Flame Wave",
+    "id": "133",
+    "desc": "Unleash Flame Wave on your enemies. Sing: Draw a card if you control a character.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 63,
+    "atk": 35,
+    "def": 30,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Temporal Loop",
+    "id": "134",
+    "desc": "Temporal Loop bends reality to your will.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 56,
+    "atk": 35,
+    "def": 28,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Time Keeper",
+    "id": "135",
+    "desc": "Time Keeper brings wind power to the battle.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 79,
+    "atk": 52,
+    "def": 38,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Wild Hunt",
+    "id": "136",
+    "desc": "Unleash Wild Hunt on your enemies. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 57,
+    "atk": 38,
+    "def": 33,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Order Blade",
+    "id": "137",
+    "desc": "Wield Order Blade to triumph.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 68,
+    "atk": 36,
+    "def": 23,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Ivory Inquisitor",
+    "id": "138",
+    "desc": "A mighty light warrior with ancient powers. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 57,
+    "atk": 38,
+    "def": 23,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Ranger Trap",
+    "id": "139",
+    "desc": "Equip Ranger Trap for power. Sing: Return a card from your discard pile to your hand.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 40,
+    "atk": 18,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Thunder Wizard",
+    "id": "140",
+    "desc": "Thunder Wizard strikes with devastating force.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 43,
+    "atk": 20,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Sapphire Seeker",
+    "id": "141",
+    "desc": "A mighty arcane warrior with ancient powers. Protect your other characters from the first damage each turn.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 80,
+    "atk": 57,
+    "def": 42,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Temporal Loop",
+    "id": "142",
+    "desc": "The power of Temporal Loop cannot be denied.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 21,
+    "def": 19,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Dagger of Shadow",
+    "id": "143",
+    "desc": "Dagger of Shadow protects the bearer. Sing: Put a counter on this card.",
+    "type": 2,
+    "rarity": 1,
+    "hp": 67,
+    "atk": 39,
+    "def": 31,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Gold Giver",
+    "id": "144",
+    "desc": "Gold Giver brings light power to the battle. Sing: A character gains 2 defense.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 40,
+    "def": 24,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Blue Gem",
+    "id": "145",
+    "desc": "Wield Blue Gem to triumph. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 56,
+    "atk": 35,
+    "def": 33,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Teleport",
+    "id": "146",
+    "desc": "Teleport bends reality to your will.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 47,
+    "atk": 23,
+    "def": 17,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Beast Tamer",
+    "id": "147",
+    "desc": "Beast Tamer strikes with overwhelming force.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 64,
+    "atk": 36,
+    "def": 33,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Tidal Fury",
+    "id": "148",
+    "desc": "Tidal Fury brings shadow power to the battle. Sing: Gain 1 life.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 39,
+    "atk": 26,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Wizard Hat",
+    "id": "149",
+    "desc": "Wield Wizard Hat to triumph. Sing: Deal 3 damage to opponent.",
+    "type": 2,
+    "rarity": 2,
+    "hp": 72,
+    "atk": 57,
+    "def": 47,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Time Keeper",
+    "id": "150",
+    "desc": "A mighty arcane warrior with ancient powers. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 41,
+    "atk": 20,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Sanctuary",
+    "id": "151",
+    "desc": "Cast Sanctuary to gain the advantage. Sing: Gain 3 life.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 82,
+    "atk": 49,
+    "def": 39,
+    "cost": 3,
+    "price": 16,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Armor of Light",
+    "id": "152",
+    "desc": "This legendary Armor of Light grants strength. Whenever an opponent's character enters: Deal 3 damage to it.",
+    "type": 2,
+    "rarity": 2,
+    "hp": 83,
+    "atk": 52,
+    "def": 47,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Resurrection",
+    "id": "153",
+    "desc": "Cast Resurrection to gain the advantage. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 62,
+    "atk": 36,
+    "def": 29,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Rift Breaker",
+    "id": "154",
+    "desc": "Rift Breaker strikes with overwhelming force.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 83,
+    "atk": 49,
+    "def": 40,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Chaos Gem",
+    "id": "155",
+    "desc": "This legendary Chaos Gem grants strength.",
+    "type": 2,
+    "rarity": 3,
+    "hp": 88,
+    "atk": 66,
+    "def": 53,
+    "cost": 4,
+    "price": 32,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Despair Reaper",
+    "id": "156",
+    "desc": "This earth being commands great strength. Sing: Return a card from your discard pile to your hand.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 49,
+    "atk": 22,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "White Light",
+    "id": "157",
+    "desc": "White Light amplifies your magic. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "type": 3,
+    "rarity": 0,
+    "hp": 38,
+    "atk": 28,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Silent Killer",
+    "id": "158",
+    "desc": "Silent Killer brings lightning power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 39,
+    "def": 31,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Blazing Inferno",
+    "id": "159",
+    "desc": "Blazing Inferno reshapes the battlefield.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 58,
+    "atk": 36,
+    "def": 25,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Ivory Inquisitor",
+    "id": "160",
+    "desc": "Ivory Inquisitor brings ice power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 41,
+    "def": 30,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Flame Dancer",
+    "id": "161",
+    "desc": "Flame Dancer brings earth power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 68,
+    "atk": 34,
+    "def": 32,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Resurrection",
+    "id": "162",
+    "desc": "Unleash Resurrection on your enemies. Sing: Reduce cost of your next spell by 1.",
+    "type": 1,
+    "rarity": 4,
+    "hp": 105,
+    "atk": 83,
+    "def": 74,
+    "cost": 5,
+    "price": 68,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Rewind",
+    "id": "163",
+    "desc": "Unleash Rewind on your enemies. Sing: Put a counter on this card.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 77,
+    "atk": 58,
+    "def": 47,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Holy Knight",
+    "id": "164",
+    "desc": "This light being commands great strength.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 40,
+    "atk": 27,
+    "def": 19,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Celestial Angel",
+    "id": "165",
+    "desc": "Celestial Angel strikes with unstoppable force. Sing: Deal 1 damage to opponent.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 36,
+    "atk": 22,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Druid of the Forest",
+    "id": "166",
+    "desc": "This light being commands great strength. Sing: Give a character +1/+1 until end of turn.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 93,
+    "atk": 63,
+    "def": 57,
+    "cost": 4,
+    "price": 29,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Rainbow Prism",
+    "id": "167",
+    "desc": "Wield Rainbow Prism to triumph.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 63,
+    "atk": 33,
+    "def": 33,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Green Stone",
+    "id": "168",
+    "desc": "Green Stone amplifies your magic. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 58,
+    "atk": 33,
+    "def": 27,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Wonder Child",
+    "id": "169",
+    "desc": "Wonder Child, guardian of the Frozen North. Sing: Give a character +1/+1 until end of turn.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 26,
+    "def": 18,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Blizzard",
+    "id": "170",
+    "desc": "The power of Blizzard cannot be denied.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 41,
+    "def": 32,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Frost Queen",
+    "id": "171",
+    "desc": "This cosmic being commands great strength. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 36,
+    "atk": 26,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Mind Control",
+    "id": "172",
+    "desc": "Cast Mind Control to gain the advantage. Sing: Give a character +1/+1 until end of turn.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 42,
+    "atk": 18,
+    "def": 12,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Dawn Singer",
+    "id": "173",
+    "desc": "A mighty earth warrior with ancient powers. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 79,
+    "atk": 58,
+    "def": 44,
+    "cost": 3,
+    "price": 13,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Thunder Orb",
+    "id": "174",
+    "desc": "Thunder Orb protects the bearer. Cannot be targeted by opponent's spells.",
+    "type": 2,
+    "rarity": 5,
+    "hp": 146,
+    "atk": 108,
+    "def": 83,
+    "cost": 6,
+    "price": 139,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Barbarian Club",
+    "id": "175",
+    "desc": "Equip Barbarian Club for power. Sing: Gain 3 life.",
+    "type": 2,
+    "rarity": 2,
+    "hp": 81,
+    "atk": 55,
+    "def": 40,
+    "cost": 3,
+    "price": 13,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Bright Beacon",
+    "id": "176",
+    "desc": "A mighty nature warrior with ancient powers.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 24,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Rainbow Prism",
+    "id": "177",
+    "desc": "Equip Rainbow Prism for power. Protect your other characters from the first damage each turn.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 57,
+    "atk": 34,
+    "def": 27,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Emerald Defender",
+    "id": "178",
+    "desc": "Emerald Defender brings lightning power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 38,
+    "def": 30,
+    "cost": 2,
+    "price": 4,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Memory Thief",
+    "id": "179",
+    "desc": "A mighty nature warrior with ancient powers.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 18,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Healing Light",
+    "id": "180",
+    "desc": "Healing Light bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 59,
+    "atk": 34,
+    "def": 32,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Order Blade",
+    "id": "181",
+    "desc": "Order Blade protects the bearer.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 17,
+    "def": 22,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Protective Aura",
+    "id": "182",
+    "desc": "Protective Aura reshapes the battlefield. Sing: Create a 1/1 token.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 42,
+    "def": 30,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Shadow Emperor",
+    "id": "183",
+    "desc": "This ice being commands great strength.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 36,
+    "atk": 19,
+    "def": 19,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Cosmic Explorer",
+    "id": "184",
+    "desc": "Cosmic Explorer strikes with devastating force. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 82,
+    "atk": 49,
+    "def": 42,
+    "cost": 3,
+    "price": 12,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Blessed Healer",
+    "id": "185",
+    "desc": "This fire being commands great strength. Cannot be targeted by opponent's spells.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 23,
+    "def": 21,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Radiant Phoenix",
+    "id": "186",
+    "desc": "This nature being commands great strength. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 39,
+    "def": 26,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Yellow Power",
+    "id": "187",
+    "desc": "Yellow Power protects the bearer. Protect your other characters from the first damage each turn.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 56,
+    "atk": 36,
+    "def": 29,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Chromatic Prism",
+    "id": "188",
+    "desc": "Chromatic Prism, guardian of the Western Seas.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 48,
+    "atk": 19,
+    "def": 16,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Unholy Ritual",
+    "id": "189",
+    "desc": "The power of Unholy Ritual cannot be denied. Sing: Create a 1/1 token.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 37,
+    "atk": 23,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Beast Tamer",
+    "id": "190",
+    "desc": "Beast Tamer strikes with swift force. Sing: Deal 1 damage to opponent.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 46,
+    "atk": 19,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Iron Forge Master",
+    "id": "191",
+    "desc": "Iron Forge Master strikes with overwhelming force. Sing: Reduce cost of your next spell by 1.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 84,
+    "atk": 49,
+    "def": 46,
+    "cost": 3,
+    "price": 13,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Obsidian Oath",
+    "id": "192",
+    "desc": "Obsidian Oath strikes with unstoppable force.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 80,
+    "atk": 55,
+    "def": 45,
+    "cost": 3,
+    "price": 18,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Iron Forge Master",
+    "id": "193",
+    "desc": "Iron Forge Master brings shadow power to the battle.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 64,
+    "atk": 43,
+    "def": 33,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Landslide",
+    "id": "194",
+    "desc": "Cast Landslide to gain the advantage. Sing: Put a counter on this card.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 56,
+    "atk": 41,
+    "def": 29,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Prison Cage",
+    "id": "195",
+    "desc": "Unleash Prison Cage on your enemies.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 36,
+    "atk": 26,
+    "def": 23,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Twilight Prince",
+    "id": "196",
+    "desc": "This earth being commands great strength. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 68,
+    "atk": 40,
+    "def": 31,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Rainbow Prism",
+    "id": "197",
+    "desc": "Rainbow Prism amplifies your magic. Protect your other characters from the first damage each turn.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 60,
+    "atk": 39,
+    "def": 30,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      1,
+      1,
+      0.8
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.5599999999999999
+    ]
+  },
+  {
+    "name": "Annihilation",
+    "id": "198",
+    "desc": "Annihilation reshapes the battlefield. Sing: Return a card from your discard pile to your hand.",
+    "type": 1,
+    "rarity": 1,
+    "hp": 70,
+    "atk": 35,
+    "def": 25,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Essence Drain",
+    "id": "199",
+    "desc": "Essence Drain bends reality to your will. Sing: Gain 1 life.",
+    "type": 1,
+    "rarity": 0,
+    "hp": 45,
+    "atk": 24,
+    "def": 17,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Gold Giver",
+    "id": "200",
+    "desc": "Gold Giver, guardian of the Frozen North. Sing: Draw a card if you control a character.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 67,
+    "atk": 37,
+    "def": 24,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      0.3,
+      0.2,
+      0.4
+    ],
+    "frame_color": [
+      0.21,
+      0.13999999999999999,
+      0.27999999999999997
+    ]
+  },
+  {
+    "name": "Orc Axe",
+    "id": "201",
+    "desc": "Orc Axe amplifies your magic. Sing: Put a counter on this card.",
+    "type": 2,
+    "rarity": 0,
+    "hp": 41,
+    "atk": 20,
+    "def": 20,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.8,
+      0.6,
+      1
+    ],
+    "frame_color": [
+      0.5599999999999999,
+      0.42,
+      0.7
+    ]
+  },
+  {
+    "name": "Obsidian Oath",
+    "id": "202",
+    "desc": "Obsidian Oath strikes with precise force.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 77,
+    "atk": 47,
+    "def": 47,
+    "cost": 3,
+    "price": 15,
+    "bg_color": [
+      0.6,
+      0.4,
+      0.2
+    ],
+    "frame_color": [
+      0.42,
+      0.27999999999999997,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Silent Killer",
+    "id": "203",
+    "desc": "This lightning being commands great strength. Sing: Gain 1 life.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 35,
+    "atk": 25,
+    "def": 14,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Storm Caller",
+    "id": "204",
+    "desc": "Storm Caller brings ice power to the battle. Sing: You may tap 1 resource to reduce opponent's health by 4.",
+    "type": 0,
+    "rarity": 3,
+    "hp": 92,
+    "atk": 70,
+    "def": 63,
+    "cost": 4,
+    "price": 24,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  },
+  {
+    "name": "Black Shadow",
+    "id": "205",
+    "desc": "Black Shadow amplifies your magic. Sing: Draw a card if you control a character.",
+    "type": 3,
+    "rarity": 2,
+    "hp": 79,
+    "atk": 47,
+    "def": 37,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Gray Sage",
+    "id": "206",
+    "desc": "Gray Sage brings lightning power to the battle. Protect your other characters from the first damage each turn.",
+    "type": 0,
+    "rarity": 1,
+    "hp": 69,
+    "atk": 36,
+    "def": 25,
+    "cost": 2,
+    "price": 5,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Fireball",
+    "id": "207",
+    "desc": "The power of Fireball cannot be denied. At end of turn: Draw a card if you have less than 3 cards.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 76,
+    "atk": 49,
+    "def": 46,
+    "cost": 3,
+    "price": 14,
+    "bg_color": [
+      0.7,
+      0.9,
+      1
+    ],
+    "frame_color": [
+      0.48999999999999994,
+      0.63,
+      0.7
+    ]
+  },
+  {
+    "name": "Beast Tamer",
+    "id": "208",
+    "desc": "Beast Tamer brings lightning power to the battle.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 50,
+    "atk": 22,
+    "def": 15,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      1,
+      1,
+      0.2
+    ],
+    "frame_color": [
+      0.7,
+      0.7,
+      0.13999999999999999
+    ]
+  },
+  {
+    "name": "Purple Energy",
+    "id": "209",
+    "desc": "Purple Energy amplifies your magic. Sing: Deal 2 damage to opponent.",
+    "type": 3,
+    "rarity": 1,
+    "hp": 55,
+    "atk": 36,
+    "def": 32,
+    "cost": 2,
+    "price": 6,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Soul Warden",
+    "id": "210",
+    "desc": "Soul Warden, guardian of the Eastern Peaks.",
+    "type": 0,
+    "rarity": 0,
+    "hp": 44,
+    "atk": 28,
+    "def": 13,
+    "cost": 1,
+    "price": 2,
+    "bg_color": [
+      0.4,
+      0.8,
+      0.5
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.35
+    ]
+  },
+  {
+    "name": "Lost Wanderer",
+    "id": "211",
+    "desc": "Lost Wanderer strikes with unstoppable force. Sing: A character gains 3 defense.",
+    "type": 0,
+    "rarity": 2,
+    "hp": 81,
+    "atk": 53,
+    "def": 48,
+    "cost": 3,
+    "price": 13,
+    "bg_color": [
+      0.5,
+      0.3,
+      1
+    ],
+    "frame_color": [
+      0.35,
+      0.21,
+      0.7
+    ]
+  },
+  {
+    "name": "Growth Spell",
+    "id": "212",
+    "desc": "Growth Spell reshapes the battlefield.",
+    "type": 1,
+    "rarity": 2,
+    "hp": 84,
+    "atk": 55,
+    "def": 48,
+    "cost": 3,
+    "price": 16,
+    "bg_color": [
+      0.4,
+      0.8,
+      1
+    ],
+    "frame_color": [
+      0.27999999999999997,
+      0.5599999999999999,
+      0.7
+    ]
+  }
+]

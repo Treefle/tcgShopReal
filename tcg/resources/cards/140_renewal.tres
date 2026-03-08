@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bohjrrnugnmn2"]
+
+[ext_resource type="Texture2D" uid="uid://mv6et6is64wd" path="res://resources/card_art/140_renewal.png" id="1_glhgo"]
+[ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_u2uly"]
+
+[resource]
+script = ExtResource("1_u2uly")
+card_name = "Renewal"
+card_id = "140"
+description = "The power of Renewal cannot be denied."
+card_type = 1
+hp = 40
+attack = 19
+defense = 21
+energy_cost = 1
+card_art = ExtResource("1_glhgo")
+background_color = Color(1, 0.4, 0.2, 1)
+frame_color = Color(0.7, 0.28, 0.14, 1)
+set_name = "Generated Set"
+set_number = "140"
