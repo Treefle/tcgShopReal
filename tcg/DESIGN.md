@@ -270,3 +270,24 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - **Resources:** same as energy. Spent from the energy pool.
 - **Counters:** no cap per card. Data-driven, +1/+1 each.
 - **Card generator:** `addons/card_data_generator/card_generator.gd` ability templates now use the allowed trigger and effect list. Not run or tested in Godot here.
+
+## 25. Shop gameplay (design in progress)
+
+Decided so far:
+- **Core loop:** buy, stock, sell, review.
+- **Customers:** each customer has a want list (specific cards or a price tier). They buy if it's in stock at a fair price.
+- **Price:** base value × condition × grade (secret condition score and grade), then a ±10% negotiation margin.
+- **Condition disputes:** the customer states the condition they think the card is in. The player chooses to sell at the customer's condition or their own.
+  - If the player keeps their own rating and the customer walks, the prompt "the customer was right" appears.
+- **Writer:** the player writes the condition on the sticker.
+- **Sourcing:** packs, and booster boxes of 20 packs. Customers sell singles or trade toward more expensive cards.
+- **Trade-in:** both cash and trade-up are allowed.
+- **Boxes:** bought whole at a fixed wholesale cost, opened into 20 packs.
+- **Grading:** send out, return a CGA slab after a set number of in-game days.
+- **End-of-day review:** sales, margins, and dispute outcomes.
+
+To clarify:
+- "The customer was right": what does the prompt mean when the player's own rating stands? (See the next question.)
+- Cash vs. trade-up: when is each option offered?
+- Box wholesale cost and pack value.
+- Grading turnaround in days.
