@@ -328,3 +328,7 @@ Open: none for this section.
 - **Reputation:** each sale, dispute, and walk-out changes a shop reputation score. High reputation unlocks the best rewards: better customers, bigger want lists, and top-tier grading. "The customer was right" lowers it.
 - **Shelf price tags:** every shelf shows a visible digital price display, like a modern shelf screen. It shows the price you set, which carries the ±10% negotiation margin, and customers react to it.
 - **Restock orders:** a supplier screen takes orders for packs, boxes, and singles. Orders arrive the next morning, so buying costs a day of planning.
+- **Want-list board (4):** a simple wall where customers pin the cards they want. Shows demand; stock to it.
+- **Grading (5):** no added risk. The grade always reflects the card's hidden condition score.
+- **Shop upgrades (6):** a big part of the game. Shelves, cases, and a grading station unlock over time. Newer equipment improves quality of life.
+- **End-of-day screen (7):** a Stardew Valley-style summary of the day: sales, negotiations, disputes, walk-outs, and revenue.
