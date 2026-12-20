@@ -42,10 +42,12 @@ Condition is stored **on the card instance**, not on the card definition. Two co
 - The written condition is **player-managed**. The player decides and writes it. This is the condition minigame and is built after the store (see §10).
 
 ### 3.2 Data
+- Every card starts **ungraded and unconditioned**: the sticker is blank and the card has no grade.
 - Each card instance stores:
   - `condition_written` (string or enum; blank until written). **Visible to customers** on the sticker.
-  - `condition_true` (secret, data-driven; never shown in the UI). This is the real condition used for pricing.
-- Pricing uses the true condition. The written sticker may differ, and that gap is the minigame.
+  - `condition_score` (integer 1–100; secret, data-driven; never shown in the UI). This is the real condition used for pricing.
+- Pricing uses `condition_score`. The written sticker may differ, and that gap is the minigame.
+- Open: how the 1–100 score maps to the NM / LP / MP / HP / DMG bands the player writes.
 
 ### 3.3 Customer disputes
 - Customers can see the sticker and may **debate the written condition**. Eagle-eyed customers may notice a mismatch with the card's true condition.
