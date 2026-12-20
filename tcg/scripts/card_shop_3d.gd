@@ -1808,6 +1808,9 @@ func _check_end_of_day_condition() -> void:
 	# Only trigger end-of-day if it's past closing time and all customers are gone
 	if waiting_for_day_end or store_is_open:
 		return
+	# Never end the day on a day the store hasn't opened yet (e.g. the clock is already past close).
+	if not store_has_been_open:
+		return
 	
 	# Must be after store close hour to end the day
 	if GameStateManager.current_hour < GameStateManager.store_close_hour:
