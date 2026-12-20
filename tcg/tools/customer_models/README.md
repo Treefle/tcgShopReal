@@ -12,3 +12,13 @@ To regenerate:
 3. Run `export.js` with Playwright, pointed at the served page.
 
 These are placeholder-quality models. Blender wasn't available here, so they haven't been hand-modeled.
+
+## Blender pass (current)
+
+The GLBs in `resources/customers/` now come from Blender 5.0 via `build_customers.py`:
+
+- Set up a Python 3.11 environment and install `bpy` (Blender as a module).
+- `python build_customers.py -- <out_dir> --preview <png>` writes the three GLBs.
+- `preview_cycles.py` renders a CPU Cycles preview into `bpyout/preview.png`. The Workbench renderer needs libEGL, which isn't installed here.
+
+Each character is one joined mesh with bevelled edges and per-part materials. About 2.3k–3k faces each.

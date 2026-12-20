@@ -373,4 +373,5 @@ Open: none for this section.
 
 - **Three customers:** Collector (tall, charcoal coat, round glasses, satchel), Kid (short, orange hoodie, blue backpack, backwards cap), Regular (stocky, mustard cardigan, bun, cream tote).
 - **Files:** `resources/customers/collector.glb`, `kid.glb`, `regular.glb`. Source and export script in `tools/customer_models/`.
-- **Not done:** Blender wasn't available, so these are procedural primitives, not hand-modeled. Not yet wired into `customer_3d.tscn`, which still uses a capsule.
+- **Blender pass:** the GLBs now come from Blender 5.0 (`tools/customer_models/build_customers.py`): one joined, bevelled mesh per customer, about 2.3k–3k faces, per-part materials.
+- **Not done:** still primitive-built, not sculpted or retopologised. No rig or animation yet. Not wired into `customer_3d.tscn`, which still uses a capsule.
