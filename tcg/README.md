@@ -33,6 +33,14 @@ Following **Pokemon TCG rules**:
 - Consistent styling through shared prefab/scene
 - Stat display for character cards
 
+### Duel Prototype (New)
+- Playable duel scene: `scenes/duel_scene.tscn`
+- Human vs AI turn-based match flow
+- Inkwell-style dual-purpose resource system (`can_be_inked` cards)
+- Creature-first combat with Item/Spell support and Location cards
+- Elemental triangle combat modifier (Fire > Earth > Water > Fire)
+- Rules and deckbuilding spec in `DUEL_RULES.md`
+
 ## Project Structure
 
 ```

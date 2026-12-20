@@ -47,6 +47,7 @@ func _ready() -> void:
 	card_type_option.add_item("Spell", CardData.CardType.SPELL)
 	card_type_option.add_item("Item", CardData.CardType.ITEM)
 	card_type_option.add_item("Energy", CardData.CardType.ENERGY)
+	card_type_option.add_item("Location", CardData.CardType.LOCATION)
 	
 	# Setup rarity dropdown
 	card_rarity_option.add_item("Common", CardData.Rarity.COMMON)
@@ -129,6 +130,7 @@ func _on_new_card_pressed() -> void:
 	type_option.add_item("Spell", CardData.CardType.SPELL)
 	type_option.add_item("Item", CardData.CardType.ITEM)
 	type_option.add_item("Energy", CardData.CardType.ENERGY)
+	type_option.add_item("Location", CardData.CardType.LOCATION)
 	vbox.add_child(type_option)
 	
 	var rarity_label = Label.new()
@@ -321,7 +323,7 @@ func _on_generate_pressed() -> void:
 	status_label.text = "Generation complete!"
 
 func _build_default_prompt() -> String:
-	var card_type_name = ["Character", "Spell", "Item", "Energy"][card_type_option.get_selected_id()]
+	var card_type_name = card_type_option.get_item_text(card_type_option.get_selected())
 	var rarity_name = card_rarity_option.get_item_text(card_rarity_option.get_selected())
 	
 	var prompt = """Generate a card description for a TCG card with these properties:

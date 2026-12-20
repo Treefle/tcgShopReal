@@ -20,7 +20,15 @@ enum CardType {
 	CHARACTER,
 	SPELL,
 	ITEM,
-	ENERGY
+	ENERGY,
+	LOCATION
+}
+
+enum Element {
+	NEUTRAL,
+	FIRE,
+	WATER,
+	EARTH
 }
 
 ## Core card properties
@@ -29,12 +37,16 @@ enum CardType {
 @export_multiline var description: String = ""
 @export var card_type: CardType = CardType.CHARACTER
 @export var rarity: Rarity = Rarity.COMMON
+@export var element: Element = Element.NEUTRAL
+@export var can_be_inked: bool = true
 
 ## Character stats (for character cards)
 @export var hp: int = 0
 @export var attack: int = 0
 @export var defense: int = 0
 @export var energy_cost: int = 0
+@export var location_power_bonus: int = 0
+@export var duel_text: String = ""
 
 ## Visual properties
 @export var card_art: Texture2D
@@ -77,4 +89,43 @@ func get_type_name() -> String:
 			return "Item"
 		CardType.ENERGY:
 			return "Energy"
+		CardType.LOCATION:
+			return "Location"
 	return "Unknown"
+
+func get_element_name() -> String:
+	match element:
+		Element.FIRE:
+			return "Fire"
+		Element.WATER:
+			return "Water"
+		Element.EARTH:
+			return "Earth"
+	return "Neutral"
+
+static func element_from_string(element_name: String) -> Element:
+	match element_name.to_lower():
+		"fire":
+			return Element.FIRE
+		"water":
+			return Element.WATER
+		"earth":
+			return Element.EARTH
+		_:
+			return Element.NEUTRAL
+
+static func get_elemental_bonus(attack_element: Element, defend_element: Element) -> int:
+	if attack_element == Element.NEUTRAL or defend_element == Element.NEUTRAL:
+		return 0
+
+	if (attack_element == Element.FIRE and defend_element == Element.EARTH) \
+	or (attack_element == Element.EARTH and defend_element == Element.WATER) \
+	or (attack_element == Element.WATER and defend_element == Element.FIRE):
+		return 1
+
+	if (attack_element == Element.EARTH and defend_element == Element.FIRE) \
+	or (attack_element == Element.WATER and defend_element == Element.EARTH) \
+	or (attack_element == Element.FIRE and defend_element == Element.WATER):
+		return -1
+
+	return 0

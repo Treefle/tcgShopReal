@@ -101,6 +101,8 @@ func build_prompt(card: CardData) -> String:
 			positive_prompt += "magical item, artifact, enchanted object, "
 		CardData.CardType.ENERGY:
 			positive_prompt += "energy orb, magical crystal, power source, glowing, "
+		CardData.CardType.LOCATION:
+			positive_prompt += "fantasy environment, dramatic landscape, strategic battleground, "
 	
 	# Add color and rarity-based visual styling
 	match card.rarity:

@@ -47,6 +47,11 @@ card_names = {
         "Dwarf Hammer", "Orc Axe", "Wizard Hat", "Rogue Dagger", "Paladin Sword",
         "Barbarian Club", "Bard Lute", "Ranger Trap", "Monk Fists", "Cleric Mace"
     ],
+    "location": [
+        "Volcanic Ridge", "Coral Harbor", "Ancient Grove", "Crimson Canyon", "Tidal Ruins",
+        "Mossroot Hollow", "Sunscorch Plateau", "Moonlit Delta", "Stoneheart Citadel", "Mistwood Shrine",
+        "Ashen Crater", "Rivergate Outpost", "Rootspire Sanctuary", "Blazing Frontier", "Whispering Wetlands"
+    ],
     "energy": [
         "Red Crystal", "Blue Gem", "Green Stone", "Yellow Power", "Purple Energy",
         "White Light", "Black Shadow", "Rainbow Prism", "Neutral Force", "Chaos Energy"
@@ -95,13 +100,13 @@ descriptions_base = {
     ]
 }
 
-elements = ["fire", "ice", "lightning", "earth", "wind", "light", "shadow", "arcane", "nature", "cosmic"]
+elements = ["fire", "water", "earth", "neutral"]
 places = ["the Frozen North", "the Burning South", "the Eastern Peaks", "the Western Seas", "the Void"]
 attributes = ["devastating", "precise", "overwhelming", "swift", "unstoppable"]
 
 def generate_card_data(card_id, name, card_type, rarity, element):
     """Generate a single card's data"""
-    type_map = {0: "character", 1: "spell", 2: "item", 3: "energy"}
+    type_map = {0: "character", 1: "spell", 2: "item", 3: "energy", 4: "location"}
     type_name = type_map.get(card_type, "character")
     
     # Determine stats based on rarity
@@ -127,12 +132,14 @@ def generate_card_data(card_id, name, card_type, rarity, element):
     elif type_name == "spell":
         base_desc = random.choice(descriptions_base["spell"])
         desc = base_desc.format(name=name)
+    elif type_name == "location":
+        desc = f"While {name} is in play, your {element} creatures gain +1 attack."
     else:
         base_desc = random.choice(descriptions_base["item"])
         desc = base_desc.format(name=name)
     
     # Add ability
-    if random.random() > 0.3:  # 70% have special abilities
+    if random.random() > 0.3 and type_name != "location":  # 70% have special abilities
         dmg = rarity + 1
         ability = random.choice(abilities).format(dmg)
         desc = desc + " " + ability
@@ -140,15 +147,9 @@ def generate_card_data(card_id, name, card_type, rarity, element):
     # Color based on element
     color_map = {
         "fire": (1, 0.4, 0.2),
-        "ice": (0.4, 0.8, 1),
-        "lightning": (1, 1, 0.2),
+        "water": (0.35, 0.7, 1),
         "earth": (0.6, 0.4, 0.2),
-        "wind": (0.7, 0.9, 1),
-        "light": (1, 1, 0.8),
-        "shadow": (0.3, 0.2, 0.4),
-        "arcane": (0.8, 0.6, 1),
-        "nature": (0.4, 0.8, 0.5),
-        "cosmic": (0.5, 0.3, 1),
+        "neutral": (0.75, 0.75, 0.75),
     }
     
     color = color_map.get(element, (0.9, 0.9, 0.9))
@@ -168,6 +169,9 @@ def generate_card_data(card_id, name, card_type, rarity, element):
     price_variance = random.randint(-int(base_price * 0.2), int(base_price * 0.2))
     price = max(1, base_price + price_variance)
     
+    can_be_inked = random.random() > 0.12
+    location_power_bonus = 1 if type_name == "location" else 0
+
     return {
         "name": name,
         "id": card_id,
@@ -178,6 +182,10 @@ def generate_card_data(card_id, name, card_type, rarity, element):
         "atk": attack,
         "def": defense,
         "cost": cost,
+        "element": element,
+        "can_be_inked": can_be_inked,
+        "duel_text": desc,
+        "location_power_bonus": location_power_bonus,
         "price": price,
         "bg_color": color,
         "frame_color": (color[0] * 0.7, color[1] * 0.7, color[2] * 0.7),
@@ -191,20 +199,20 @@ random.seed(42)  # For consistency
 
 # Generate diverse card mix
 for i in range(200):
-    # Determine type: 50% characters, 30% spells, 15% items, 5% energy
+    # Determine type: 62% characters, 18% spells, 14% items, 6% locations
     rand = random.random()
-    if rand < 0.5:
+    if rand < 0.62:
         card_type = 0  # Character
         name = random.choice(card_names["character"])
-    elif rand < 0.8:
+    elif rand < 0.80:
         card_type = 1  # Spell
         name = random.choice(card_names["spell"])
-    elif rand < 0.95:
+    elif rand < 0.94:
         card_type = 2  # Item
         name = random.choice(card_names["item"])
     else:
-        card_type = 3  # Energy
-        name = random.choice(card_names["energy"])
+        card_type = 4  # Location
+        name = random.choice(card_names["location"])
     
     # Determine rarity: 40% common, 30% uncommon, 15% rare, 10% holo, 4% ultra, 1% secret
     rand = random.random()

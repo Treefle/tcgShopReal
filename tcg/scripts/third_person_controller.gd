@@ -139,7 +139,9 @@ func _ensure_input_map() -> void:
 	_add_action("jump", [KEY_SPACE])
 	_add_action("sprint", [KEY_SHIFT])
 	_add_action("interact", [KEY_E])
+	_add_action("duel_customer", [KEY_G])
 	_add_action("open_product", [KEY_F])
+	_add_action("stats_screen", [KEY_S])
 	_add_action("build_mode", [KEY_B])
 	_add_action("build_shelf", [KEY_1])
 	_add_action("build_checkout", [KEY_2])
@@ -156,10 +158,10 @@ func _add_action(action_name: String, keys: Array) -> void:
 		if not InputMap.action_has_event(action_name, event):
 			InputMap.action_add_event(action_name, event)
 
-func _add_mouse_action(action_name: String, button_index: int) -> void:
+func _add_mouse_action(action_name: String, button: MouseButton) -> void:
 	if not InputMap.has_action(action_name):
 		InputMap.add_action(action_name)
 	var event := InputEventMouseButton.new()
-	event.button_index = button_index
+	event.button_index = button
 	if not InputMap.action_has_event(action_name, event):
 		InputMap.action_add_event(action_name, event)
