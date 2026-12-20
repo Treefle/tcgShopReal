@@ -390,3 +390,12 @@ Open: none for this section.
 - **Model:** `customer_3d.tscn` swaps the capsule for a `ModelRoot` node. `customer_3d.gd` loads one of `resources/customers/{collector,kid,regular}.glb` by `customer_index` (modulo 3) and rotates it to face the walk direction.
 - **Animation mapping:** walking to a shelf or checkout plays `walk`. Arriving at the shelf plays `browse`. Waiting and done play `idle`. `haggle` is in the model but not yet triggered, since the haggle prompt UI isn't built.
 - **Not verified in Godot:** no Godot binary in this container. The model's forward axis (`rotation.y = PI`) is an assumption to check on first run. The raised-arm weight issue from §35 still applies.
+
+## 37. Walkable map, build mode, supply terminal
+
+- **Walkable map:** `scripts/shop_grid.gd` is a 0.5 m grid over the 21 m floor. Shelves, counters and blocking props stamp their footprint in. Each cell is padded by 0.45 m so customers keep off furniture and don't slide along it. Customers path with A* (`find_path`) and re-route when the layout changes.
+- **Ground:** customers are pinned to floor height (`GROUND_Y` 0.1). The collision capsule sits above the feet, matching the model.
+- **Build mode (B):** hotbar keys 1–9 pick shelf, checkout, self-checkout, display table, bench, plant, rug, binder case and lamp. A snapped ghost turns red when placement is invalid. Invalid includes overlap, going off the walkable area, no stock or cash, and any placement that cuts a shelf, counter or the terminal off from the customer door. X rotates 90°. LMB places, RMB sells. Shelves and counters cost cash as before; props use stock. Sales refund half the price.
+- **Supply terminal:** a fixture at the back wall. E opens it while aimed. It unlocks tiers (tier 1 costs $300) and orders stock. Orders arrive at the start of the next day. Esc closes it. The game pauses while it's open.
+- **Style:** floor is warm wood and walls are cream, from the character palette. Shelves, counters and lighting are not restyled yet.
+- **Not verified in Godot.** Pending a play test.

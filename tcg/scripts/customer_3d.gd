@@ -6,14 +6,15 @@ signal checkout_complete(total_price: int)
 
 @export var move_speed := 2.4
 
-## Counter footprint matches checkout_counter_3d (2.6 x 0.8 m body).
-const COUNTER_HALF_X := 1.3
-const COUNTER_HALF_Z := 0.4
-const CLEARANCE := 0.45
-const WAYPOINT_REACH := 0.35
+const GROUND_Y := 0.1      # top of the shop floor
 const ARRIVE_DISTANCE := 0.3
+const WAYPOINT_REACH := 0.35
+const ROUTE_GIVE_UP := 4.0
+static var nav_grid: ShopGrid = null
 var _route: Array[Vector3] = []
 var _route_target := Vector3.INF
+var _route_version := -1
+var _route_fail_time := 0.0
 @export var max_items := 3
 @export var scan_card_scene: PackedScene
 
@@ -53,6 +54,10 @@ enum State { WALK_TO_SHELF, WALK_TO_CHECKOUT, WAITING, DONE }
 var state := State.WALK_TO_SHELF
 
 func setup(available_shelves: Array[Shelf3D], checkout: CheckoutCounter3D, scan_scene: PackedScene, card_pool: Array[CardData] = [], customer_index: int = 0) -> bool:
+	# Collision capsule sits above the feet so the origin is at floor level, like the model.
+	var shape_node := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if shape_node:
+		shape_node.position.y = 0.7
 	shelves = available_shelves
 	checkout_point = checkout
 	scan_card_scene = scan_scene
@@ -102,6 +107,9 @@ func mark_duel_complete() -> void:
 	has_dueled_player = true
 
 func _physics_process(delta: float) -> void:
+	# Keep feet on the floor: no gravity, no drifting up or down.
+	global_position.y = GROUND_Y
+	velocity.y = 0.0
 	match state:
 		State.WALK_TO_SHELF:
 			_move_towards(_get_shelf_target(), delta)
@@ -115,16 +123,27 @@ func _physics_process(delta: float) -> void:
 			_play_anim("idle")
 
 func _move_towards(target: Vector3, delta: float) -> void:
-	if target != _route_target:
+	var grid_version := nav_grid.version if nav_grid else -1
+	if target != _route_target or grid_version != _route_version:
 		_route_target = target
+		_route_version = grid_version
 		_route = _build_route(target)
-	# Drop waypoints we've reached; the last point is the real target.
+	if _route.is_empty():
+		# No way through yet (e.g. the player just blocked the aisle). Wait, then give up.
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_route_fail_time += delta
+		if _route_fail_time > ROUTE_GIVE_UP:
+			_route_fail_time = 0.0
+			_on_reached_target()
+		return
+	_route_fail_time = 0.0
+
 	while _route.size() > 1 and _flat_distance(global_position, _route[0]) < WAYPOINT_REACH:
 		_route.pop_front()
 	var goal: Vector3 = _route[0]
 	var is_final := _route.size() == 1
-	var reach := ARRIVE_DISTANCE if is_final else WAYPOINT_REACH
-	if _flat_distance(global_position, goal) < reach:
+	if _flat_distance(global_position, goal) < (ARRIVE_DISTANCE if is_final else WAYPOINT_REACH):
 		if is_final:
 			_on_reached_target()
 		else:
@@ -132,7 +151,7 @@ func _move_towards(target: Vector3, delta: float) -> void:
 		return
 
 	var direction := goal - global_position
-	direction.y = 0
+	direction.y = 0.0
 	direction = direction.normalized()
 	_play_anim("walk")
 	look_at(global_position + direction, Vector3.UP)
@@ -142,50 +161,11 @@ func _move_towards(target: Vector3, delta: float) -> void:
 	velocity.z = direction.z * move_speed
 	move_and_slide()
 
-## Route to target, going around the checkout counter if the straight line would cross it.
 func _build_route(target: Vector3) -> Array[Vector3]:
-	var route: Array[Vector3] = []
-	if checkout_point == null or not _segment_blocked(global_position, target):
-		route.append(target)
-		return route
-	var best: Vector3 = Vector3.ZERO
-	var best_cost := INF
-	for corner in _counter_corners():
-		if _segment_blocked(global_position, corner) or _segment_blocked(corner, target):
-			continue
-		var cost := _flat_distance(global_position, corner) + _flat_distance(corner, target)
-		if cost < best_cost:
-			best_cost = cost
-			best = corner
-	if best_cost < INF:
-		route.append(best)
-	route.append(target)
-	return route
-
-## Counter footprint corners in world space, padded so the customer clears the edges.
-func _counter_corners() -> Array[Vector3]:
-	var xf := checkout_point.global_transform
-	var hx := COUNTER_HALF_X + CLEARANCE
-	var hz := COUNTER_HALF_Z + CLEARANCE
-	var out: Array[Vector3] = []
-	for sx in [-1.0, 1.0]:
-		for sz in [-1.0, 1.0]:
-			out.append(xf * Vector3(sx * hx, 0.0, sz * hz))
-	return out
-
-func _segment_blocked(from: Vector3, to: Vector3) -> bool:
-	if checkout_point == null:
-		return false
-	var inv := checkout_point.global_transform.affine_inverse()
-	var a := inv * from
-	var b := inv * to
-	var hx := COUNTER_HALF_X + CLEARANCE
-	var hz := COUNTER_HALF_Z + CLEARANCE
-	for i in range(1, 21):
-		var p := a.lerp(b, float(i) / 21.0)
-		if absf(p.x) < hx and absf(p.z) < hz:
-			return true
-	return false
+	if nav_grid == null:
+		var direct: Array[Vector3] = [target]
+		return direct
+	return nav_grid.find_path(global_position, target)
 
 func _flat_distance(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()

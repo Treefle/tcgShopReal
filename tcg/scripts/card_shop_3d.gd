@@ -35,8 +35,17 @@ var active_customer: Customer3D = null
 var spawn_timer := 0.0
 var cash_balance := 0
 var build_mode := false
-var held_buildable: Node3D = null
-var pending_build_type := ""
+var props_root: Node3D = null
+var terminal_ui: ShopTerminalUI = null
+var nav_grid := ShopGrid.new()
+var owned_stock: Dictionary = {}     # catalog id -> count delivered
+var pending_orders: Dictionary = {}  # catalog id -> count arriving next morning
+var unlocked_tier := 0
+var build_index := -1
+var build_yaw := 0.0
+var ghost: ShopProp = null
+var ghost_key := ""
+var ghost_valid := false
 var is_opening_product := false
 var celebration_layer: CanvasLayer = null
 var celebration_flash: ColorRect = null
@@ -78,12 +87,6 @@ var store_has_been_open := false  # Track if store was ever opened
 var ui_initialized := false
 var frame_counter := 0
 
-const SHELF_COST := 50
-const CHECKOUT_COST := 120
-const SELF_CHECKOUT_COST := 160
-const SHELF_SELL := 25
-const CHECKOUT_SELL := 60
-const SELF_CHECKOUT_SELL := 80
 const BOOSTER_BOX_PACK_COUNT := 10
 
 func _ready() -> void:
@@ -91,6 +94,7 @@ func _ready() -> void:
 	
 	_collect_shelves()
 	_collect_checkouts()
+	_setup_build_world()
 	cash_balance = starting_cash
 	booster_pack_system = BoosterPack.new()
 	_setup_carry()
@@ -115,6 +119,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("stats_screen"):
 		_toggle_stats_screen()
 
+	if event.is_action_pressed("build_mode"):
+		_toggle_build_mode()
+	if build_mode and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_X:
+			build_yaw = fmod(build_yaw + 90.0, 360.0)
+			ghost_key = ""
+		elif event.keycode >= KEY_1 and event.keycode <= KEY_9:
+			_select_build_index(event.keycode - KEY_1)
+	if build_mode and event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			_build_place()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_build_sell()
+
 	if event.is_action_pressed("carry_take"):
 		_try_take_products()
 	if event.is_action_pressed("carry_drop"):
@@ -122,7 +140,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Handle interact action for checking out customers
 	if event.is_action_pressed("interact"):
-		_try_checkout_customer()
+		if _aimed_terminal() != null:
+			_open_terminal()
+		else:
+			_try_checkout_customer()
 	
 	# Handle celebration UI dismissal
 	if is_showing_celebration:
@@ -1637,110 +1658,295 @@ func _pick_checkout() -> CheckoutCounter3D:
 		return null
 	return checkouts[0]
 
+## ---- World setup ----
+
+func _setup_build_world() -> void:
+	props_root = Node3D.new()
+	props_root.name = "Props"
+	add_child(props_root)
+	_apply_shop_style()
+	_spawn_terminal()
+	terminal_ui = ShopTerminalUI.new()
+	add_child(terminal_ui)
+	terminal_ui.unlock_requested.connect(_on_unlock_requested)
+	terminal_ui.order_requested.connect(_on_order_requested)
+	terminal_ui.closed.connect(_close_terminal)
+	Customer3D.nav_grid = nav_grid
+	_rebuild_nav()
+
+func _apply_shop_style() -> void:
+	_tint_mesh(get_node_or_null("Floor/Mesh") as MeshInstance3D, ShopCatalog.WOOD_FLOOR)
+	_tint_mesh(get_node_or_null("BackWall/Mesh") as MeshInstance3D, ShopCatalog.WALL)
+	_tint_mesh(get_node_or_null("FrontWall/Mesh") as MeshInstance3D, ShopCatalog.WALL)
+
+func _tint_mesh(mesh_node: MeshInstance3D, col: Color) -> void:
+	if mesh_node == null:
+		return
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mat.roughness = 0.9
+	mesh_node.material_override = mat
+
+func _spawn_terminal() -> void:
+	var terminal := ShopProp.create(ShopCatalog.entry("terminal"))
+	props_root.add_child(terminal)
+	terminal.position = Vector3(-8.0, 0.0, -10.2)
+
+## Walkable map: every shelf, counter and blocking prop.
+func _nav_footprints() -> Array:
+	var list: Array = []
+	for shelf in shelves:
+		if is_instance_valid(shelf):
+			list.append([shelf.global_transform, ShopCatalog.SHELF_SIZE, true])
+	for checkout in checkouts:
+		if is_instance_valid(checkout):
+			list.append([checkout.global_transform, ShopCatalog.CHECKOUT_SIZE, true])
+	for child in props_root.get_children():
+		if child is ShopProp:
+			list.append([child.global_transform, child.footprint(), child.blocks])
+	return list
+
+func _rebuild_nav() -> void:
+	nav_grid.rebuild(_nav_footprints())
+
+## ---- Build mode ----
+
 func _toggle_build_mode() -> void:
 	build_mode = not build_mode
-	if not build_mode:
-		pending_build_type = ""
-		held_buildable = null
+	if build_mode:
+		_show_toast("Build mode: 1-9 pick, LMB place, RMB sell, X rotate")
+	else:
+		_clear_ghost()
 
-func _build_left_click() -> void:
-	if not player:
+func _select_build_index(index: int) -> void:
+	if index < 0 or index >= ShopCatalog.HOTBAR.size():
 		return
-	if held_buildable:
-		var hit_pos = player.get_ray_position()
-		if hit_pos != Vector3.ZERO:
-			held_buildable.global_position = Vector3(hit_pos.x, 0.0, hit_pos.z)
-			held_buildable = null
-		return
+	build_index = index
+	build_yaw = 0.0
+	_clear_ghost_node()
+	var item_id: String = ShopCatalog.HOTBAR[index]
+	ghost = ShopProp.create(ShopCatalog.entry(item_id))
+	ghost.make_ghost()
+	add_child(ghost)
+	ghost_key = ""
 
-	if pending_build_type != "":
-		_spawn_buildable(pending_build_type)
-		pending_build_type = ""
-		return
+func _clear_ghost_node() -> void:
+	if ghost:
+		ghost.queue_free()
+		ghost = null
+	ghost_key = ""
 
-	var target = _get_buildable_from_ray()
-	if target:
-		held_buildable = target
-
-func _build_right_click() -> void:
-	var target = _get_buildable_from_ray()
-	if not target:
-		return
-	_sell_buildable(target)
+func _clear_ghost() -> void:
+	_clear_ghost_node()
+	build_index = -1
 
 func _update_build_preview() -> void:
-	if not held_buildable:
+	if not ghost or build_index < 0 or not player:
 		return
-	var hit_pos = player.get_ray_position()
-	if hit_pos != Vector3.ZERO:
-		held_buildable.global_position = Vector3(hit_pos.x, 0.0, hit_pos.z)
+	var hit := player.get_ray_position()
+	if hit == Vector3.ZERO:
+		ghost.visible = false
+		return
+	ghost.visible = true
+	var pos := Vector3(snappedf(hit.x, ShopGrid.CELL), 0.0, snappedf(hit.z, ShopGrid.CELL))
+	var xf := Transform3D(Basis(Vector3.UP, deg_to_rad(build_yaw)), pos)
+	var item_id: String = ShopCatalog.HOTBAR[build_index]
+	var key := "%s|%s|%s" % [item_id, pos, build_yaw]
+	ghost.global_transform = xf
+	if key != ghost_key:
+		ghost_key = key
+		ghost_valid = _placement_valid(item_id, xf)
+		ghost.set_ghost_tint(ghost_valid)
 
-func _spawn_buildable(build_type: String) -> void:
-	var hit_pos = player.get_ray_position()
-	if hit_pos == Vector3.ZERO:
+func _can_afford(item_id: String) -> bool:
+	var e := ShopCatalog.entry(item_id)
+	var kind: String = e["kind"]
+	if kind == "shelf" or kind == "checkout":
+		return cash_balance >= int(e["cost"])
+	return int(owned_stock.get(item_id, 0)) > 0
+
+func _placement_valid(item_id: String, xf: Transform3D) -> bool:
+	var e := ShopCatalog.entry(item_id)
+	var size: Vector2 = e["size"]
+	if absf(xf.origin.x) > ShopCatalog.BUILD_LIMIT or absf(xf.origin.z) > ShopCatalog.BUILD_LIMIT:
+		return false
+	if not _can_afford(item_id):
+		return false
+	if nav_grid.overlaps_occupied(xf, size):
+		return false
+	if not bool(e["blocks"]):
+		return true
+	# Blocking pieces must leave every shelf, counter and the terminal reachable from the door.
+	var footprints := _nav_footprints()
+	footprints.append([xf, size, true])
+	nav_grid.rebuild(footprints)
+	var ok := _all_entrances_reachable(xf * Vector3(0.0, 0.0, 1.2))
+	nav_grid.rebuild(_nav_footprints())
+	return ok
+
+func _all_entrances_reachable(candidate_entrance: Vector3) -> bool:
+	var start: Vector3 = customer_spawn.global_position
+	var targets: Array[Vector3] = [candidate_entrance]
+	for shelf in shelves:
+		if is_instance_valid(shelf):
+			targets.append(shelf.get_interaction_position())
+	for checkout in checkouts:
+		if is_instance_valid(checkout):
+			targets.append(checkout.get_wait_position())
+	for target in targets:
+		if nav_grid.find_path(start, target).is_empty():
+			return false
+	return true
+
+func _build_place() -> void:
+	if not build_mode or build_index < 0 or not ghost:
 		return
-	if build_type == "shelf":
-		if not _spend_cash(SHELF_COST):
+	if not ghost_valid:
+		_show_toast("Can't place that there")
+		return
+	var item_id: String = ShopCatalog.HOTBAR[build_index]
+	var e := ShopCatalog.entry(item_id)
+	var xf := ghost.global_transform
+	var kind: String = e["kind"]
+	if kind == "shelf":
+		if not _spend_cash(int(e["cost"])):
 			return
-		var shelf = preload("res://scenes/shelf_3d.tscn").instantiate() as Shelf3D
+		var shelf := preload("res://scenes/shelf_3d.tscn").instantiate() as Shelf3D
 		shelves_root.add_child(shelf)
-		shelf.global_position = Vector3(hit_pos.x, 0.0, hit_pos.z)
+		shelf.global_transform = xf
 		shelves.append(shelf)
-		held_buildable = shelf
-		return
-	if build_type == "checkout":
-		if not _spend_cash(CHECKOUT_COST):
+	elif kind == "checkout":
+		if not _spend_cash(int(e["cost"])):
 			return
-		var checkout = checkout_scene.instantiate() as CheckoutCounter3D
-		checkout.set_self_checkout(false)
+		var checkout := checkout_scene.instantiate() as CheckoutCounter3D
 		checkouts_root.add_child(checkout)
-		checkout.global_position = Vector3(hit_pos.x, 0.0, hit_pos.z)
+		checkout.global_transform = xf
+		checkout.set_self_checkout(item_id == "self_checkout")
 		checkouts.append(checkout)
-		held_buildable = checkout
-		return
-	if build_type == "self_checkout":
-		if not _spend_cash(SELF_CHECKOUT_COST):
-			return
-		var self_checkout = checkout_scene.instantiate() as CheckoutCounter3D
-		self_checkout.set_self_checkout(true)
-		checkouts_root.add_child(self_checkout)
-		self_checkout.global_position = Vector3(hit_pos.x, 0.0, hit_pos.z)
-		checkouts.append(self_checkout)
-		held_buildable = self_checkout
-		return
+	else:
+		owned_stock[item_id] = int(owned_stock.get(item_id, 0)) - 1
+		var prop := ShopProp.create(e)
+		props_root.add_child(prop)
+		prop.global_transform = xf
+	_rebuild_nav()
+	ghost_key = ""
 
-func _sell_buildable(target: Node3D) -> void:
-	if target is Shelf3D:
-		var shelf = target as Shelf3D
+func _build_sell() -> void:
+	var root := _buildable_root(player.get_ray_collider() if player else null)
+	if root == null:
+		return
+	if root.get_parent() == shelves_root:
+		var shelf := root as Shelf3D
 		shelf.collect_all(inventory)
-		cash_balance += SHELF_SELL
+		cash_balance += int(ShopCatalog.entry("shelf")["cost"]) / 2
 		_update_cash_label()
 		shelves.erase(shelf)
+		shelves_root.remove_child(shelf)
 		shelf.queue_free()
-		return
-	if target is CheckoutCounter3D:
-		var checkout = target as CheckoutCounter3D
-		if checkout.self_checkout:
-			cash_balance += SELF_CHECKOUT_SELL
-		else:
-			cash_balance += CHECKOUT_SELL
+	elif root.get_parent() == checkouts_root:
+		var checkout := root as CheckoutCounter3D
+		var id := "self_checkout" if checkout.self_checkout else "checkout"
+		cash_balance += ShopCatalog.refund(id)
 		_update_cash_label()
 		checkouts.erase(checkout)
+		checkouts_root.remove_child(checkout)
 		checkout.queue_free()
+	elif root.get_parent() == props_root:
+		var prop := root as ShopProp
+		if prop.get_meta("catalog_id") == "terminal":
+			_show_toast("The terminal can't be sold")
+			return
+		cash_balance += ShopCatalog.refund(str(prop.get_meta("catalog_id")))
+		_update_cash_label()
+		props_root.remove_child(prop)
+		prop.queue_free()
+	_rebuild_nav()
 
-func _get_buildable_from_ray() -> Node3D:
+## Walks up from a collider to the direct child of one of the buildable roots.
+func _buildable_root(collider: Object) -> Node:
+	var node := collider as Node
+	while node and node.get_parent():
+		var parent := node.get_parent()
+		if parent == shelves_root or parent == checkouts_root or parent == props_root:
+			return node
+		node = parent
+	return null
+
+func _aimed_terminal() -> ShopProp:
 	if not player:
 		return null
-	var collider = player.get_ray_collider()
-	if collider is Area3D:
-		var parent = collider.get_parent()
-		if parent is Shelf3D or parent is CheckoutCounter3D:
-			return parent
-	if collider is StaticBody3D:
-		var parent = collider.get_parent()
-		if parent is CheckoutCounter3D:
-			return parent
+	var root := _buildable_root(player.get_ray_collider())
+	if root is ShopProp and root.get_meta("catalog_id", "") == "terminal":
+		return root as ShopProp
 	return null
+
+## ---- Supply terminal ----
+
+func _terminal_data() -> Dictionary:
+	var items: Array = []
+	for id in ShopCatalog.HOTBAR:
+		var e := ShopCatalog.entry(id)
+		if e["kind"] != "prop":
+			continue
+		items.append({
+			"id": id,
+			"name": e["name"],
+			"price": e["cost"],
+			"tier": e["tier"],
+			"owned": int(owned_stock.get(id, 0)),
+			"pending": int(pending_orders.get(id, 0)),
+		})
+	return {
+		"cash": cash_balance,
+		"unlocked_tier": unlocked_tier,
+		"unlock_cost": int(ShopCatalog.TIER_UNLOCK_COST.get(unlocked_tier + 1, -1)),
+		"items": items,
+	}
+
+func _open_terminal() -> void:
+	if terminal_ui.visible:
+		return
+	terminal_ui.show_with(_terminal_data())
+	get_tree().paused = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+func _close_terminal() -> void:
+	terminal_ui.visible = false
+	get_tree().paused = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _refresh_terminal() -> void:
+	terminal_ui.refresh(_terminal_data())
+
+func _on_unlock_requested(tier: int) -> void:
+	var cost: int = int(ShopCatalog.TIER_UNLOCK_COST.get(tier, -1))
+	if cost < 0 or tier != unlocked_tier + 1:
+		return
+	if not _spend_cash(cost):
+		_show_toast("Not enough cash")
+		return
+	unlocked_tier = tier
+	_refresh_terminal()
+	_show_toast("Tier %d unlocked" % tier)
+
+func _on_order_requested(item_id: String) -> void:
+	var e := ShopCatalog.entry(item_id)
+	if int(e["tier"]) > unlocked_tier:
+		return
+	if not _spend_cash(int(e["cost"])):
+		_show_toast("Not enough cash")
+		return
+	pending_orders[item_id] = int(pending_orders.get(item_id, 0)) + 1
+	_refresh_terminal()
+	_show_toast("Ordered %s, arrives tomorrow" % e["name"])
+
+func _receive_deliveries() -> void:
+	if pending_orders.is_empty():
+		return
+	for id in pending_orders.keys():
+		owned_stock[id] = int(owned_stock.get(id, 0)) + int(pending_orders[id])
+	pending_orders.clear()
+	_show_toast("Deliveries arrived")
 
 func _spend_cash(amount: int) -> bool:
 	if cash_balance < amount:
@@ -1770,6 +1976,7 @@ func _on_day_started() -> void:
 	spawn_timer = 0.0
 	waiting_for_day_end = false
 	store_has_been_open = false  # Reset for new day
+	_receive_deliveries()
 
 ## Trigger the end of day and show daily report
 func _trigger_end_of_day() -> void:
