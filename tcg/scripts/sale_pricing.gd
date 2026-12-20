@@ -10,6 +10,27 @@ enum ConditionBand { NM, LP, MP, HP, DMG }
 ## Customer's choice when they disagree with the written sticker.
 enum DisputeChoice { CUSTOMER_CLAIM, PLAYER_RATING }
 
+## Chance a card at checkout is challenged by the customer.
+const DISPUTE_CHANCE := 0.15
+
+## A customer's claimed band is random (DESIGN.md §31 decisions).
+static func random_claim() -> ConditionBand:
+	return randi() % ConditionBand.size() as ConditionBand
+
+static func roll_dispute() -> bool:
+	return randf() < DISPUTE_CHANCE
+
+## Price at a specific band, for a card instance.
+static func price_at_band(card: CardData, band: ConditionBand) -> int:
+	if card == null:
+		return 0
+	return base_price(card.price, band, card.grade)
+
+## Customer's offer somewhere in the ±10% range.
+static func random_offer(price: int) -> int:
+	var r := negotiation_range(price)
+	return randi_range(r.x, r.y)
+
 ## Price a card instance sells for at checkout. Unassigned condition uses the list price.
 static func sale_price(card: CardData) -> int:
 	if card == null:

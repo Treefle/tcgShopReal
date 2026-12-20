@@ -60,6 +60,8 @@ enum Element {
 @export var condition_score: int = 0
 ## Grade on a CGA slab, 1–10 in half steps. 0 = ungraded.
 @export var grade: float = 0.0
+## Written condition band chosen by the player on the sticker. -1 = not yet assessed.
+@export var written_band: int = -1
 
 ## Set information
 @export var set_name: String = "Base Set"

@@ -348,3 +348,16 @@ Open: none for this section.
 - **Not yet wired:** haggling (±10% offer), the condition dispute prompt, and the walk-out and "the customer was right" tallies. Their hooks in the end-of-day screen stay at 0 until those are built.
 - **Random score:** a stocked card's condition is random 1–100 for now. Stocking and grading should set it later.
 - **Not verified:** Godot isn't available here.
+
+## 32. Haggling and condition assessment (decided)
+
+- **Dispute trigger:** a chance on checkout (`SalePricing.DISPUTE_CHANCE`, 15% placeholder).
+- **Customer claim:** a random band.
+- **Unassessed card:** if the sticker is blank (`written_band` is -1), the customer's claim becomes an assessment. The player assesses the card on the spot, choosing a band, then the sticker is written. It's an assessment, not a dispute.
+- **Sale band:** after the assessment, the player chooses to sell at the customer's band or their own. The sale price uses that band (interpretation: the chosen band replaces the hidden score for this sale).
+- **Walk-out:** keeping their own rating loses the sale and shows "the customer was right" as feedback.
+- **Haggling:** the customer's offer is random within ±10% of the price.
+
+**Built:** the logic in `SalePricing` (`random_claim`, `roll_dispute`, `price_at_band`, `random_offer`) and `CardData.written_band`.
+
+**Not built:** the prompt UI, and the async checkout flow that waits on player choices. Both need a Godot run to check.
