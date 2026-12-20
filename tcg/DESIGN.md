@@ -38,7 +38,8 @@ Condition is stored **on the card instance**, not on the card definition. Two co
 - Every card in a sleeve has a **sticker on the top edge of the sleeve**.
 - The sticker is a writable spot. The player writes the condition on it (for example NM, LP, MP, HP, or DMG).
 - An unwritten sticker is blank. A blank card is treated as unassessed.
-- The written condition is **player-managed**. The player decides and writes it. This is the condition minigame and is built after the store (see §9).
+- Condition scale: **NM / LP / MP / HP / DMG** (near mint, lightly played, moderately played, heavily played, damaged).
+- The written condition is **player-managed**. The player decides and writes it. This is the condition minigame and is built after the store (see §10).
 
 ### 3.2 Data
 - Each card instance stores:
@@ -119,4 +120,3 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 ## 11. Open questions
 
 - Exact sticker placement on the sleeve top (left, center, or right third)?
-- Condition vocabulary: NM / LP / MP / HP / DMG, or something else?
