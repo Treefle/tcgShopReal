@@ -340,3 +340,11 @@ Open: none for this section.
 - **Not wired yet:** the haggle, dispute, and walk-out hooks aren't called from the checkout flow yet, so those counts stay at 0 until `SalePricing` is wired into checkout.
 - **Not built:** the reputation line (reputation isn't built yet), and the per-item stagger that counts up each section.
 - **Not verified:** Godot isn't available here.
+
+## 31. Pricing wired into checkout (built, not verified)
+
+- **Per-instance condition:** `CardData` has `condition_score` (1–100) and `grade`. Each stocked card gets its own copy with a random score when placed on a shelf, so the shared resource is never changed.
+- **Checkout price:** `SalePricing.sale_price` gives base value × condition band × grade. Cards without a score use the list price. Checkout totals, the customer's price label, and the sales record all use it.
+- **Not yet wired:** haggling (±10% offer), the condition dispute prompt, and the walk-out and "the customer was right" tallies. Their hooks in the end-of-day screen stay at 0 until those are built.
+- **Random score:** a stocked card's condition is random 1–100 for now. Stocking and grading should set it later.
+- **Not verified:** Godot isn't available here.

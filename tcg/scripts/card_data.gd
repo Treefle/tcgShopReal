@@ -56,6 +56,11 @@ enum Element {
 ## Pricing
 @export var price: int = 1
 
+## Per-instance condition (DESIGN.md §3). 0 = unassigned; set when a card is stocked.
+@export var condition_score: int = 0
+## Grade on a CGA slab, 1–10 in half steps. 0 = ungraded.
+@export var grade: float = 0.0
+
 ## Set information
 @export var set_name: String = "Base Set"
 @export var set_number: String = "001"

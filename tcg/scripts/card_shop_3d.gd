@@ -1584,7 +1584,7 @@ func _on_customer_checkout(total_price: int) -> void:
 	# For now, we'll record it generically
 	for card in customer.selected_cards:
 		if card:
-			GameStateManager.record_sale(card.card_id, card.price)
+			GameStateManager.record_sale(card.card_id, SalePricing.sale_price(card))
 	print("  Sales recorded")
 	
 	# Disconnect signals and disable processing before freeing

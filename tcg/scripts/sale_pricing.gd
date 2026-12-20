@@ -10,6 +10,15 @@ enum ConditionBand { NM, LP, MP, HP, DMG }
 ## Customer's choice when they disagree with the written sticker.
 enum DisputeChoice { CUSTOMER_CLAIM, PLAYER_RATING }
 
+## Price a card instance sells for at checkout. Unassigned condition uses the list price.
+static func sale_price(card: CardData) -> int:
+	if card == null:
+		return 0
+	if card.condition_score <= 0:
+		return card.price
+	var band := band_from_score(card.condition_score)
+	return base_price(card.price, band, card.grade)
+
 ## Negotiation band is ±10% of the price (§25).
 const NEGOTIATION_MARGIN := 0.10
 

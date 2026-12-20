@@ -195,7 +195,7 @@ func _complete_sale() -> void:
 	var total_price := 0
 	for card in selected_cards:
 		if card:
-			total_price += card.price
+			total_price += SalePricing.sale_price(card)
 	
 	print("_complete_sale about to emit signal directly")
 	# Try emitting immediately without deferring
@@ -227,7 +227,8 @@ func _update_status(text: String = "") -> void:
 func _calculate_total_price() -> int:
 	var total := 0
 	for card in selected_cards:
-		total += card.price
+		if card:
+			total += SalePricing.sale_price(card)
 	return total
 
 func _show_credit_card() -> void:

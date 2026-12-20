@@ -88,7 +88,7 @@ func fill_from_inventory(inventory: Inventory3D, card_scene: PackedScene, spawn_
 			# Regular card
 			item_instance = card_scene.instantiate() as Card3D
 			if item_instance:
-				item_instance.set_card_data(card_data)
+				item_instance.set_card_data(_instance_card(card_data))
 		
 		if item_instance:
 			parent.add_child(item_instance)
@@ -128,8 +128,17 @@ func _make_item(card_data: CardData, card_scene: PackedScene) -> Node3D:
 		return pack
 	var card := card_scene.instantiate() as Card3D
 	if card:
-		card.set_card_data(card_data)
+		card.set_card_data(_instance_card(card_data))
 	return card
+
+## Gives a stocked card its own copy with a hidden condition score (DESIGN.md §3).
+## The shared resource is never mutated.
+func _instance_card(card_data: CardData) -> CardData:
+	if card_data == null or card_data.condition_score > 0:
+		return card_data
+	var copy := card_data.duplicate() as CardData
+	copy.condition_score = randi_range(1, 100)
+	return copy
 
 ## Unloads shelf stock into inventory, one slot at a time, staggered.
 func collect_all(inventory: Inventory3D) -> void:
