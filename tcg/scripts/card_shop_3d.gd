@@ -142,6 +142,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		if _aimed_terminal() != null:
 			_open_terminal()
+		elif active_customer == null and _interact_counter():
+			pass
 		else:
 			_try_checkout_customer()
 	
@@ -1879,6 +1881,19 @@ func _aimed_terminal() -> ShopProp:
 	if root is ShopProp and root.get_meta("catalog_id", "") == "terminal":
 		return root as ShopProp
 	return null
+
+## ---- Glass counter ----
+
+## Aimed at a counter with no customer waiting: put a graded card on a stand or take one back.
+func _interact_counter() -> bool:
+	if not player:
+		return false
+	var root := _buildable_root(player.get_ray_collider())
+	if not (root is CheckoutCounter3D):
+		return false
+	var counter := root as CheckoutCounter3D
+	_show_toast(counter.interact_at(player.get_ray_position(), inventory))
+	return true
 
 ## ---- Supply terminal ----
 

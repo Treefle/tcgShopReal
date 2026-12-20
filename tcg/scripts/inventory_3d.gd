@@ -66,6 +66,15 @@ func pop_product_for_set(set_name: String) -> CardData:
 			return card
 	return null
 
+## Removes and returns the first graded single (not a product), or null.
+func take_graded_card() -> CardData:
+	for i in range(cards.size()):
+		var c := cards[i]
+		if c.grade > 0.0 and not is_booster_pack(c) and not is_booster_box(c):
+			cards.remove_at(i)
+			return c
+	return null
+
 func add_card(card: CardData) -> bool:
 	if card == null:
 		return false
