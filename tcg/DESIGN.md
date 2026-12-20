@@ -384,3 +384,9 @@ Open: none for this section.
 - **Files:** `resources/customers/*.glb`, built by `tools/customer_models/rig_customers.py`.
 - **Known issue:** automatic weights pull the torso when the arm raises. Needs manual weight painting.
 - **Not from Mixamo:** Mixamo needs an Adobe login, which isn't available here, so the rig and animations are built in Blender.
+
+## 36. Animated customers in the shop
+
+- **Model:** `customer_3d.tscn` swaps the capsule for a `ModelRoot` node. `customer_3d.gd` loads one of `resources/customers/{collector,kid,regular}.glb` by `customer_index` (modulo 3) and rotates it to face the walk direction.
+- **Animation mapping:** walking to a shelf or checkout plays `walk`. Arriving at the shelf plays `browse`. Waiting and done play `idle`. `haggle` is in the model but not yet triggered, since the haggle prompt UI isn't built.
+- **Not verified in Godot:** no Godot binary in this container. The model's forward axis (`rotation.y = PI`) is an assumption to check on first run. The raised-arm weight issue from §35 still applies.
