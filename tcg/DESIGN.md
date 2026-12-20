@@ -361,3 +361,10 @@ Open: none for this section.
 **Built:** the logic in `SalePricing` (`random_claim`, `roll_dispute`, `price_at_band`, `random_offer`) and `CardData.written_band`.
 
 **Not built:** the prompt UI, and the async checkout flow that waits on player choices. Both need a Godot run to check.
+
+## 33. Disputes, claims, and offers (revised)
+
+- **Dispute chance:** 5% per card at checkout.
+- **Customer claim:** near the true band. About 10% of claims are outliers at a random band. Claims display with a "?" (for example "LP?") to show uncertainty.
+- **Sale band:** the band the sale is priced at. The player picks it: the customer's claim or the player's own rating. The price is base value × that band × grade, so the chosen band replaces the hidden score for that sale.
+- **Offers:** customers always offer less than the sticker price. Normal offers are 90–99% of the price. About 25% of offers are lowballs at 70–89%.

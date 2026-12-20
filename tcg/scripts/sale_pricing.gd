@@ -11,11 +11,23 @@ enum ConditionBand { NM, LP, MP, HP, DMG }
 enum DisputeChoice { CUSTOMER_CLAIM, PLAYER_RATING }
 
 ## Chance a card at checkout is challenged by the customer.
-const DISPUTE_CHANCE := 0.15
+const DISPUTE_CHANCE := 0.05
 
-## A customer's claimed band is random (DESIGN.md §31 decisions).
-static func random_claim() -> ConditionBand:
+## Chance a customer's claim is an outlier (off from the true band).
+const CLAIM_OUTLIER_CHANCE := 0.10
+
+## Chance a customer lowballs instead of a normal offer.
+const LOWBALL_CHANCE := 0.25
+
+## Customer's claimed band: near the true band, with ~10% outliers at a random band.
+static func customer_claim(true_band: ConditionBand) -> ConditionBand:
+	if randf() >= CLAIM_OUTLIER_CHANCE:
+		return true_band
 	return randi() % ConditionBand.size() as ConditionBand
+
+## Display text for a customer's assessment. The "?" marks it as uncertain.
+static func format_claim(band: ConditionBand) -> String:
+	return "%s?" % band_name(band)
 
 static func roll_dispute() -> bool:
 	return randf() < DISPUTE_CHANCE
@@ -26,10 +38,15 @@ static func price_at_band(card: CardData, band: ConditionBand) -> int:
 		return 0
 	return base_price(card.price, band, card.grade)
 
-## Customer's offer somewhere in the ±10% range.
+## Customer's offer. Customers always want less than the sticker price.
+## Normal offers are 90–99% of the price; lowballs are 70–89%.
 static func random_offer(price: int) -> int:
-	var r := negotiation_range(price)
-	return randi_range(r.x, r.y)
+	var fraction: float
+	if randf() < LOWBALL_CHANCE:
+		fraction = randf_range(0.70, 0.89)
+	else:
+		fraction = randf_range(0.90, 0.99)
+	return maxi(1, floori(price * fraction))
 
 ## Price a card instance sells for at checkout. Unassigned condition uses the list price.
 static func sale_price(card: CardData) -> int:
