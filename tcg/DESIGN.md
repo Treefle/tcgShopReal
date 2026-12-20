@@ -155,18 +155,18 @@ Each card has three states. The same card face is used in all three.
 
 ## 14. Rarity presentation (locked)
 
-- **Rarity gem:** bottom-left corner of the card face. 30% smaller than the earlier top-right placement. Same shape and color on every card for a given rarity.
+- **Rarity gem:** bottom-left corner of the card face. 30% smaller than the earlier top-right placement. Same shape and color on every card for a given rarity. Shapes are distinct for the first four tiers (circle, triangle, square, star). Ultra Rare and Secret Rare share the diamond, told apart by color.
 - **Set number:** bottom-right corner, small type (for example `001 · 117/210`).
 - **Rarity art frame:** a frame around the **art only**, not the description. The frame has **beveled (chamfered) corners**. The art **extends to the frame edges**, and the rarity frame **overlaps the gold card border**. The card border stays neutral (gold). One frame color per tier, identical across all cards.
 
 | Rarity | Frame | Gem |
 |---|---|---|
-| Common | Warm gray | Gray |
-| Uncommon | Silver | Silver |
-| Rare | Gold | Gold |
-| Holo Rare | Blue | Light blue |
-| Ultra Rare | Violet | Violet |
-| Secret Rare | Rainbow foil | White |
+| Common | Warm gray | Gray circle |
+| Uncommon | Silver | Silver triangle |
+| Rare | Gold | Gold square |
+| Holo Rare | Blue | Light blue star |
+| Ultra Rare | Violet | Violet diamond |
+| Secret Rare | Rainbow foil | Rainbow foil diamond |
 
 Colors are placeholders until the frame art is made.
 
