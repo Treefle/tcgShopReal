@@ -185,3 +185,22 @@ Colors are placeholders until the frame art is made.
 - **Built:** 3 mm card body. `scenes/card_3d.tscn` has a `CardBody` box (63 × 89 × 3 mm, cream stock) behind the printed face. The face plane sits 1.6 mm in front, so the edges read as card stock. `scripts/card_3d.gd` applies the body material in `_setup_body()`.
 - **Not built yet:** the 2D card face redesign (title plate, stat pills, rarity frame, gem, set number), hover lift, and inspect mode. The face is still the old layout in `scenes/card.tscn`.
 - **Not verified:** Godot is not installed in the build environment, so the scenes haven't been opened or run. Open the project in Godot 4.6 to check the body and face alignment.
+
+## 17. Game rules (duel, decided)
+
+- **Win condition:** reduce the opponent's hero life to 0.
+- **Hero life:** 30 each.
+- **Energy:** +1 per turn, no maximum.
+- **Hand:** no size limit.
+- **Turns:** simultaneous.
+- **Board:** 7 character slots per side.
+- **Combat:** the attacker picks the target. The defender strikes back.
+- **Stats:** DEF reduces incoming damage. Damage taken = max(0, attack − defense).
+- **Stat display:** only character cards show HP, ATK, and DEF pills. Spells, items, and energy cards hide stats.
+- **Keywords:** a few core keywords, shown as card text. Proposed set: Taunt, Haste, Ward. To confirm.
+- **Condition and grade:** shop only. They don't change duel stats.
+
+## 18. Foil
+
+- Foil shimmer applies to **Holo Rare and Secret Rare**.
+- Build a couple of holo pattern options to compare before choosing one.
