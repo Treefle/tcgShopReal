@@ -307,10 +307,15 @@ func _pick_cards_weighted(source: Array[CardData], amount: int, copy_count: Dict
 	if source.is_empty() or amount <= 0:
 		return picks
 
-	var weighted_pool: Array[CardData] = source.duplicate()
-	weighted_pool.sort_custom(func(a, b): return _deck_weight(a, rng, prefer_low_curve, prioritize_element) > _deck_weight(b, rng, prefer_low_curve, prioritize_element))
+	# Score each card once, then sort on the stored scores. Scoring inside the sort
+	# comparator would re-roll the random tie-break on every comparison.
+	var scored: Array = []
+	for card in source:
+		scored.append({"card": card, "weight": _deck_weight(card, rng, prefer_low_curve, prioritize_element)})
+	scored.sort_custom(func(a, b): return a["weight"] > b["weight"])
 
-	for card in weighted_pool:
+	for entry in scored:
+		var card: CardData = entry["card"]
 		if picks.size() >= amount:
 			break
 		if card == null or card.card_id.begins_with("product_"):

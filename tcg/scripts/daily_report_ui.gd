@@ -12,6 +12,8 @@ signal report_dismissed
 var is_visible_report := false
 
 func _ready() -> void:
+	# Keep this UI and its tweens running while the game tree is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if panel:
 		panel.visible = false
 	is_visible_report = false
@@ -76,6 +78,7 @@ func _play_entrance() -> void:
 	panel.modulate.a = 0.0
 	panel.position.y = target_top + 24.0
 	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.set_parallel(true)
 	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
 	tween.tween_property(panel, "position:y", target_top, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
