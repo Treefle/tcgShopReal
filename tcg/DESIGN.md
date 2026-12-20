@@ -152,3 +152,20 @@ Each card has three states. The same card face is used in all three.
 - **Idle (on shelf):** the complete card, like mockup B. All info is on the face: opaque gold title plate flat on the card, stats pills, full description, rarity gem, and set number in the bottom-right corner. Condition sticker on the sleeve top.
 - **Hover (on shelf):** the title plate rises in 3D and grows to barely overlap the top edge of the card. Nothing else changes.
 - **Inspect (lifted to about 0.5 m):** the card's own title is hidden. The split panel from §12 shows the title, stats, description, and price.
+
+## 14. Rarity presentation (locked)
+
+- **Rarity gem:** bottom-left corner of the card face. 30% smaller than the earlier top-right placement. Same shape and color on every card for a given rarity.
+- **Set number:** bottom-right corner, small type (for example `001 · 117/210`).
+- **Rarity art frame:** the card border color and inner trim follow the rarity tier. One frame per tier, identical across all cards.
+
+| Rarity | Frame | Gem |
+|---|---|---|
+| Common | Warm gray | Gray |
+| Uncommon | Silver | Silver |
+| Rare | Gold | Gold |
+| Holo Rare | Blue | Light blue |
+| Ultra Rare | Violet | Violet |
+| Secret Rare | Rainbow foil | White |
+
+Colors are placeholders until the frame art is made.
