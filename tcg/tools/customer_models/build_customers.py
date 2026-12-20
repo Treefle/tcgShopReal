@@ -15,6 +15,11 @@ from mathutils import Vector
 SKIN = (0.88, 0.69, 0.56, 1.0)
 DARK = (0.08, 0.08, 0.09, 1.0)
 
+# Goofy proportions: extra neck length (added above the torso), bigger head and hands.
+NECK_EXTRA = 0.16
+HEAD_R = 0.145
+HAND_R = 0.075
+
 
 def clear_scene():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -81,13 +86,13 @@ def common_body(prefix, s, p):
     for side in (-1, 1):
         x = side * 0.12 * s
         parts.append(add("cyl", "leg", (x, 0, 0.42 * s), (1, 1, 1), material=pants, r=0.09 * s, depth=0.7 * s, verts=10))
-        parts.append(add("cube", "shoe", (x, -0.02 * s, 0.07 * s), (0.17 * s, 0.27 * s, 0.14 * s), material=shoes))
+        parts.append(add("cube", "shoe", (x, -0.02 * s, 0.07 * s), (0.18 * s, 0.31 * s, 0.14 * s), material=shoes))
         parts.append(add("cyl", "arm", (side * (p["shoulder"] + 0.02) * s, 0, 1.12 * s), (1, 1, 1), material=top, r=0.065 * s, depth=0.52 * s, verts=10))
-        parts.append(add("uvsphere", "hand", (side * (p["shoulder"] + 0.02) * s, 0, 0.84 * s), material=skin, r=0.06 * s, seg=10, rings=6))
+        parts.append(add("uvsphere", "hand", (side * (p["shoulder"] + 0.02) * s, 0, 0.84 * s), material=skin, r=HAND_R * s, seg=10, rings=6))
 
     parts.append(add("cyl", "torso", (0, 0, 0.8 * s + p["torso_h"] * s / 2), material=top, r=p["shoulder"] * s, depth=p["torso_h"] * s, verts=14))
-    parts.append(add("cyl", "neck", (0, 0, 1.5 * s), material=skin, r=0.05 * s, depth=0.2 * s, verts=10))
-    parts.append(add("uvsphere", "head", (0, 0, 1.66 * s), material=skin, r=0.13 * s, seg=16, rings=12))
+    parts.append(add("cyl", "neck", (0, 0, 1.5 * s + NECK_EXTRA * s / 2), material=skin, r=0.045 * s, depth=(0.2 + NECK_EXTRA) * s, verts=10))
+    parts.append(add("uvsphere", "head", (0, 0, 1.66 * s), material=skin, r=HEAD_R * s, seg=16, rings=12))
 
     # eyes
     for side in (-1, 1):
@@ -151,6 +156,15 @@ def character_regular():
     return parts, s
 
 
+def stretch_neck(parts, s):
+    """Moves head-level parts up by NECK_EXTRA. The neck itself was already lengthened."""
+    for o in parts:
+        if o.name in ("neck", "torso", "arm", "hand", "leg", "shoe", "coat_tail", "satchel", "tote", "tote_handle", "pouch", "backpack"):
+            continue
+        if o.location.z > 1.42 * s:
+            o.location.z += NECK_EXTRA * s
+
+
 def bevel_all(objs):
     for o in objs:
         if o.type == "MESH":
@@ -159,6 +173,7 @@ def bevel_all(objs):
 
 def build(name, builder, out_dir):
     parts, s = builder()
+    stretch_neck(parts, s)
     for o in parts:
         o.select_set(False)
     bevel_all(parts)

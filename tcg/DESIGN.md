@@ -375,3 +375,4 @@ Open: none for this section.
 - **Files:** `resources/customers/collector.glb`, `kid.glb`, `regular.glb`. Source and export script in `tools/customer_models/`.
 - **Blender pass:** the GLBs now come from Blender 5.0 (`tools/customer_models/build_customers.py`): one joined, bevelled mesh per customer, about 2.3k–3k faces, per-part materials.
 - **Not done:** still primitive-built, not sculpted or retopologised. No rig or animation yet. Not wired into `customer_3d.tscn`, which still uses a capsule.
+- **Goofy pass:** longer necks (`NECK_EXTRA` +0.16 m), bigger heads (r 0.145), bigger hands (r 0.075), and bigger shoes. Head-level parts move up with the neck.
