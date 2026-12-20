@@ -368,3 +368,9 @@ Open: none for this section.
 - **Customer claim:** 40% the true band, 25% one band better, 25% one band worse, 10% a random outlier band. Claims display with a "?" (for example "LP?") to show uncertainty. At the NM or DMG edge, the missing side falls back to the one band that exists.
 - **Sale band:** the band the sale is priced at. The player picks it: the customer's claim or the player's own rating. The price is base value × that band × grade, so the chosen band replaces the hidden score for that sale.
 - **Offers:** customers always offer less than the sticker price. Normal offers are 90–99% of the price. About 25% of offers are lowballs at 70–89%.
+
+## 34. Customer models (first pass)
+
+- **Three customers:** Collector (tall, charcoal coat, round glasses, satchel), Kid (short, orange hoodie, blue backpack, backwards cap), Regular (stocky, mustard cardigan, bun, cream tote).
+- **Files:** `resources/customers/collector.glb`, `kid.glb`, `regular.glb`. Source and export script in `tools/customer_models/`.
+- **Not done:** Blender wasn't available, so these are procedural primitives, not hand-modeled. Not yet wired into `customer_3d.tscn`, which still uses a capsule.

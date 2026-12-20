@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#1d1f25}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+const M = (color, rough = 0.75, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+const SKIN = 0xe0b08f;
+const add = (parent, geo, mat, x = 0, y = 0, z = 0, name = '') => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
+  if (name) m.name = name; parent.add(m); return m;
+};
+
+// Shared body: legs, torso, arms, neck, head. Options tune proportions and clothing.
+function buildBody(o) {
+  const g = new THREE.Group();
+  const s = o.scale;
+  // legs
+  add(g, new THREE.CapsuleGeometry(0.09 * s, 0.6 * s, 6, 12), M(o.pants), -0.12 * s, 0.42 * s, 0, 'LegL');
+  add(g, new THREE.CapsuleGeometry(0.09 * s, 0.6 * s, 6, 12), M(o.pants),  0.12 * s, 0.42 * s, 0, 'LegR');
+  // shoes
+  add(g, new THREE.BoxGeometry(0.16 * s, 0.09 * s, 0.26 * s), M(o.shoes), -0.12 * s, 0.045 * s, 0.04 * s);
+  add(g, new THREE.BoxGeometry(0.16 * s, 0.09 * s, 0.26 * s), M(o.shoes),  0.12 * s, 0.045 * s, 0.04 * s);
+  // torso (tapered)
+  const torso = new THREE.CylinderGeometry(o.shoulder * s, o.waist * s, o.torsoH * s, 20, 1);
+  add(g, torso, M(o.top), 0, 0.8 * s + (o.torsoH * s) / 2, 0, 'Torso');
+  // arms
+  const armY = 1.28 * s;
+  add(g, new THREE.CapsuleGeometry(0.065 * s, 0.5 * s, 6, 12), M(o.sleeve), -(o.shoulder + 0.02) * s, armY - 0.2 * s, 0, 'ArmL');
+  add(g, new THREE.CapsuleGeometry(0.065 * s, 0.5 * s, 6, 12), M(o.sleeve),  (o.shoulder + 0.02) * s, armY - 0.2 * s, 0, 'ArmR');
+  add(g, new THREE.SphereGeometry(0.06 * s, 12, 10), M(SKIN), -(o.shoulder + 0.02) * s, armY - 0.5 * s, 0);
+  add(g, new THREE.SphereGeometry(0.06 * s, 12, 10), M(SKIN),  (o.shoulder + 0.02) * s, armY - 0.5 * s, 0);
+  // neck and head
+  add(g, new THREE.CylinderGeometry(0.05 * s, 0.055 * s, 0.2 * s, 12), M(SKIN), 0, 1.5 * s, 0);
+  add(g, new THREE.SphereGeometry(0.13 * s, 28, 22), M(SKIN), 0, 1.66 * s, 0, 'Head');
+  // hair
+  if (o.hair === 'bun') {
+    add(g, new THREE.SphereGeometry(0.135 * s, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), M(o.hairColor), 0, 1.7 * s, -0.01 * s);
+    add(g, new THREE.SphereGeometry(0.07 * s, 16, 12), M(o.hairColor), 0, 1.86 * s, -0.09 * s, 'Bun');
+  } else if (o.hair === 'short') {
+    add(g, new THREE.SphereGeometry(0.14 * s, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), M(o.hairColor), 0, 1.71 * s, -0.01 * s);
+  } else if (o.hair === 'swept') {
+    add(g, new THREE.SphereGeometry(0.145 * s, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), M(o.hairColor), 0, 1.7 * s, -0.01 * s);
+    add(g, new THREE.BoxGeometry(0.22 * s, 0.05 * s, 0.12 * s), M(o.hairColor), 0.02 * s, 1.79 * s, 0.05 * s);
+  }
+  // eyes and mouth
+  add(g, new THREE.SphereGeometry(0.018 * s, 8, 6), M(0x222222), -0.045 * s, 1.67 * s, 0.12 * s);
+  add(g, new THREE.SphereGeometry(0.018 * s, 8, 6), M(0x222222),  0.045 * s, 1.67 * s, 0.12 * s);
+  if (o.smile) add(g, new THREE.TorusGeometry(0.035 * s, 0.006 * s, 6, 14, Math.PI), M(0x7a3b3b), 0, 1.625 * s, 0.12 * s).rotation.z = Math.PI;
+  return g;
+}
+
+// 1. Collector: tall, long charcoal coat, round glasses, brown satchel.
+function collector() {
+  const g = buildBody({ scale: 1.08, pants: 0x2f3440, shoes: 0x3a2c22, top: 0x2b2e36, sleeve: 0x2b2e36, shoulder: 0.2, waist: 0.17, torsoH: 0.6, hair: 'swept', hairColor: 0x9a9088, smile: false });
+  // long coat tail
+  add(g, new THREE.CylinderGeometry(0.2, 0.25, 0.55, 20, 1, true), M(0x2b2e36), 0, 0.5, -0.02, 'CoatTail');
+  // lapels
+  add(g, new THREE.BoxGeometry(0.03, 0.42, 0.02), M(0x171a20), -0.07, 1.15, 0.2);
+  add(g, new THREE.BoxGeometry(0.03, 0.42, 0.02), M(0x171a20),  0.07, 1.15, 0.2);
+  // round glasses
+  const glass = M(0x111111, 0.4, 0.3);
+  add(g, new THREE.TorusGeometry(0.03, 0.005, 6, 16), glass, -0.045 * 1.08, 1.67 * 1.08, 0.125 * 1.08).rotation.set(0, 0, 0);
+  add(g, new THREE.TorusGeometry(0.03, 0.005, 6, 16), glass,  0.045 * 1.08, 1.67 * 1.08, 0.125 * 1.08);
+  // satchel on right hip with strap
+  add(g, new THREE.BoxGeometry(0.18, 0.2, 0.08), M(0x6b4a2e, 0.9), 0.26, 0.92, 0.04, 'Satchel');
+  add(g, new THREE.BoxGeometry(0.03, 0.8, 0.02), M(0x4a3320), 0.12, 1.2, 0.12).rotation.z = -0.35;
+  return g;
+}
+
+// 2. Kid: short, orange hoodie with hood, blue backpack, backwards cap.
+function kid() {
+  const g = buildBody({ scale: 0.82, pants: 0x3c4a66, shoes: 0xf2f2f2, top: 0xe8702a, sleeve: 0xe8702a, shoulder: 0.2, waist: 0.17, torsoH: 0.56, hair: 'short', hairColor: 0x6b4226, smile: true });
+  // hood behind head
+  add(g, new THREE.TorusGeometry(0.11 * 0.82, 0.04 * 0.82, 10, 20), M(0xd65e20), 0, 1.6 * 0.82, -0.09 * 0.82).rotation.x = Math.PI / 2;
+  // pouch on the belly
+  add(g, new THREE.BoxGeometry(0.22 * 0.82, 0.12 * 0.82, 0.04 * 0.82), M(0xd65e20), 0, 1.05 * 0.82, 0.19 * 0.82);
+  // backpack
+  add(g, new THREE.BoxGeometry(0.26 * 0.82, 0.34 * 0.82, 0.14 * 0.82), M(0x2f6fd0), 0, 1.22 * 0.82, -0.2 * 0.82, 'Backpack');
+  // backwards cap
+  add(g, new THREE.SphereGeometry(0.145 * 0.82, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), M(0x2d8c4f), 0, 1.72 * 0.82, -0.01 * 0.82);
+  add(g, new THREE.BoxGeometry(0.14 * 0.82, 0.02 * 0.82, 0.1 * 0.82), M(0x2d8c4f), 0, 1.72 * 0.82, -0.17 * 0.82);
+  return g;
+}
+
+// 3. Regular: stocky, mustard cardigan, bun, cream tote bag.
+function regular() {
+  const g = buildBody({ scale: 1.0, pants: 0x4b5b48, shoes: 0x5c4030, top: 0xc99a2e, sleeve: 0xc99a2e, shoulder: 0.23, waist: 0.21, torsoH: 0.6, hair: 'bun', hairColor: 0x3b2a1e, smile: true });
+  // cardigan buttons
+  for (let i = 0; i < 3; i++) add(g, new THREE.SphereGeometry(0.014, 8, 6), M(0xf3ead0), 0, 1.2 - i * 0.14, 0.2);
+  // cream tote
+  add(g, new THREE.BoxGeometry(0.2, 0.24, 0.05), M(0xeee2c4, 0.95), -0.27, 0.8, 0.05, 'Tote');
+  add(g, new THREE.TorusGeometry(0.07, 0.012, 8, 18, Math.PI), M(0xeee2c4, 0.95), -0.27, 0.98, 0.05).rotation.set(0, 0, 0);
+  return g;
+}
+
+const builders = { collector, kid, regular };
+const names = ['collector', 'kid', 'regular'];
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(1280, 540);
+renderer.shadowMap.enabled = true;
+renderer.setPixelRatio(1);
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1d1f25);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3530, 1.6));
+const key = new THREE.DirectionalLight(0xffffff, 1.8); key.position.set(2, 3.5, 3); key.castShadow = true; scene.add(key);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), M(0x2a2c33, 0.95)); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+
+const camera = new THREE.PerspectiveCamera(30, 1280 / 540, 0.1, 50);
+camera.position.set(0, 1.05, 5.6); camera.lookAt(0, 0.9, 0);
+
+const built = {};
+names.forEach((n, i) => {
+  const grp = builders[n]();
+  grp.name = 'Customer_' + n;
+  grp.position.x = (i - 1) * 1.6;
+  scene.add(grp);
+  built[n] = grp;
+});
+
+renderer.render(scene, camera);
+
+// Exports: GLB bytes per customer, returned as base64 for the harness.
+window.exportAll = () => new Promise((resolve) => {
+  const out = {};
+  const exporter = new GLTFExporter();
+  let pending = names.length;
+  names.forEach((n) => {
+    const clone = built[n].clone();
+    clone.position.set(0, 0, 0);
+    const scn = new THREE.Scene(); scn.add(clone);
+    exporter.parse(scn, (buf) => {
+      const bytes = new Uint8Array(buf);
+      let bin = ''; for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      out[n] = btoa(bin);
+      if (--pending === 0) resolve(out);
+    }, (err) => { console.error(err); }, { binary: true });
+  });
+});
+window.ready = true;
+</script></body></html>
