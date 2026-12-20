@@ -100,6 +100,9 @@ func should_stop_customer_spawning() -> bool:
 func open_store() -> void:
 	if store_is_open:
 		return
+	# Opening after closing time would leave the store open with no spawns and no close event.
+	if should_stop_customer_spawning():
+		return
 	store_is_open = true
 	store_opened.emit()
 
@@ -141,7 +144,7 @@ func _advance_time() -> void:
 	time_changed.emit(current_hour, current_minute)
 	
 	# Auto-close store at closing time
-	if current_hour == store_close_hour and current_minute == 0:
+	if current_hour >= store_close_hour and store_is_open:
 		close_store()
 
 func _format_time() -> String:
