@@ -322,3 +322,8 @@ Open: none for this section.
 - **Reselling singles:** put them on the shelves for display. Customers can add them to their want lists, including cards the shop doesn't have yet, and ask for them.
 - **Sorting:** three methods, per shelf for now: **rarity**, **value**, and **alphabetical**. Cross-shelf sorting across a collection of shelves is pinned for later.
 - **Shelf contents UI:** the existing overview of all shelf cards was too messy. Rework it before reuse.
+
+## 29. New ideas (accepted)
+
+- **Reputation:** each sale, dispute, and walk-out changes a shop reputation score. High reputation unlocks the best rewards: better customers, bigger want lists, and top-tier grading. "The customer was right" lowers it.
+- **Shelf price tags:** every shelf shows a visible digital price display, like a modern shelf screen. It shows the price you set, which carries the ±10% negotiation margin, and customers react to it.
