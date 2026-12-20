@@ -13,7 +13,8 @@ class_name Card3D
 @onready var card_body: MeshInstance3D = $CardBody
 
 const CARD_UI_SCENE := preload("res://scenes/card.tscn")
-const CARD_UI_BASE_SIZE := Vector2(200, 320)
+## Face aspect of a real card: 63 / 89 of width to height, so 200 x 283 px.
+const CARD_UI_BASE_SIZE := Vector2(200, 283)
 const CARD_UI_SCALE := 4.0
 
 var card_ui: Card = null
@@ -21,7 +22,7 @@ var card_base_scale := Vector3.ONE
 
 ## World scale of a card object. 1.0 is the real 63 x 89 mm card. Lowered so the card
 ## reads smaller than real size in the shop; tune this one value.
-const CARD_WORLD_SCALE := 0.7
+const CARD_WORLD_SCALE := 1.0
 
 func _ready() -> void:
 	scale = Vector3.ONE * CARD_WORLD_SCALE
@@ -98,6 +99,28 @@ func _try_load_card_art(card: CardData) -> Texture2D:
 
 	return null
 
+## The 3D face shows only the art, filling the whole card face. Text stays on the
+## 2D card UI (inspect panel). Hides everything except the art and stretches the face.
+func _apply_full_art_layout() -> void:
+	var panel := card_ui.get_node_or_null("CardPanel") as Control
+	if panel == null:
+		return
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	panel.position = Vector2.ZERO
+	panel.size = CARD_UI_BASE_SIZE
+	var vb := panel.get_node_or_null("VBoxContainer") as Control
+	if vb == null:
+		return
+	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for child in vb.get_children():
+		if child.name != "ArtContainer":
+			child.visible = false
+	var art := vb.get_node_or_null("ArtContainer") as Control
+	if art:
+		art.custom_minimum_size = Vector2.ZERO
+		art.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
 func _ensure_card_ui() -> void:
 	if not card_viewport:
 		return
@@ -106,6 +129,7 @@ func _ensure_card_ui() -> void:
 		card_ui.position = Vector2.ZERO
 		card_ui.scale = Vector2.ONE * CARD_UI_SCALE
 		card_viewport.add_child(card_ui)
+		_apply_full_art_layout()
 	card_viewport.size = (CARD_UI_BASE_SIZE * CARD_UI_SCALE).round()
 	card_viewport.transparent_bg = true
 	card_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
