@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://qoqhttlfv4eb"]
 
-[ext_resource type="Texture2D" uid="uid://c0atr8lwovmum" path="res://resources/card_art/048_twilight_prince.png" id="1_b7tno"]
+[ext_resource type="Texture2D" uid="uid://c0atr8lwovmum" path="res://resources/card_art/077_twilight_prince.png" id="1_b7tno"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_rd2a1"]
 
 [resource]

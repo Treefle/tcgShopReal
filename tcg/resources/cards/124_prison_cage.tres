@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b0gb6chht6hmr"]
 
-[ext_resource type="Texture2D" uid="uid://d4unx22oupup" path="res://resources/card_art/124_prison_cage.png" id="1_dtpou"]
+[ext_resource type="Texture2D" uid="uid://d4unx22oupup" path="res://resources/card_art/070_prison_cage.png" id="1_dtpou"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_ibpld"]
 
 [resource]

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cmxcoljiywiqo"]
 
-[ext_resource type="Texture2D" uid="uid://dvk5h70s13d73" path="res://resources/card_art/061_flame_dancer.png" id="1_drklf"]
+[ext_resource type="Texture2D" uid="uid://dvk5h70s13d73" path="res://resources/card_art/170_flame_dancer.png" id="1_drklf"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_o1nt1"]
 
 [resource]

@@ -7,7 +7,7 @@
 script = ExtResource("1_uq7fp")
 card_name = "Elf Bow"
 card_id = "050"
-description = "On play: Deal 3 damage to target character. Deal 2 damage to opponent's hero."
+description = "On play: Give a character +2/+1 permanently. Deal 3 damage to target character."
 card_type = 2
 rarity = 2
 energy_cost = 3

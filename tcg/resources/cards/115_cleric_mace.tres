@@ -7,7 +7,7 @@
 script = ExtResource("1_kawic")
 card_name = "Cleric Mace"
 card_id = "115"
-description = "On play: Give a character +4/+4 until end of turn. Give a character Ward. Gain 3 life."
+description = "On play: Give a character +2/+3 permanently. Give a character Ward. Gain 3 life."
 card_type = 2
 rarity = 2
 energy_cost = 3

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://0p1xr66ns1a3"]
 
-[ext_resource type="Texture2D" uid="uid://cf02df5qimvg1" path="res://resources/card_art/087_gold_giver.png" id="1_6e3l0"]
+[ext_resource type="Texture2D" uid="uid://cf02df5qimvg1" path="res://resources/card_art/173_gold_giver.png" id="1_6e3l0"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_6jb1u"]
 
 [resource]

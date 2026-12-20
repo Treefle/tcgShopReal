@@ -7,7 +7,7 @@ uses a keyword, trigger or effect that DESIGN.md §20-21 doesn't allow.
 import glob, math, os, re
 
 KW={'Taunt':1,'Haste':2,'Ward':1,'Lifelink':1,'Fortify':2}
-TRIG={'On play':1.0,'On attack':1.5,'At end of turn':2.0,"Whenever an opponent's character enters":1.5,'Whenever an opponent plays a spell':1.5}
+TRIG={'On play':1.0,'On attack':1.5,'At end of turn':2.0,"Whenever an opponent's character enters":1.5,'Whenever an opponent plays a spell':1.5,'When this dies':1.0}
 EFF=[
  (r"^Deal (\d+) damage to opponent's hero\.$", lambda m:int(m[1])),
  (r"^Deal (\d+) damage to (?:target|that) character\.$", lambda m:math.ceil(1.5*int(m[1]))),
@@ -16,6 +16,7 @@ EFF=[
  (r"^Draw a card if you have less than 3 cards\.$", lambda m:2),
  (r"^Gain (\d+) life\.$", lambda m:math.ceil(int(m[1])/2)),
  (r"^Give a character \+(\d+)/\+(\d+) until end of turn\.$", lambda m:max(1,(int(m[1])+int(m[2]))//2)),
+ (r"^Give a character \+(\d+)/\+(\d+) permanently\.$", lambda m:int(m[1])+int(m[2])),
  (r"^Give a character \+(\d+) DEF until end of turn\.$", lambda m:math.ceil(int(m[1])/2)),
  (r"^Create a 1/1 token\.$", lambda m:2),
  (r"^Return a card from your discard pile to your hand\.$", lambda m:2),
@@ -26,7 +27,7 @@ EFF=[
  (r"^Put a counter on this card\.$", lambda m:2),
 ]
 RB={0:0,1:0,2:1,3:1,4:2}
-def text_cost(text, is_char, errs):
+def text_cost(text, is_char, errs, is_item=False):
     total=0; kws=[]
     # split keywords prefix
     sents=[s.strip()+'.' for s in text.split('.') if s.strip()]
@@ -36,7 +37,7 @@ def text_cost(text, is_char, errs):
         kws.append(sents[i][:-1]); total+=KW[sents[i][:-1]]; i+=1
     rest=' '.join(sents[i:])
     if not rest: return total,kws,False
-    m=re.match(r"^(On play|On attack|At end of turn|Whenever an opponent's character enters|Whenever an opponent plays a spell): (.*)$",rest)
+    m=re.match(r"^(On play|On attack|At end of turn|Whenever an opponent's character enters|Whenever an opponent plays a spell|When this dies): (.*)$",rest)
     if not m:
         if is_char and not kws: return total,kws,True  # flavor static line
         errs.append('unparsed: '+rest); return total,kws,False
@@ -52,6 +53,7 @@ def text_cost(text, is_char, errs):
         else: errs.append('bad effect: '+e)
         if 'that character' in e and trig!="Whenever an opponent's character enters": errs.append('that character outside entry trigger')
         if 'Put a counter' in e and not is_char: errs.append('counter on non-character')
+        if 'permanently' in e and not is_item: errs.append('equipment effect on a non-item')
     total+=round(sub*TRIG[trig]+1e-9)
     return total,kws,False
 
@@ -73,7 +75,7 @@ def main():
         cost = int(d.get("energy_cost", 0))
         text = d.get("description", "").strip('"')
         errs = []
-        tc, kws, _ = text_cost(text, t == 0, errs)
+        tc, kws, _ = text_cost(text, t == 0, errs, t == 2)
         if t == 0:
             a, h, df = int(d.get("attack", 0)), int(d.get("hp", 0)), int(d.get("defense", 0))
             budget = 2 * cost + 2 + RB[rar] - tc

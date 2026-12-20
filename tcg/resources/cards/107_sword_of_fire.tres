@@ -7,7 +7,7 @@
 script = ExtResource("1_016d2")
 card_name = "Sword of Fire"
 card_id = "107"
-description = "On play: Deal 3 damage to target character. Give a character +4/+0 until end of turn."
+description = "On play: Give a character +3/+0 permanently. Deal 3 damage to target character."
 card_type = 2
 rarity = 2
 energy_cost = 3

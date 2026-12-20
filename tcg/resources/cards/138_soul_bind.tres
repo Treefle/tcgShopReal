@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://w8fixrn6l6ey"]
 
-[ext_resource type="Texture2D" uid="uid://bk1bkv4j24m7d" path="res://resources/card_art/138_soul_bind.png" id="1_x5rm2"]
+[ext_resource type="Texture2D" uid="uid://bk1bkv4j24m7d" path="res://resources/card_art/026_soul_bind.png" id="1_x5rm2"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_xy3yp"]
 
 [resource]

@@ -7,7 +7,7 @@
 script = ExtResource("1_1")
 card_name = "Phoenix King"
 card_id = "006"
-description = "Lifelink. On play: Return a card from your discard pile to your hand."
+description = "Lifelink. When this dies: Return a card from your discard pile to your hand."
 rarity = 3
 hp = 6
 attack = 4

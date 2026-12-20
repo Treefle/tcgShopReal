@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://yxxgsqv22b3s"]
 
-[ext_resource type="Texture2D" uid="uid://bodgunifkrp7c" path="res://resources/card_art/151_thunderstorm.png" id="1_2tntm"]
+[ext_resource type="Texture2D" uid="uid://bodgunifkrp7c" path="res://resources/card_art/083_thunderstorm.png" id="1_2tntm"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_rr8gj"]
 
 [resource]

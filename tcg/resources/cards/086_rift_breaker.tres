@@ -1,16 +1,16 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cwg8s6xi6l5hc"]
 
-[ext_resource type="Texture2D" uid="uid://djid8bbmkwu13" path="res://resources/card_art/086_rift_breaker.png" id="1_6cilk"]
+[ext_resource type="Texture2D" uid="uid://djid8bbmkwu13" path="res://resources/card_art/154_rift_breaker.png" id="1_6cilk"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_w75w6"]
 
 [resource]
 script = ExtResource("1_w75w6")
 card_name = "Rift Breaker"
 card_id = "086"
-description = "On play: Give a character +1/+1 until end of turn."
+description = "Whenever an opponent's character enters: Deal 1 damage to that character."
 rarity = 1
-hp = 3
-attack = 2
+hp = 2
+attack = 1
 defense = 0
 energy_cost = 2
 card_art = ExtResource("1_6cilk")

@@ -7,9 +7,10 @@
 script = ExtResource("1_m1foj")
 card_name = "Frostbolt"
 card_id = "141"
-description = "On play: Paralyze target character. Reduce the cost of your next spell by 1."
+description = "On play: Deal 3 damage to target character. Paralyze target character."
+rarity = 2
 card_type = 1
-energy_cost = 1
+energy_cost = 3
 card_art = ExtResource("1_k7wlp")
 background_color = Color(0.4, 0.8, 0.5, 1)
 frame_color = Color(0.28, 0.56, 0.35, 1)

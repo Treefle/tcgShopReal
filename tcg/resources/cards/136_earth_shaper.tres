@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cyarutp7gbd1e"]
 
-[ext_resource type="Texture2D" uid="uid://dp6jnbxx8s6l2" path="res://resources/card_art/136_earth_shaper.png" id="1_8xxh6"]
+[ext_resource type="Texture2D" uid="uid://dp6jnbxx8s6l2" path="res://resources/card_art/126_earth_shaper.png" id="1_8xxh6"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_wsy11"]
 
 [resource]

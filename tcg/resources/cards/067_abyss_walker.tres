@@ -7,7 +7,7 @@
 script = ExtResource("1_k57k1")
 card_name = "Abyss Walker"
 card_id = "067"
-description = "Haste. Lifelink."
+description = "Lifelink. On play: Return a card from your discard pile to your hand."
 rarity = 3
 hp = 5
 attack = 3

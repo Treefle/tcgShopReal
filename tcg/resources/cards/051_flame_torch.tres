@@ -7,7 +7,7 @@
 script = ExtResource("1_uqh38")
 card_name = "Flame Torch"
 card_id = "051"
-description = "On play: Give a character +4/+0 until end of turn. Deal 5 damage to opponent's hero."
+description = "On play: Give a character +3/+0 permanently. Deal 4 damage to opponent's hero."
 card_type = 2
 rarity = 2
 energy_cost = 3

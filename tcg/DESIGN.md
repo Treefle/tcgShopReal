@@ -231,6 +231,7 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - **At end of turn:** at the end of your turn.
 - **Whenever an opponent's character enters:** when an enemy character enters play.
 - **Whenever an opponent plays a spell:** when an enemy plays a spell.
+- **When this dies:** when this character is knocked out (characters only). It resolves after the card is in the discard pile, so "Return a card from your discard pile to your hand" can return the card itself.
 
 **Allowed effects**
 - Deal N damage to opponent's hero.
@@ -238,6 +239,7 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - Draw a card. Optional condition: "if you control a character" or "if you have less than 3 cards."
 - Gain N life.
 - Give a character +X/+Y until end of turn.
+- Give a character +X/+Y permanently. Items only. This makes the item **equipment**: the bonus stays on that character until it leaves play.
 - Give a character +N DEF until end of turn.
 - Create a 1/1 token.
 - Return a card from your discard pile to your hand.
@@ -414,7 +416,7 @@ All 213 cards in `resources/cards` were rewritten to use the keywords in §20 an
 - The old stats (HP 35–180, ATK 17–120, DEF 12–80) didn't fit 30 hero life, damage = ATK − DEF, or effects like "Gain 1 life" and "+1/+1". Stats are now on a small scale: ATK 1–5, HP 1–6, DEF 0–1 before Fortify.
 - **Stat value** of a character = ATK + HP + 2 × DEF. DEF counts double because it cuts every hit.
 - **Character budget** = 2 × cost + 2, plus 1 for Rare and Holo Rare and 2 for Ultra Rare, minus the value of its text. A vanilla 1-cost is 2/2, a vanilla 3-cost is 4/4.
-- **Spell, Item and Energy budget** = 2 × cost + 1, plus the same rarity bonus, spent on effects (within 1).
+- **Spell and Item budget** = 2 × cost + 1, plus the same rarity bonus, spent on effects (within 1).
 - Spells, items and energy cards have no HP, ATK or DEF (all 0), matching §17's stat display rule.
 
 ### 39.2 Text values (in stat points)
@@ -427,17 +429,18 @@ All 213 cards in `resources/cards` were rewritten to use the keywords in §20 an
 | Draw a card | 3 (2 with a condition) |
 | Gain N life | N ÷ 2, rounded up |
 | Give a character +X/+Y until end of turn | (X + Y) ÷ 2, rounded down, min 1 |
+| Give a character +X/+Y permanently (equipment) | X + Y |
 | Give a character +N DEF until end of turn | N ÷ 2, rounded up |
 | Create a 1/1 token / Return a card from your discard pile / Paralyze target character / Put a counter on this card | 2 each |
 | Reduce the cost of your next spell by 1 / Give a character Ward | 1 each |
 | Give your other characters Ward | 3 |
 
-Trigger multipliers: On play × 1, On attack × 1.5, At end of turn × 2, Whenever an opponent's character enters × 1.5, Whenever an opponent plays a spell × 1.5.
+Trigger multipliers: On play × 1, When this dies × 1, On attack × 1.5, At end of turn × 2, Whenever an opponent's character enters × 1.5, Whenever an opponent plays a spell × 1.5.
 
 ### 39.3 Writing rules used
 - Card text is rules text only: keywords first ("Taunt. Fortify."), then "Trigger: Effect." in the exact §21 wording. The old filler lines ("guardian of the Western Seas", "strikes with unstoppable force") are gone.
 - Four vanilla characters keep one short flavor line, since §12 says the description is always shown: Cursed Soul (064), Twilight Prince (106), Rift Breaker (157), Ruby Rage (202).
-- Keywords go on characters only. Spells, items and energy cards use **On play** only, because the doc doesn't say they stay in play. Old persistent triggers and counters on those cards became one-shot On play effects.
+- Keywords go on characters only. Spells and items use **On play** only: they are one-time effects (decided in §39.6). Old persistent triggers and counters on those cards became one-shot On play effects.
 - "Give your other characters Ward" now has an On play trigger, as §21 requires.
 - "Reduce cost of your next spell by 1" now reads "Reduce the cost of your next spell by 1", as in §21.
 - Repeating draw ("At end of turn: Draw a card if you have less than 3 cards") stays on two characters only: Diamond Dancer (127, cost 5) and Time Keeper (128, cost 3). Cheap cards that had it now use Ward, Lifelink, Taunt or a one-time draw.
@@ -451,17 +454,29 @@ Trigger multipliers: On play × 1, On attack × 1.5, At end of turn × 2, Whenev
 - Every other card keeps its cost.
 
 ### 39.5 Watch in playtest
-- Five 1-cost characters with "Whenever an opponent's character enters: Deal 1 damage to that character" (039, 103, 110, 154, 161) are 1/1, one point over budget.
+- Three 1-cost characters with "Whenever an opponent's character enters: Deal 1 damage to that character" (039, 103, 161) are 1/1, one point over budget.
+- Equipment (§39.6): a permanent +3 ATK on this scale is large. Watch Flame Torch, Sword of Fire and Order Blade.
 - Fortify's +10 DEF cap (§23) is very strong with damage = ATK − DEF on this scale. Rock Golem (002) and Earth Shaper (136) have Taunt and Fortify.
 - Tokens are 1/1 with 0 DEF, so any DEF 1 character ignores them.
 
-### 39.6 Open questions from this pass
-- Do items, energy and location cards stay in play, or are they one-shot like spells? Treated as one-shot for now.
-- What do energy cards do, since energy goes up by 1 each turn on its own? There's no "gain energy" effect in §21.
-- Does DEF reduce spell damage ("Deal N damage to target character"), or only combat damage?
-- When one card says "Paralyze target character" and "Deal N damage to target character", is it the same target?
-- There's no permanent buff to another character, so items can't act as equipment. Should "Give a character +X/+Y" have a permanent version?
-- No death or "when this dies" trigger, so Phoenix King's old rebirth text has no match (it now returns a card from the discard pile).
-- Two cards share id 013 (Abyssal Demon and Frostbolt). Many names repeat with different stats (for example four Thunderstorms). Same name, different card, or should repeats be reprints?
-- `card_data_generated.json` is an older generated set of 200 cards; only 4 of them match a card in the game (updated to match). The importer doesn't overwrite existing cards.
+### 39.6 Decisions on the open questions (Buddy, Dec 20, 2026)
+1. **Items and locations:** items are one-time effects. Locations stay in play as persistent buffs. No location cards exist yet, so this changes no current card.
+2. **Energy cards:** removed. All 13 energy cards are deleted. Energy still goes up by 1 each turn on its own. `CardType.ENERGY` stays in the code for now.
+3. **DEF:** reduces combat damage only. Spell and effect damage ignores DEF.
+4. **Paralyze and damage on one card:** both hit the same target.
+5. **Equipment:** added. "Give a character +X/+Y permanently" is a new item effect (§21). Six items are now equipment: Monk Fists, Flame Torch, Sword of Fire, Cleric Mace, Order Blade and Elf Bow.
+6. **Death triggers:** added. "When this dies" is a new character trigger (§21). Phoenix King now reads "Lifelink. When this dies: Return a card from your discard pile to your hand.", so it can return itself.
+7. **Repeated names:** combined. Each name is now one card, keeping the best art, stats and behavior from its versions (§39.7). The id clash at 013 is fixed: Frostbolt is now 141, and Abyssal Demon keeps 013.
+
+Still open:
+- `card_data_generated.json` is an older generated set of 200 cards that reuses ids 013–212 with different names. Running the importer could bring back cards that were deleted or combined.
 - The element field and the elemental triangle in `DUEL_RULES.md` aren't used by any card. `DUEL_RULES.md` (20 life, ink) is older than §17.
+- The duel code (`duel_scene.gd`) is the old placeholder and doesn't use keywords, triggers, DEF, equipment or death triggers yet.
+
+### 39.7 Combine pass (Dec 20, 2026)
+- 47 names had more than one card (3 more were energy cards, removed in §39.6). Each is now one card: 213 → 131 cards (114 characters before, now 72; spells 60 → 37; items 26 → 22).
+- **Rule used:** the version with the highest rarity (then highest cost) sets the card's cost and rarity, which keeps the card's power on budget. Its text is the strongest or most fitting behavior among the versions, and its stats are set to the §39.1 budget. The art is the cleanest full illustration of the set, avoiding art with a printed card frame or text baked in.
+- Rarity spread after: 45 Common, 33 Uncommon, 28 Rare, 17 Holo Rare, 8 Ultra Rare.
+- Two over-budget 1-cost pingers (Rift Breaker 154, Wind Walker 110) were folded into other versions. Three remain (039, 103, 161).
+- The art files of removed versions are left in `resources/card_art` and are no longer used by any card.
+- The full list of what each combined card kept is in `CARD_BALANCE.md`.

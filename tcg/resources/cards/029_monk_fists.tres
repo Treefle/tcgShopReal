@@ -7,7 +7,7 @@
 script = ExtResource("1_xflbe")
 card_name = "Monk Fists"
 card_id = "029"
-description = "On play: Give a character +3/+1 until end of turn. Draw a card."
+description = "On play: Give a character +2/+1 permanently. Draw a card."
 card_type = 2
 rarity = 2
 energy_cost = 2

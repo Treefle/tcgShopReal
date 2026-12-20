@@ -7,7 +7,7 @@
 script = ExtResource("1_a2rvf")
 card_name = "Order Blade"
 card_id = "147"
-description = "On play: Give a character +4/+2 until end of turn. Give a character Ward."
+description = "On play: Give a character +3/+1 permanently. Give a character Ward."
 card_type = 2
 rarity = 1
 energy_cost = 2

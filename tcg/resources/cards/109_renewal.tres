@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b1oo7dtavfh88"]
 
-[ext_resource type="Texture2D" uid="uid://b5txb65aqr5hx" path="res://resources/card_art/109_renewal.png" id="1_8f83u"]
+[ext_resource type="Texture2D" uid="uid://b5txb65aqr5hx" path="res://resources/card_art/140_renewal.png" id="1_8f83u"]
 [ext_resource type="Script" uid="uid://02ef6l5qnsas" path="res://scripts/card_data.gd" id="1_v11y4"]
 
 [resource]
