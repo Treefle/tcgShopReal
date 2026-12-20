@@ -333,3 +333,10 @@ Open: none for this section.
 - **Shop upgrades (6):** a big part of the game. Shelves, cases, and a grading station unlock over time. Newer equipment improves quality of life.
 - **End-of-day screen (7):** a Stardew Valley-style summary of the day: sales, negotiations, disputes, walk-outs, and revenue.
 - **Upgrade unlocks:** each upgrade needs cash and a reputation threshold.
+
+## 30. End-of-day screen (built, not verified)
+
+- **Built:** `GameStateManager` tracks the day's haggles (accepted and countered), condition disputes (and "customer right"), and walk-outs. `record_negotiation`, `record_dispute`, and `record_walkout` feed the tallies, and `end_day` resets them. `DailyReportUI` shows them and fades and slides the panel in (Stardew-style).
+- **Not wired yet:** the haggle, dispute, and walk-out hooks aren't called from the checkout flow yet, so those counts stay at 0 until `SalePricing` is wired into checkout.
+- **Not built:** the reputation line (reputation isn't built yet), and the per-item stagger that counts up each section.
+- **Not verified:** Godot isn't available here.

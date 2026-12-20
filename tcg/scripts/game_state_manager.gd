@@ -19,6 +19,13 @@ var daily_sales: Dictionary = {}  # card_id -> quantity_sold
 var total_daily_revenue := 0
 var day_number := 0
 
+## Negotiation, dispute, and walk-out tallies for the end-of-day screen (DESIGN.md §25, §29)
+var daily_negotiations_accepted := 0
+var daily_negotiations_countered := 0
+var daily_disputes := 0
+var daily_customer_right := 0
+var daily_walkouts := 0
+
 ## State variables
 var current_hour := 0
 var current_minute := 0
@@ -53,6 +60,23 @@ func record_sale(card_id: String, price: int) -> void:
 	daily_sales[card_id] += 1
 	total_daily_revenue += price
 
+## Record a negotiation outcome. accepted = the sale closed at the offer.
+func record_negotiation(accepted: bool) -> void:
+	if accepted:
+		daily_negotiations_accepted += 1
+	else:
+		daily_negotiations_countered += 1
+
+## Record a condition dispute. customer_right = the shop's rating was shown wrong.
+func record_dispute(customer_right: bool) -> void:
+	daily_disputes += 1
+	if customer_right:
+		daily_customer_right += 1
+
+## Record a customer leaving without buying.
+func record_walkout() -> void:
+	daily_walkouts += 1
+
 ## Get all daily sales data
 func get_daily_report() -> Dictionary:
 	return {
@@ -60,7 +84,12 @@ func get_daily_report() -> Dictionary:
 		"sales": daily_sales.duplicate(),
 		"total_revenue": total_daily_revenue,
 		"store_opened_at": store_open_hour,
-		"store_closed_at": store_close_hour
+		"store_closed_at": store_close_hour,
+		"negotiations_accepted": daily_negotiations_accepted,
+		"negotiations_countered": daily_negotiations_countered,
+		"disputes": daily_disputes,
+		"customer_right": daily_customer_right,
+		"walkouts": daily_walkouts,
 	}
 
 ## Check if customers should stop spawning (6 PM or later)
@@ -89,6 +118,11 @@ func end_day() -> void:
 	current_minute = 0
 	daily_sales.clear()
 	total_daily_revenue = 0
+	daily_negotiations_accepted = 0
+	daily_negotiations_countered = 0
+	daily_disputes = 0
+	daily_customer_right = 0
+	daily_walkouts = 0
 	day_started.emit()
 	emit_signal("time_updated", _format_time())
 

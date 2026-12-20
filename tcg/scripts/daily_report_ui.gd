@@ -34,9 +34,13 @@ func show_daily_report(report: Dictionary) -> void:
 	if title_label:
 		title_label.text = "DAY %d COMPLETE" % report["day"]
 	
-	# Main stats
+	# Main stats: revenue, then the day's customer activity
 	if stats_label:
 		var stats_text = "Total Revenue: $%d\n" % report["total_revenue"]
+		stats_text += "Customers walked out: %d\n" % int(report.get("walkouts", 0))
+		var haggled := int(report.get("negotiations_accepted", 0)) + int(report.get("negotiations_countered", 0))
+		stats_text += "Haggles: %d (%d accepted)\n" % [haggled, int(report.get("negotiations_accepted", 0))]
+		stats_text += "Condition disputes: %d (customer right: %d)" % [int(report.get("disputes", 0)), int(report.get("customer_right", 0))]
 		stats_label.text = stats_text
 	
 	# Sales breakdown
@@ -61,7 +65,20 @@ func show_daily_report(report: Dictionary) -> void:
 	if continue_label:
 		continue_label.text = "Press any key to continue..."
 	
+	_play_entrance()
 	get_tree().paused = true
+
+## Stardew-style entrance: panel fades and slides up, then the sections count in.
+func _play_entrance() -> void:
+	if not panel:
+		return
+	var target_top := panel.position.y
+	panel.modulate.a = 0.0
+	panel.position.y = target_top + 24.0
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(panel, "modulate:a", 1.0, 0.35)
+	tween.tween_property(panel, "position:y", target_top, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func hide_report() -> void:
 	is_visible_report = false
