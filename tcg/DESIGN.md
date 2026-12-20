@@ -293,3 +293,14 @@ Resolved:
 - **Grading turnaround:** 1 in-game day.
 
 Open: none for this section.
+
+## 26. Shop gameplay implementation status
+
+- **Built:** `scripts/sale_pricing.gd` (class `SalePricing`). Pure logic, no scene dependencies:
+  - `band_from_score`: maps the 1–100 score to NM / LP / MP / HP / DMG.
+  - `base_price`: card value × condition multiplier × grade multiplier.
+  - `negotiation_range` / `clamp_offer`: ±10% band.
+  - `resolve_dispute`: customer claim or player rating, with "the customer was right" feedback when the player keeps their own rating.
+  - Multipliers are placeholders for the balance pass.
+- **Not wired yet:** checkout still uses the static `CardData.price` in `customer_3d.gd`. Per-card condition score and grade need instance data first. Negotiation and dispute UI, the "the customer was right" text, and the end-of-day review are also not built.
+- **Not verified:** Godot isn't available here, so the file hasn't been loaded.
