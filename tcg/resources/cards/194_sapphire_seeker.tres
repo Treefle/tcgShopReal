@@ -7,7 +7,7 @@
 script = ExtResource("1_xxo2j")
 card_name = "Sapphire Seeker"
 card_id = "194"
-description = "Sapphire Seeker strikes with precise force. Sing: Give a character +1/+1 until end of turn."
+description = "Sapphire Seeker strikes with precise force. On play: Give a character +1/+1 until end of turn."
 hp = 37
 attack = 17
 defense = 22

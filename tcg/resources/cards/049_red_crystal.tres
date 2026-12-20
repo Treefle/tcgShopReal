@@ -7,7 +7,7 @@
 script = ExtResource("1_scpr5")
 card_name = "Red Crystal"
 card_id = "049"
-description = "Red Crystal amplifies your magic. Cannot be targeted by opponent's spells."
+description = "Red Crystal amplifies your magic. Ward."
 card_type = 3
 rarity = 3
 hp = 92

@@ -7,7 +7,7 @@
 script = ExtResource("1_kbyhh")
 card_name = "Loud Thunder"
 card_id = "102"
-description = "This earth being commands great strength. Cannot be targeted by opponent's spells."
+description = "This earth being commands great strength. Ward."
 rarity = 4
 hp = 119
 attack = 85

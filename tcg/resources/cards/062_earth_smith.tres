@@ -7,7 +7,7 @@
 script = ExtResource("1_gv8ap")
 card_name = "Earth Smith"
 card_id = "062"
-description = "Earth Smith protects the bearer. Cannot be targeted by opponent's spells."
+description = "Earth Smith protects the bearer. Ward."
 card_type = 2
 hp = 45
 attack = 24

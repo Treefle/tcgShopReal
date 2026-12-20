@@ -7,7 +7,7 @@
 script = ExtResource("1_5qn2j")
 card_name = "Recovery Spell"
 card_id = "155"
-description = "Unleash Recovery Spell on your enemies. Sing: A character gains 2 defense."
+description = "On play: Give a character +2 DEF until end of turn."
 card_type = 1
 rarity = 1
 hp = 59

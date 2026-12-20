@@ -7,7 +7,7 @@
 script = ExtResource("1_kawic")
 card_name = "Cleric Mace"
 card_id = "115"
-description = "Cleric Mace protects the bearer. Sing: Return a card from your discard pile to your hand."
+description = "Cleric Mace protects the bearer. On play: Return a card from your discard pile to your hand."
 card_type = 2
 rarity = 2
 hp = 85

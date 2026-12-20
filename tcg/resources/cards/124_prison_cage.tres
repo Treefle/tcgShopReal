@@ -7,7 +7,7 @@
 script = ExtResource("1_ibpld")
 card_name = "Prison Cage"
 card_id = "124"
-description = "Cast Prison Cage to gain the advantage. Protect your other characters from the first damage each turn."
+description = "Cast Prison Cage to gain the advantage. Give your other characters Ward."
 card_type = 1
 rarity = 1
 hp = 68

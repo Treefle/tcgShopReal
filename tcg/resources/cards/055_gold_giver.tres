@@ -7,7 +7,7 @@
 script = ExtResource("1_tqnqn")
 card_name = "Gold Giver"
 card_id = "055"
-description = "Gold Giver strikes with overwhelming force. Protect your other characters from the first damage each turn."
+description = "Gold Giver strikes with overwhelming force. Give your other characters Ward."
 hp = 48
 attack = 17
 defense = 20

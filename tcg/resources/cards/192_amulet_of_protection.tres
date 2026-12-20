@@ -7,7 +7,7 @@
 script = ExtResource("1_q5oj6")
 card_name = "Amulet of Protection"
 card_id = "192"
-description = "Amulet of Protection amplifies your magic. Sing: Draw a card if you control a character."
+description = "Amulet of Protection amplifies your magic. On play: Draw a card if you control a character."
 card_type = 2
 hp = 43
 attack = 19

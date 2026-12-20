@@ -7,7 +7,7 @@
 script = ExtResource("1_35eem")
 card_name = "Wind Gust"
 card_id = "084"
-description = "Cast Wind Gust to gain the advantage. Sing: Put a counter on this card."
+description = "Cast Wind Gust to gain the advantage. On play: Give this character +1/+1 until end of turn."
 card_type = 1
 rarity = 4
 hp = 114

@@ -7,7 +7,7 @@
 script = ExtResource("1_5ilrp")
 card_name = "Dimension Rift"
 card_id = "028"
-description = "Dimension Rift bends reality to your will. Sing: Return a card from your discard pile to your hand."
+description = "Dimension Rift bends reality to your will. On play: Return a card from your discard pile to your hand."
 card_type = 1
 hp = 40
 attack = 21

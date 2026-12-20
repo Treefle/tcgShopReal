@@ -7,7 +7,7 @@
 script = ExtResource("1_xqxx5")
 card_name = "Runestone"
 card_id = "027"
-description = "Wield Runestone to triumph. Sing: Gain 1 life."
+description = "Wield Runestone to triumph. On play: Gain 1 life."
 card_type = 2
 hp = 37
 attack = 18

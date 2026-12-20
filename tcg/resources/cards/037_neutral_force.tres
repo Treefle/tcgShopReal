@@ -7,7 +7,7 @@
 script = ExtResource("1_1mysj")
 card_name = "Neutral Force"
 card_id = "037"
-description = "This legendary Neutral Force grants strength. Whenever an opponent's character enters: Deal 2 damage to it."
+description = "This legendary Neutral Force grants strength. Whenever an opponent's character enters: Deal 2 damage to that character."
 card_type = 3
 rarity = 1
 hp = 59

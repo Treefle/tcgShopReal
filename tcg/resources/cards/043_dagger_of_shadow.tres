@@ -7,7 +7,7 @@
 script = ExtResource("1_p8rsk")
 card_name = "Dagger of Shadow"
 card_id = "043"
-description = "Dagger of Shadow protects the bearer. Whenever an opponent's character enters: Deal 4 damage to it."
+description = "Dagger of Shadow protects the bearer. Whenever an opponent's character enters: Deal 4 damage to that character."
 card_type = 2
 rarity = 3
 hp = 94

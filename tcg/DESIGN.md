@@ -210,3 +210,49 @@ Colors are placeholders until the frame art is made.
 - **Deck size:** 30 cards.
 - **Opening hand:** draw 5.
 - **Draw:** 1 card per turn.
+
+## 20. Keywords (locked)
+
+Five keywords, each shown as card text:
+- **Taunt:** enemies must attack this character first.
+- **Haste:** can attack the turn it's played.
+- **Ward:** the first damage or spell that targets this character is blocked.
+- **Lifelink:** when this character deals damage, you gain that much hero life.
+- **Fortify:** this character gains +1 DEF at the start of each of your turns, up to a cap. *Cap not yet set.*
+
+## 21. Triggers and allowed effects
+
+Every special effect is written as **Trigger: Effect.** A card with no trigger has only a keyword or a static line.
+
+**Triggers**
+- **On play:** when the card is played.
+- **On attack:** when this character attacks.
+- **At end of turn:** at the end of your turn.
+- **Whenever an opponent's character enters:** when an enemy character enters play.
+- **Whenever an opponent plays a spell:** when an enemy plays a spell.
+
+**Allowed effects**
+- Deal N damage to opponent's hero.
+- Deal N damage to target character. Used by the "that character" trigger on entry.
+- Draw a card. Optional condition: "if you control a character" or "if you have less than 3 cards."
+- Gain N life.
+- Give a character +X/+Y until end of turn.
+- Give a character +N DEF until end of turn.
+- Create a 1/1 token.
+- Return a card from your discard pile to your hand.
+- Reduce the cost of your next spell by 1.
+- Give a character Ward, or give your other characters Ward.
+
+## 22. Description rewrite (done)
+
+- **Scope:** 133 card descriptions rewritten in `resources/cards/*.tres` and `card_data_generated.json`. The rewrite script is in the session scratchpad, not committed.
+- **Trigger changes:** Sing → On play. Quest → On attack. "Quest: Deal N damage whenever opponent plays a spell" → "Whenever an opponent plays a spell: Deal N damage to opponent's hero."
+- **Effect changes:** "Deal N damage to opponent" → "opponent's hero." "A character gains N defense" → "Give a character +N DEF until end of turn."
+- **Dropped:** "Unleash X on your enemies." That template had no mechanic, so the flavor line is gone. Cards with nothing else left now read only "Ward." (for example Frostbolt).
+- **Converted, to confirm:**
+  - "Put a counter on this card" → "Give this character +1/+1 until end of turn." Counters aren't in the list.
+  - "You may tap N resources to…" → the effect with no cost. Resources aren't defined.
+  - "Cannot be targeted by opponent's spells" → **Ward**. Close, not exact: Ward blocks the first hit, not every spell.
+  - "Protect your other characters from the first damage each turn" → "Give your other characters Ward."
+- **Not converted:** one card still reads "When it attacks, it can paralyze the opponent." Paralyze isn't in the list, so it needs a decision.
+- **Not updated:** the card generator in `addons/card_data_generator/` still writes the old wording.

@@ -7,7 +7,7 @@
 script = ExtResource("1_yt0go")
 card_name = "Holy Relic"
 card_id = "199"
-description = "Holy Relic protects the bearer. Cannot be targeted by opponent's spells."
+description = "Holy Relic protects the bearer. Ward."
 card_type = 2
 rarity = 3
 hp = 91

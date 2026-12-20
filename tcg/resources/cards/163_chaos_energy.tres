@@ -7,7 +7,7 @@
 script = ExtResource("1_djnr4")
 card_name = "Chaos Energy"
 card_id = "163"
-description = "Chaos Energy amplifies your magic. Sing: Gain 1 life."
+description = "Chaos Energy amplifies your magic. On play: Gain 1 life."
 card_type = 3
 hp = 42
 attack = 25

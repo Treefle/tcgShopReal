@@ -7,7 +7,7 @@
 script = ExtResource("1_uj8c2")
 card_name = "Wandering Bard"
 card_id = "146"
-description = "Wandering Bard brings light power to the battle. Sing: Draw a card if you control a character."
+description = "Wandering Bard brings light power to the battle. On play: Draw a card if you control a character."
 rarity = 1
 hp = 57
 attack = 38

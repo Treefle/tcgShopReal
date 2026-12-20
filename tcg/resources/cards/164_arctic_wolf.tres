@@ -7,7 +7,7 @@
 script = ExtResource("1_gwd4v")
 card_name = "Arctic Wolf"
 card_id = "164"
-description = "This cosmic being commands great strength. Sing: You may tap 1 resource to reduce opponent's health by 1."
+description = "This cosmic being commands great strength. On play: Deal 1 damage to opponent's hero."
 hp = 49
 attack = 24
 defense = 16

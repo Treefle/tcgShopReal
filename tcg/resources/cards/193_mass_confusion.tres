@@ -7,7 +7,7 @@
 script = ExtResource("1_4nuki")
 card_name = "Mass Confusion"
 card_id = "193"
-description = "Mass Confusion bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to it."
+description = "Mass Confusion bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to that character."
 card_type = 1
 rarity = 1
 hp = 59

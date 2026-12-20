@@ -7,7 +7,7 @@
 script = ExtResource("1_2g2tr")
 card_name = "Frostbolt"
 card_id = "013"
-description = "Unleash Frostbolt on your enemies. Cannot be targeted by opponent's spells."
+description = "Ward."
 card_type = 1
 rarity = 2
 hp = 77

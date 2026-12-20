@@ -7,7 +7,7 @@
 script = ExtResource("1_38s06")
 card_name = "Pandemonium"
 card_id = "023"
-description = "The power of Pandemonium cannot be denied. Quest: Deal 1 damage whenever opponent plays a spell."
+description = "The power of Pandemonium cannot be denied. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
 card_type = 1
 hp = 48
 attack = 26

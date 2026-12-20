@@ -7,7 +7,7 @@
 script = ExtResource("1_15lhi")
 card_name = "Rainbow Prism"
 card_id = "104"
-description = "Rainbow Prism protects the bearer. Sing: Give a character +1/+1 until end of turn."
+description = "Rainbow Prism protects the bearer. On play: Give a character +1/+1 until end of turn."
 card_type = 3
 rarity = 3
 hp = 100

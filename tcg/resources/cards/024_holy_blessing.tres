@@ -7,7 +7,7 @@
 script = ExtResource("1_mo8ti")
 card_name = "Holy Blessing"
 card_id = "024"
-description = "Holy Blessing reshapes the battlefield. Sing: Reduce cost of your next spell by 1."
+description = "Holy Blessing reshapes the battlefield. On play: Reduce cost of your next spell by 1."
 card_type = 1
 rarity = 3
 hp = 88

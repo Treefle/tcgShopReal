@@ -7,7 +7,7 @@
 script = ExtResource("1_ffhvs")
 card_name = "Sky Lord"
 card_id = "162"
-description = "Sky Lord brings lightning power to the battle. Sing: Return a card from your discard pile to your hand."
+description = "Sky Lord brings lightning power to the battle. On play: Return a card from your discard pile to your hand."
 hp = 40
 attack = 28
 defense = 19

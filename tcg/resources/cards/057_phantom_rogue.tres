@@ -7,7 +7,7 @@
 script = ExtResource("1_6kjc0")
 card_name = "Phantom Rogue"
 card_id = "057"
-description = "Phantom Rogue, guardian of the Western Seas. Sing: Create a 1/1 token."
+description = "Phantom Rogue, guardian of the Western Seas. On play: Create a 1/1 token."
 hp = 40
 attack = 26
 defense = 21

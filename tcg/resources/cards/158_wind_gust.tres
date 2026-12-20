@@ -7,7 +7,7 @@
 script = ExtResource("1_mnmba")
 card_name = "Wind Gust"
 card_id = "158"
-description = "Wind Gust bends reality to your will. Cannot be targeted by opponent's spells."
+description = "Wind Gust bends reality to your will. Ward."
 card_type = 1
 hp = 39
 attack = 22

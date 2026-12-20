@@ -7,7 +7,7 @@
 script = ExtResource("1_n8esn")
 card_name = "Blessed Healer"
 card_id = "078"
-description = "This ice being commands great strength. Sing: Reduce cost of your next spell by 1."
+description = "This ice being commands great strength. On play: Reduce cost of your next spell by 1."
 rarity = 2
 hp = 78
 attack = 54

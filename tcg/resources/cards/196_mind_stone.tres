@@ -7,7 +7,7 @@
 script = ExtResource("1_oq3e4")
 card_name = "Mind Stone"
 card_id = "196"
-description = "Wield Mind Stone to triumph. Sing: Return a card from your discard pile to your hand."
+description = "Wield Mind Stone to triumph. On play: Return a card from your discard pile to your hand."
 card_type = 2
 hp = 36
 attack = 19

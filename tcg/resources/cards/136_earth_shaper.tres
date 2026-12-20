@@ -7,7 +7,7 @@
 script = ExtResource("1_wsy11")
 card_name = "Earth Shaper"
 card_id = "136"
-description = "Earth Shaper strikes with devastating force. Sing: A character gains 3 defense."
+description = "Earth Shaper strikes with devastating force. On play: Give a character +3 DEF until end of turn."
 rarity = 2
 hp = 71
 attack = 56

@@ -7,7 +7,7 @@
 script = ExtResource("1_q4y6q")
 card_name = "Hope Bearer"
 card_id = "069"
-description = "This arcane being commands great strength. Sing: Reduce cost of your next spell by 1."
+description = "This arcane being commands great strength. On play: Reduce cost of your next spell by 1."
 hp = 40
 attack = 17
 defense = 16

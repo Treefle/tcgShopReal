@@ -7,7 +7,7 @@
 script = ExtResource("1_tb4i0")
 card_name = "Wind Walker"
 card_id = "110"
-description = "This fire being commands great strength. Whenever an opponent's character enters: Deal 1 damage to it."
+description = "This fire being commands great strength. Whenever an opponent's character enters: Deal 1 damage to that character."
 hp = 44
 attack = 22
 defense = 17

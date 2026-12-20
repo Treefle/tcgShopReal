@@ -7,7 +7,7 @@
 script = ExtResource("1_46gba")
 card_name = "Gold Giver"
 card_id = "173"
-description = "Gold Giver strikes with unstoppable force. Sing: Give a character +1/+1 until end of turn."
+description = "Gold Giver strikes with unstoppable force. On play: Give a character +1/+1 until end of turn."
 rarity = 1
 hp = 66
 attack = 33

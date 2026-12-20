@@ -7,7 +7,7 @@
 script = ExtResource("1_yloop")
 card_name = "Ruby Rage"
 card_id = "022"
-description = "Ruby Rage, guardian of the Burning South. Sing: Draw a card if you control a character."
+description = "Ruby Rage, guardian of the Burning South. On play: Draw a card if you control a character."
 rarity = 1
 hp = 68
 attack = 41

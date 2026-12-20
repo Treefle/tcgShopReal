@@ -7,7 +7,7 @@
 script = ExtResource("1_rd2a1")
 card_name = "Twilight Prince"
 card_id = "048"
-description = "Twilight Prince brings light power to the battle. Sing: Gain 2 life."
+description = "Twilight Prince brings light power to the battle. On play: Gain 2 life."
 rarity = 1
 hp = 59
 attack = 38

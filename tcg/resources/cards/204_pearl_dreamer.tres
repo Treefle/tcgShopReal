@@ -7,7 +7,7 @@
 script = ExtResource("1_kruye")
 card_name = "Pearl Dreamer"
 card_id = "204"
-description = "A mighty nature warrior with ancient powers. Sing: You may tap 1 resource to reduce opponent's health by 2."
+description = "A mighty nature warrior with ancient powers. On play: Deal 2 damage to opponent's hero."
 rarity = 1
 hp = 56
 attack = 32

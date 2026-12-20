@@ -7,7 +7,7 @@
 script = ExtResource("1_0u0cd")
 card_name = "Twilight Prince"
 card_id = "077"
-description = "This nature being commands great strength. Whenever an opponent's character enters: Deal 2 damage to it."
+description = "This nature being commands great strength. Whenever an opponent's character enters: Deal 2 damage to that character."
 rarity = 1
 hp = 63
 attack = 41

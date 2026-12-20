@@ -7,7 +7,7 @@
 script = ExtResource("1_rr8gj")
 card_name = "Thunderstorm"
 card_id = "151"
-description = "The power of Thunderstorm cannot be denied. Sing: Gain 3 life."
+description = "The power of Thunderstorm cannot be denied. On play: Gain 3 life."
 card_type = 1
 rarity = 2
 hp = 75

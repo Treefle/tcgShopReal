@@ -7,7 +7,7 @@
 script = ExtResource("1_ctjbv")
 card_name = "Hope Bearer"
 card_id = "143"
-description = "Hope Bearer strikes with overwhelming force. Sing: Create a 1/1 token."
+description = "Hope Bearer strikes with overwhelming force. On play: Create a 1/1 token."
 rarity = 1
 hp = 68
 attack = 36

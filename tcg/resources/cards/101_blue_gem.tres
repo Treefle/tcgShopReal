@@ -7,7 +7,7 @@
 script = ExtResource("1_euyjf")
 card_name = "Blue Gem"
 card_id = "101"
-description = "Blue Gem amplifies your magic. Sing: Create a 1/1 token."
+description = "Blue Gem amplifies your magic. On play: Create a 1/1 token."
 card_type = 3
 rarity = 1
 hp = 59

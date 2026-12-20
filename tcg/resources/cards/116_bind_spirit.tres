@@ -7,7 +7,7 @@
 script = ExtResource("1_akoob")
 card_name = "Bind Spirit"
 card_id = "116"
-description = "Unleash Bind Spirit on your enemies. Quest: Deal 1 damage whenever opponent plays a spell."
+description = "Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
 card_type = 1
 hp = 38
 attack = 27

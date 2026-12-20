@@ -7,7 +7,7 @@
 script = ExtResource("1_o1nt1")
 card_name = "Flame Dancer"
 card_id = "061"
-description = "Flame Dancer strikes with devastating force. Cannot be targeted by opponent's spells."
+description = "Flame Dancer strikes with devastating force. Ward."
 rarity = 3
 hp = 98
 attack = 65

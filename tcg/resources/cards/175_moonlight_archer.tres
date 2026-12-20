@@ -7,7 +7,7 @@
 script = ExtResource("1_vydja")
 card_name = "Moonlight Archer"
 card_id = "175"
-description = "Moonlight Archer strikes with precise force. Protect your other characters from the first damage each turn."
+description = "Moonlight Archer strikes with precise force. Give your other characters Ward."
 rarity = 2
 hp = 74
 attack = 47

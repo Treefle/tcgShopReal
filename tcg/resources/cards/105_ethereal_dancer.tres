@@ -7,7 +7,7 @@
 script = ExtResource("1_iu1on")
 card_name = "Ethereal Dancer"
 card_id = "105"
-description = "Ethereal Dancer brings earth power to the battle. Sing: Gain 4 life."
+description = "Ethereal Dancer brings earth power to the battle. On play: Gain 4 life."
 rarity = 3
 hp = 97
 attack = 65

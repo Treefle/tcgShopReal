@@ -7,7 +7,7 @@
 script = ExtResource("1_u8vjy")
 card_name = "Eternal Guardian"
 card_id = "184"
-description = "A mighty light warrior with ancient powers. Protect your other characters from the first damage each turn."
+description = "A mighty light warrior with ancient powers. Give your other characters Ward."
 rarity = 3
 hp = 99
 attack = 63

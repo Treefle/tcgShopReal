@@ -7,7 +7,7 @@
 script = ExtResource("1_lnwsa")
 card_name = "Ivory Inquisitor"
 card_id = "133"
-description = "Ivory Inquisitor strikes with swift force. Sing: Give a character +1/+1 until end of turn."
+description = "Ivory Inquisitor strikes with swift force. On play: Give a character +1/+1 until end of turn."
 rarity = 1
 hp = 65
 attack = 38

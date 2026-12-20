@@ -7,7 +7,7 @@
 script = ExtResource("1_ldpci")
 card_name = "Iron Forge Master"
 card_id = "053"
-description = "Iron Forge Master strikes with unstoppable force. Sing: Deal 1 damage to opponent."
+description = "Iron Forge Master strikes with unstoppable force. On play: Deal 1 damage to opponent's hero."
 hp = 43
 attack = 22
 defense = 22

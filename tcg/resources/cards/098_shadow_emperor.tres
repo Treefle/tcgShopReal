@@ -7,7 +7,7 @@
 script = ExtResource("1_f1hws")
 card_name = "Shadow Emperor"
 card_id = "098"
-description = "A mighty fire warrior with ancient powers. Quest: Deal 4 damage whenever opponent plays a spell."
+description = "A mighty fire warrior with ancient powers. Whenever an opponent plays a spell: Deal 4 damage to opponent's hero."
 rarity = 3
 hp = 99
 attack = 68

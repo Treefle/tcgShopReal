@@ -7,7 +7,7 @@
 script = ExtResource("1_anv8r")
 card_name = "Dimension Rift"
 card_id = "034"
-description = "The power of Dimension Rift cannot be denied. Sing: A character gains 2 defense."
+description = "The power of Dimension Rift cannot be denied. On play: Give a character +2 DEF until end of turn."
 card_type = 1
 rarity = 1
 hp = 69

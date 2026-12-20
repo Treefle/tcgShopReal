@@ -7,7 +7,7 @@
 script = ExtResource("1_lv442")
 card_name = "Landslide"
 card_id = "208"
-description = "Cast Landslide to gain the advantage. Sing: Put a counter on this card."
+description = "Cast Landslide to gain the advantage. On play: Give this character +1/+1 until end of turn."
 card_type = 1
 rarity = 1
 hp = 56

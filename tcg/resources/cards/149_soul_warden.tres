@@ -7,7 +7,7 @@
 script = ExtResource("1_lq4t5")
 card_name = "Soul Warden"
 card_id = "149"
-description = "Soul Warden strikes with unstoppable force. Cannot be targeted by opponent's spells."
+description = "Soul Warden strikes with unstoppable force. Ward."
 rarity = 2
 hp = 80
 attack = 49

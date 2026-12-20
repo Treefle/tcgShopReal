@@ -7,7 +7,7 @@
 script = ExtResource("1_57tu4")
 card_name = "Thunderstorm"
 card_id = "083"
-description = "Thunderstorm reshapes the battlefield. Sing: Gain 2 life."
+description = "Thunderstorm reshapes the battlefield. On play: Gain 2 life."
 card_type = 1
 rarity = 1
 hp = 61

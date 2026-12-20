@@ -7,7 +7,7 @@
 script = ExtResource("1_12r1u")
 card_name = "Rift Collapse"
 card_id = "209"
-description = "Unleash Rift Collapse on your enemies."
+description = ""
 card_type = 1
 hp = 36
 attack = 26

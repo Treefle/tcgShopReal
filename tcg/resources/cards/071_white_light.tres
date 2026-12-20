@@ -7,7 +7,7 @@
 script = ExtResource("1_nshxl")
 card_name = "White Light"
 card_id = "071"
-description = "This legendary White Light grants strength. Whenever an opponent's character enters: Deal 1 damage to it."
+description = "This legendary White Light grants strength. Whenever an opponent's character enters: Deal 1 damage to that character."
 card_type = 3
 hp = 36
 attack = 17

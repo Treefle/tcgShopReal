@@ -7,7 +7,7 @@
 script = ExtResource("1_soafn")
 card_name = "Flame Dancer"
 card_id = "170"
-description = "Flame Dancer strikes with unstoppable force. Sing: Gain 4 life."
+description = "Flame Dancer strikes with unstoppable force. On play: Gain 4 life."
 rarity = 3
 hp = 93
 attack = 65

@@ -7,7 +7,7 @@
 script = ExtResource("1_gdudp")
 card_name = "Mass Confusion"
 card_id = "181"
-description = "Mass Confusion reshapes the battlefield. Sing: Give a character +1/+1 until end of turn."
+description = "Mass Confusion reshapes the battlefield. On play: Give a character +1/+1 until end of turn."
 card_type = 1
 rarity = 1
 hp = 69

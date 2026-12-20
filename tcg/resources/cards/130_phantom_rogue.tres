@@ -7,7 +7,7 @@
 script = ExtResource("1_a4mk4")
 card_name = "Phantom Rogue"
 card_id = "130"
-description = "This nature being commands great strength. Sing: Draw a card if you control a character."
+description = "This nature being commands great strength. On play: Draw a card if you control a character."
 rarity = 2
 hp = 73
 attack = 58

@@ -7,7 +7,7 @@
 script = ExtResource("1_urp0x")
 card_name = "Chaos Energy"
 card_id = "100"
-description = "Chaos Energy protects the bearer. Sing: Return a card from your discard pile to your hand."
+description = "Chaos Energy protects the bearer. On play: Return a card from your discard pile to your hand."
 card_type = 3
 rarity = 2
 hp = 79

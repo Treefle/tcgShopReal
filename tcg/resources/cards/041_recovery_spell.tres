@@ -7,7 +7,7 @@
 script = ExtResource("1_wh3hw")
 card_name = "Recovery Spell"
 card_id = "041"
-description = "Recovery Spell reshapes the battlefield. Cannot be targeted by opponent's spells."
+description = "Recovery Spell reshapes the battlefield. Ward."
 card_type = 1
 hp = 39
 attack = 27

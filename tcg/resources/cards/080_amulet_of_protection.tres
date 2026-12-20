@@ -7,7 +7,7 @@
 script = ExtResource("1_nemrd")
 card_name = "Amulet of Protection"
 card_id = "080"
-description = "Wield Amulet of Protection to triumph. Quest: Deal 1 damage whenever opponent plays a spell."
+description = "Wield Amulet of Protection to triumph. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
 card_type = 2
 hp = 50
 attack = 25

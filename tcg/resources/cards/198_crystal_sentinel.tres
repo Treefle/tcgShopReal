@@ -7,7 +7,7 @@
 script = ExtResource("1_326nf")
 card_name = "Crystal Sentinel"
 card_id = "198"
-description = "Crystal Sentinel, guardian of the Western Seas. Sing: A character gains 1 defense."
+description = "Crystal Sentinel, guardian of the Western Seas. On play: Give a character +1 DEF until end of turn."
 hp = 39
 attack = 18
 defense = 12

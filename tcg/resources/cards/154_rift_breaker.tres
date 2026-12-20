@@ -7,7 +7,7 @@
 script = ExtResource("1_o7r2n")
 card_name = "Rift Breaker"
 card_id = "154"
-description = "Rift Breaker strikes with swift force. Whenever an opponent's character enters: Deal 1 damage to it."
+description = "Rift Breaker strikes with swift force. Whenever an opponent's character enters: Deal 1 damage to that character."
 hp = 47
 attack = 24
 defense = 21

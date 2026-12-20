@@ -7,7 +7,7 @@
 script = ExtResource("1_27g5m")
 card_name = "Arcane Missile"
 card_id = "168"
-description = "Arcane Missile reshapes the battlefield. Sing: A character gains 1 defense."
+description = "Arcane Missile reshapes the battlefield. On play: Give a character +1 DEF until end of turn."
 card_type = 1
 hp = 46
 attack = 20

@@ -7,7 +7,7 @@
 script = ExtResource("1_ekdip")
 card_name = "Memory Thief"
 card_id = "131"
-description = "Memory Thief brings fire power to the battle. Sing: Give a character +1/+1 until end of turn."
+description = "Memory Thief brings fire power to the battle. On play: Give a character +1/+1 until end of turn."
 rarity = 3
 hp = 94
 attack = 69

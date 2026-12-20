@@ -7,7 +7,7 @@
 script = ExtResource("1_w75w6")
 card_name = "Rift Breaker"
 card_id = "086"
-description = "Rift Breaker, guardian of the Western Seas. Sing: Give a character +1/+1 until end of turn."
+description = "Rift Breaker, guardian of the Western Seas. On play: Give a character +1/+1 until end of turn."
 rarity = 1
 hp = 65
 attack = 34

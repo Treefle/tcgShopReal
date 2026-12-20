@@ -7,7 +7,7 @@
 script = ExtResource("1_mow7y")
 card_name = "Diamond Dancer"
 card_id = "040"
-description = "Diamond Dancer strikes with overwhelming force. Sing: Return a card from your discard pile to your hand."
+description = "Diamond Dancer strikes with overwhelming force. On play: Return a card from your discard pile to your hand."
 hp = 48
 attack = 27
 defense = 21

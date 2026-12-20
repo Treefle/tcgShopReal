@@ -7,7 +7,7 @@
 script = ExtResource("1_ibrq3")
 card_name = "Void Seal"
 card_id = "075"
-description = "The power of Void Seal cannot be denied. Sing: Draw a card if you control a character."
+description = "The power of Void Seal cannot be denied. On play: Draw a card if you control a character."
 card_type = 1
 rarity = 1
 hp = 56

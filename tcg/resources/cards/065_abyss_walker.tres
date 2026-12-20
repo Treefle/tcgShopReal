@@ -7,7 +7,7 @@
 script = ExtResource("1_l7lym")
 card_name = "Abyss Walker"
 card_id = "065"
-description = "Abyss Walker, guardian of the Void. Sing: Return a card from your discard pile to your hand."
+description = "Abyss Walker, guardian of the Void. On play: Return a card from your discard pile to your hand."
 rarity = 1
 hp = 57
 attack = 38

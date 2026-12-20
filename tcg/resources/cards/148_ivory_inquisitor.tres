@@ -7,7 +7,7 @@
 script = ExtResource("1_cvbs2")
 card_name = "Ivory Inquisitor"
 card_id = "148"
-description = "A mighty light warrior with ancient powers. Sing: Draw a card if you control a character."
+description = "A mighty light warrior with ancient powers. On play: Draw a card if you control a character."
 rarity = 1
 hp = 57
 attack = 38

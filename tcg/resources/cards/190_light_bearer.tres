@@ -7,7 +7,7 @@
 script = ExtResource("1_4fn6l")
 card_name = "Light Bearer"
 card_id = "190"
-description = "Light Bearer strikes with precise force. Cannot be targeted by opponent's spells."
+description = "Light Bearer strikes with precise force. Ward."
 rarity = 1
 hp = 66
 attack = 34

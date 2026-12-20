@@ -7,7 +7,7 @@
 script = ExtResource("1_a1ste")
 card_name = "Plague Doctor"
 card_id = "156"
-description = "This lightning being commands great strength. Sing: You may tap 1 resource to reduce opponent's health by 2."
+description = "This lightning being commands great strength. On play: Deal 2 damage to opponent's hero."
 rarity = 1
 hp = 56
 attack = 35

@@ -7,7 +7,7 @@
 script = ExtResource("1_yeal1")
 card_name = "Teleport"
 card_id = "118"
-description = "Teleport reshapes the battlefield. Sing: Reduce cost of your next spell by 1."
+description = "Teleport reshapes the battlefield. On play: Reduce cost of your next spell by 1."
 card_type = 1
 rarity = 1
 hp = 60

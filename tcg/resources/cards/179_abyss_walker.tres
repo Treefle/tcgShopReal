@@ -7,7 +7,7 @@
 script = ExtResource("1_uhy1p")
 card_name = "Abyss Walker"
 card_id = "179"
-description = "Abyss Walker, guardian of the Void. Sing: Put a counter on this card."
+description = "Abyss Walker, guardian of the Void. On play: Give this character +1/+1 until end of turn."
 hp = 50
 attack = 28
 defense = 19

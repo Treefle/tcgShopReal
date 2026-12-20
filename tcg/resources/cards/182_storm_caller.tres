@@ -7,7 +7,7 @@
 script = ExtResource("1_l1s3x")
 card_name = "Storm Caller"
 card_id = "182"
-description = "A mighty shadow warrior with ancient powers. Protect your other characters from the first damage each turn."
+description = "A mighty shadow warrior with ancient powers. Give your other characters Ward."
 hp = 46
 attack = 25
 defense = 23

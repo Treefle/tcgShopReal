@@ -7,7 +7,7 @@
 script = ExtResource("1_siwh8")
 card_name = "Loud Thunder"
 card_id = "211"
-description = "Loud Thunder, guardian of the Void. Sing: A character gains 2 defense."
+description = "Loud Thunder, guardian of the Void. On play: Give a character +2 DEF until end of turn."
 rarity = 1
 hp = 60
 attack = 39

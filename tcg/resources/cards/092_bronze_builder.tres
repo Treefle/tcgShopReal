@@ -7,7 +7,7 @@
 script = ExtResource("1_s3ri6")
 card_name = "Bronze Builder"
 card_id = "092"
-description = "A mighty earth warrior with ancient powers. Sing: Draw a card if you control a character."
+description = "A mighty earth warrior with ancient powers. On play: Draw a card if you control a character."
 rarity = 1
 hp = 68
 attack = 33

@@ -7,7 +7,7 @@
 script = ExtResource("1_c87qu")
 card_name = "Earth Smith"
 card_id = "119"
-description = "Wield Earth Smith to triumph. Sing: Gain 5 life."
+description = "Wield Earth Smith to triumph. On play: Gain 5 life."
 card_type = 2
 rarity = 4
 hp = 112

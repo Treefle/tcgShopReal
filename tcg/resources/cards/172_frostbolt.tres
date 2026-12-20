@@ -7,7 +7,7 @@
 script = ExtResource("1_dcx2x")
 card_name = "Frostbolt"
 card_id = "172"
-description = "Frostbolt reshapes the battlefield. Whenever an opponent's character enters: Deal 2 damage to it."
+description = "Frostbolt reshapes the battlefield. Whenever an opponent's character enters: Deal 2 damage to that character."
 card_type = 1
 rarity = 1
 hp = 62

@@ -7,7 +7,7 @@
 script = ExtResource("1_qu0f7")
 card_name = "Despair Reaper"
 card_id = "058"
-description = "This cosmic being commands great strength. Cannot be targeted by opponent's spells."
+description = "This cosmic being commands great strength. Ward."
 rarity = 2
 hp = 80
 attack = 54

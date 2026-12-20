@@ -7,7 +7,7 @@
 script = ExtResource("1_ee6sb")
 card_name = "Heart Thief"
 card_id = "153"
-description = "Heart Thief brings cosmic power to the battle. Sing: Deal 3 damage to opponent."
+description = "Heart Thief brings cosmic power to the battle. On play: Deal 3 damage to opponent's hero."
 rarity = 2
 hp = 71
 attack = 52

@@ -2,7 +2,7 @@
   {
     "name": "Frostbolt",
     "id": "013",
-    "desc": "Unleash Frostbolt on your enemies. Cannot be targeted by opponent's spells.",
+    "desc": "Ward.",
     "type": 1,
     "rarity": 2,
     "hp": 77,
@@ -68,7 +68,7 @@
   {
     "name": "Sky Lord",
     "id": "016",
-    "desc": "This light being commands great strength. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "This light being commands great strength. On play: Give a character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 0,
     "hp": 43,
@@ -90,7 +90,7 @@
   {
     "name": "Rift Collapse",
     "id": "017",
-    "desc": "Unleash Rift Collapse on your enemies. Sing: Gain 2 life.",
+    "desc": "On play: Gain 2 life.",
     "type": 1,
     "rarity": 1,
     "hp": 61,
@@ -134,7 +134,7 @@
   {
     "name": "Dusk Wanderer",
     "id": "019",
-    "desc": "A mighty ice warrior with ancient powers. Cannot be targeted by opponent's spells.",
+    "desc": "A mighty ice warrior with ancient powers. Ward.",
     "type": 0,
     "rarity": 2,
     "hp": 75,
@@ -178,7 +178,7 @@
   {
     "name": "Order Blade",
     "id": "021",
-    "desc": "Wield Order Blade to triumph. Protect your other characters from the first damage each turn.",
+    "desc": "Wield Order Blade to triumph. Give your other characters Ward.",
     "type": 2,
     "rarity": 3,
     "hp": 91,
@@ -200,7 +200,7 @@
   {
     "name": "Nature Warden",
     "id": "022",
-    "desc": "This nature being commands great strength. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "desc": "This nature being commands great strength. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 43,
@@ -222,7 +222,7 @@
   {
     "name": "Druid of the Forest",
     "id": "023",
-    "desc": "Druid of the Forest strikes with swift force. Quest: Deal 4 damage whenever opponent plays a spell.",
+    "desc": "Druid of the Forest strikes with swift force. Whenever an opponent plays a spell: Deal 4 damage to opponent's hero.",
     "type": 0,
     "rarity": 3,
     "hp": 90,
@@ -332,7 +332,7 @@
   {
     "name": "Pearl Dreamer",
     "id": "028",
-    "desc": "This earth being commands great strength. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "desc": "This earth being commands great strength. Whenever an opponent plays a spell: Deal 2 damage to opponent's hero.",
     "type": 0,
     "rarity": 1,
     "hp": 61,
@@ -376,7 +376,7 @@
   {
     "name": "Dagger of Shadow",
     "id": "030",
-    "desc": "This legendary Dagger of Shadow grants strength. Cannot be targeted by opponent's spells.",
+    "desc": "This legendary Dagger of Shadow grants strength. Ward.",
     "type": 2,
     "rarity": 1,
     "hp": 70,
@@ -398,7 +398,7 @@
   {
     "name": "Arcane Missile",
     "id": "031",
-    "desc": "The power of Arcane Missile cannot be denied. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "The power of Arcane Missile cannot be denied. On play: Give a character +1/+1 until end of turn.",
     "type": 1,
     "rarity": 2,
     "hp": 76,
@@ -420,7 +420,7 @@
   {
     "name": "Bow of Wind",
     "id": "032",
-    "desc": "Bow of Wind amplifies your magic. Sing: Draw a card if you control a character.",
+    "desc": "Bow of Wind amplifies your magic. On play: Draw a card if you control a character.",
     "type": 2,
     "rarity": 1,
     "hp": 56,
@@ -442,7 +442,7 @@
   {
     "name": "Chromatic Prism",
     "id": "033",
-    "desc": "A mighty shadow warrior with ancient powers. Sing: A character gains 2 defense.",
+    "desc": "A mighty shadow warrior with ancient powers. On play: Give a character +2 DEF until end of turn.",
     "type": 0,
     "rarity": 1,
     "hp": 60,
@@ -464,7 +464,7 @@
   {
     "name": "Gray Sage",
     "id": "034",
-    "desc": "This ice being commands great strength. Cannot be targeted by opponent's spells.",
+    "desc": "This ice being commands great strength. Ward.",
     "type": 0,
     "rarity": 2,
     "hp": 77,
@@ -508,7 +508,7 @@
   {
     "name": "Chaos Energy",
     "id": "036",
-    "desc": "Chaos Energy protects the bearer. Cannot be targeted by opponent's spells.",
+    "desc": "Chaos Energy protects the bearer. Ward.",
     "type": 3,
     "rarity": 2,
     "hp": 80,
@@ -530,7 +530,7 @@
   {
     "name": "Earthquake",
     "id": "037",
-    "desc": "Unleash Earthquake on your enemies. Sing: Return a card from your discard pile to your hand.",
+    "desc": "On play: Return a card from your discard pile to your hand.",
     "type": 1,
     "rarity": 4,
     "hp": 110,
@@ -552,7 +552,7 @@
   {
     "name": "Sapphire Seeker",
     "id": "038",
-    "desc": "This cosmic being commands great strength. Cannot be targeted by opponent's spells.",
+    "desc": "This cosmic being commands great strength. Ward.",
     "type": 0,
     "rarity": 0,
     "hp": 36,
@@ -574,7 +574,7 @@
   {
     "name": "Cosmic Explorer",
     "id": "039",
-    "desc": "Cosmic Explorer, guardian of the Western Seas. Cannot be targeted by opponent's spells.",
+    "desc": "Cosmic Explorer, guardian of the Western Seas. Ward.",
     "type": 0,
     "rarity": 0,
     "hp": 39,
@@ -596,7 +596,7 @@
   {
     "name": "Ivory Inquisitor",
     "id": "040",
-    "desc": "Ivory Inquisitor strikes with precise force. Cannot be targeted by opponent's spells.",
+    "desc": "Ivory Inquisitor strikes with precise force. Ward.",
     "type": 0,
     "rarity": 5,
     "hp": 137,
@@ -662,7 +662,7 @@
   {
     "name": "Essence Drain",
     "id": "043",
-    "desc": "Unleash Essence Drain on your enemies. Sing: A character gains 1 defense.",
+    "desc": "On play: Give a character +1 DEF until end of turn.",
     "type": 1,
     "rarity": 0,
     "hp": 50,
@@ -728,7 +728,7 @@
   {
     "name": "Frost Queen",
     "id": "046",
-    "desc": "A mighty fire warrior with ancient powers. Cannot be targeted by opponent's spells.",
+    "desc": "A mighty fire warrior with ancient powers. Ward.",
     "type": 0,
     "rarity": 3,
     "hp": 96,
@@ -772,7 +772,7 @@
   {
     "name": "Protective Aura",
     "id": "048",
-    "desc": "Unleash Protective Aura on your enemies. Sing: Deal 3 damage to opponent.",
+    "desc": "On play: Deal 3 damage to opponent's hero.",
     "type": 1,
     "rarity": 2,
     "hp": 78,
@@ -794,7 +794,7 @@
   {
     "name": "Celestial Angel",
     "id": "049",
-    "desc": "A mighty arcane warrior with ancient powers. Sing: Create a 1/1 token.",
+    "desc": "A mighty arcane warrior with ancient powers. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 2,
     "hp": 81,
@@ -816,7 +816,7 @@
   {
     "name": "Star Gazer",
     "id": "050",
-    "desc": "Star Gazer, guardian of the Frozen North. Sing: Create a 1/1 token.",
+    "desc": "Star Gazer, guardian of the Frozen North. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 0,
     "hp": 47,
@@ -860,7 +860,7 @@
   {
     "name": "Gold Giver",
     "id": "052",
-    "desc": "Gold Giver strikes with overwhelming force. Protect your other characters from the first damage each turn.",
+    "desc": "Gold Giver strikes with overwhelming force. Give your other characters Ward.",
     "type": 0,
     "rarity": 0,
     "hp": 48,
@@ -882,7 +882,7 @@
   {
     "name": "Curse Hex",
     "id": "053",
-    "desc": "Curse Hex reshapes the battlefield. Sing: Create a 1/1 token.",
+    "desc": "Curse Hex reshapes the battlefield. On play: Create a 1/1 token.",
     "type": 1,
     "rarity": 2,
     "hp": 79,
@@ -904,7 +904,7 @@
   {
     "name": "Nightmare King",
     "id": "054",
-    "desc": "Nightmare King, guardian of the Western Seas. Sing: Create a 1/1 token.",
+    "desc": "Nightmare King, guardian of the Western Seas. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 1,
     "hp": 60,
@@ -926,7 +926,7 @@
   {
     "name": "Silver Savior",
     "id": "055",
-    "desc": "A mighty light warrior with ancient powers. Sing: Gain 2 life.",
+    "desc": "A mighty light warrior with ancient powers. On play: Gain 2 life.",
     "type": 0,
     "rarity": 1,
     "hp": 69,
@@ -970,7 +970,7 @@
   {
     "name": "Silent Killer",
     "id": "057",
-    "desc": "Silent Killer strikes with swift force. Sing: Return a card from your discard pile to your hand.",
+    "desc": "Silent Killer strikes with swift force. On play: Return a card from your discard pile to your hand.",
     "type": 0,
     "rarity": 1,
     "hp": 69,
@@ -1014,7 +1014,7 @@
   {
     "name": "Cloak of Invisibility",
     "id": "059",
-    "desc": "Cloak of Invisibility protects the bearer. Cannot be targeted by opponent's spells.",
+    "desc": "Cloak of Invisibility protects the bearer. Ward.",
     "type": 2,
     "rarity": 1,
     "hp": 65,
@@ -1036,7 +1036,7 @@
   {
     "name": "Radiant Phoenix",
     "id": "060",
-    "desc": "Radiant Phoenix, guardian of the Void. Sing: Create a 1/1 token.",
+    "desc": "Radiant Phoenix, guardian of the Void. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 2,
     "hp": 84,
@@ -1058,7 +1058,7 @@
   {
     "name": "Rift Breaker",
     "id": "061",
-    "desc": "A mighty light warrior with ancient powers. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "desc": "A mighty light warrior with ancient powers. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 45,
@@ -1080,7 +1080,7 @@
   {
     "name": "Dream Weaver",
     "id": "062",
-    "desc": "This arcane being commands great strength. Sing: Deal 1 damage to opponent.",
+    "desc": "This arcane being commands great strength. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 48,
@@ -1102,7 +1102,7 @@
   {
     "name": "Blaze Guardian",
     "id": "063",
-    "desc": "Blaze Guardian strikes with precise force. Sing: Create a 1/1 token.",
+    "desc": "Blaze Guardian strikes with precise force. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 0,
     "hp": 48,
@@ -1124,7 +1124,7 @@
   {
     "name": "Abyss Walker",
     "id": "064",
-    "desc": "Abyss Walker strikes with devastating force. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "desc": "Abyss Walker strikes with devastating force. Whenever an opponent's character enters: Deal 1 damage to that character.",
     "type": 0,
     "rarity": 0,
     "hp": 40,
@@ -1146,7 +1146,7 @@
   {
     "name": "Hope Bearer",
     "id": "065",
-    "desc": "This arcane being commands great strength. Sing: Reduce cost of your next spell by 1.",
+    "desc": "This arcane being commands great strength. On play: Reduce cost of your next spell by 1.",
     "type": 0,
     "rarity": 0,
     "hp": 40,
@@ -1212,7 +1212,7 @@
   {
     "name": "Inferno Lord",
     "id": "068",
-    "desc": "Inferno Lord, guardian of the Burning South. Sing: Put a counter on this card.",
+    "desc": "Inferno Lord, guardian of the Burning South. On play: Give this character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 1,
     "hp": 69,
@@ -1256,7 +1256,7 @@
   {
     "name": "Confusing Mask",
     "id": "070",
-    "desc": "Confusing Mask amplifies your magic. Protect your other characters from the first damage each turn.",
+    "desc": "Confusing Mask amplifies your magic. Give your other characters Ward.",
     "type": 2,
     "rarity": 0,
     "hp": 38,
@@ -1278,7 +1278,7 @@
   {
     "name": "Sand Sculptor",
     "id": "071",
-    "desc": "Sand Sculptor, guardian of the Western Seas. Sing: Put a counter on this card.",
+    "desc": "Sand Sculptor, guardian of the Western Seas. On play: Give this character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 0,
     "hp": 50,
@@ -1322,7 +1322,7 @@
   {
     "name": "Amulet of Protection",
     "id": "073",
-    "desc": "Amulet of Protection protects the bearer. Sing: Reduce cost of your next spell by 1.",
+    "desc": "Amulet of Protection protects the bearer. On play: Reduce cost of your next spell by 1.",
     "type": 2,
     "rarity": 0,
     "hp": 42,
@@ -1410,7 +1410,7 @@
   {
     "name": "Lost Wanderer",
     "id": "077",
-    "desc": "A mighty wind warrior with ancient powers. Sing: Gain 1 life.",
+    "desc": "A mighty wind warrior with ancient powers. On play: Gain 1 life.",
     "type": 0,
     "rarity": 0,
     "hp": 42,
@@ -1520,7 +1520,7 @@
   {
     "name": "Resurrection",
     "id": "082",
-    "desc": "Resurrection reshapes the battlefield. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "Resurrection reshapes the battlefield. On play: Give a character +1/+1 until end of turn.",
     "type": 1,
     "rarity": 1,
     "hp": 67,
@@ -1542,7 +1542,7 @@
   {
     "name": "Earthquake",
     "id": "083",
-    "desc": "Earthquake reshapes the battlefield. Sing: You may tap 1 resource to reduce opponent's health by 2.",
+    "desc": "Earthquake reshapes the battlefield. On play: Deal 2 damage to opponent's hero.",
     "type": 1,
     "rarity": 1,
     "hp": 61,
@@ -1608,7 +1608,7 @@
   {
     "name": "Renewal",
     "id": "086",
-    "desc": "Renewal reshapes the battlefield. Sing: A character gains 1 defense.",
+    "desc": "Renewal reshapes the battlefield. On play: Give a character +1 DEF until end of turn.",
     "type": 1,
     "rarity": 0,
     "hp": 37,
@@ -1630,7 +1630,7 @@
   {
     "name": "Found Champion",
     "id": "087",
-    "desc": "This shadow being commands great strength. Cannot be targeted by opponent's spells.",
+    "desc": "This shadow being commands great strength. Ward.",
     "type": 0,
     "rarity": 1,
     "hp": 63,
@@ -1652,7 +1652,7 @@
   {
     "name": "Portal Open",
     "id": "088",
-    "desc": "Portal Open bends reality to your will. Sing: Gain 1 life.",
+    "desc": "Portal Open bends reality to your will. On play: Gain 1 life.",
     "type": 1,
     "rarity": 0,
     "hp": 42,
@@ -1674,7 +1674,7 @@
   {
     "name": "Thunderstorm",
     "id": "089",
-    "desc": "Thunderstorm bends reality to your will. Sing: A character gains 3 defense.",
+    "desc": "Thunderstorm bends reality to your will. On play: Give a character +3 DEF until end of turn.",
     "type": 1,
     "rarity": 2,
     "hp": 84,
@@ -1696,7 +1696,7 @@
   {
     "name": "Rainbow Prism",
     "id": "090",
-    "desc": "This legendary Rainbow Prism grants strength. Sing: Put a counter on this card.",
+    "desc": "This legendary Rainbow Prism grants strength. On play: Give this character +1/+1 until end of turn.",
     "type": 3,
     "rarity": 0,
     "hp": 45,
@@ -1740,7 +1740,7 @@
   {
     "name": "Pure Mirror",
     "id": "092",
-    "desc": "A mighty fire warrior with ancient powers. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "desc": "A mighty fire warrior with ancient powers. Whenever an opponent plays a spell: Deal 3 damage to opponent's hero.",
     "type": 0,
     "rarity": 2,
     "hp": 84,
@@ -1762,7 +1762,7 @@
   {
     "name": "Druid of the Forest",
     "id": "093",
-    "desc": "This nature being commands great strength. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "desc": "This nature being commands great strength. Whenever an opponent's character enters: Deal 1 damage to that character.",
     "type": 0,
     "rarity": 0,
     "hp": 39,
@@ -1784,7 +1784,7 @@
   {
     "name": "Stone Throw",
     "id": "094",
-    "desc": "Unleash Stone Throw on your enemies. Sing: Draw a card if you control a character.",
+    "desc": "On play: Draw a card if you control a character.",
     "type": 1,
     "rarity": 1,
     "hp": 68,
@@ -1850,7 +1850,7 @@
   {
     "name": "Heart Thief",
     "id": "097",
-    "desc": "Heart Thief strikes with overwhelming force. Sing: Gain 3 life.",
+    "desc": "Heart Thief strikes with overwhelming force. On play: Gain 3 life.",
     "type": 0,
     "rarity": 2,
     "hp": 85,
@@ -1872,7 +1872,7 @@
   {
     "name": "Ethereal Dancer",
     "id": "098",
-    "desc": "Ethereal Dancer brings earth power to the battle. Sing: Gain 4 life.",
+    "desc": "Ethereal Dancer brings earth power to the battle. On play: Gain 4 life.",
     "type": 0,
     "rarity": 3,
     "hp": 97,
@@ -1916,7 +1916,7 @@
   {
     "name": "Thunder Wizard",
     "id": "100",
-    "desc": "Thunder Wizard, guardian of the Void. Sing: A character gains 2 defense.",
+    "desc": "Thunder Wizard, guardian of the Void. On play: Give a character +2 DEF until end of turn.",
     "type": 0,
     "rarity": 1,
     "hp": 57,
@@ -1960,7 +1960,7 @@
   {
     "name": "Blue Gem",
     "id": "102",
-    "desc": "Blue Gem amplifies your magic. Sing: Deal 2 damage to opponent.",
+    "desc": "Blue Gem amplifies your magic. On play: Deal 2 damage to opponent's hero.",
     "type": 3,
     "rarity": 1,
     "hp": 58,
@@ -1982,7 +1982,7 @@
   {
     "name": "Wind Gust",
     "id": "103",
-    "desc": "The power of Wind Gust cannot be denied. Sing: Gain 1 life.",
+    "desc": "The power of Wind Gust cannot be denied. On play: Gain 1 life.",
     "type": 1,
     "rarity": 0,
     "hp": 39,
@@ -2004,7 +2004,7 @@
   {
     "name": "Plague Doctor",
     "id": "104",
-    "desc": "A mighty shadow warrior with ancient powers. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "desc": "A mighty shadow warrior with ancient powers. Whenever an opponent plays a spell: Deal 2 damage to opponent's hero.",
     "type": 0,
     "rarity": 1,
     "hp": 62,
@@ -2026,7 +2026,7 @@
   {
     "name": "Corruption",
     "id": "105",
-    "desc": "Corruption reshapes the battlefield. Sing: Create a 1/1 token.",
+    "desc": "Corruption reshapes the battlefield. On play: Create a 1/1 token.",
     "type": 1,
     "rarity": 2,
     "hp": 75,
@@ -2070,7 +2070,7 @@
   {
     "name": "Chain Binder",
     "id": "107",
-    "desc": "Chain Binder, guardian of the Frozen North. Sing: Gain 6 life.",
+    "desc": "Chain Binder, guardian of the Frozen North. On play: Gain 6 life.",
     "type": 0,
     "rarity": 5,
     "hp": 135,
@@ -2092,7 +2092,7 @@
   {
     "name": "Chaos Energy",
     "id": "108",
-    "desc": "This legendary Chaos Energy grants strength. Whenever an opponent's character enters: Deal 3 damage to it.",
+    "desc": "This legendary Chaos Energy grants strength. Whenever an opponent's character enters: Deal 3 damage to that character.",
     "type": 3,
     "rarity": 2,
     "hp": 77,
@@ -2114,7 +2114,7 @@
   {
     "name": "Blazing Inferno",
     "id": "109",
-    "desc": "Unleash Blazing Inferno on your enemies. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "desc": "Whenever an opponent plays a spell: Deal 3 damage to opponent's hero.",
     "type": 1,
     "rarity": 2,
     "hp": 73,
@@ -2158,7 +2158,7 @@
   {
     "name": "Renewal",
     "id": "111",
-    "desc": "Renewal reshapes the battlefield. Quest: Deal 1 damage whenever opponent plays a spell.",
+    "desc": "Renewal reshapes the battlefield. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero.",
     "type": 1,
     "rarity": 0,
     "hp": 43,
@@ -2202,7 +2202,7 @@
   {
     "name": "Growth Spell",
     "id": "113",
-    "desc": "Cast Growth Spell to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to it.",
+    "desc": "Cast Growth Spell to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to that character.",
     "type": 1,
     "rarity": 0,
     "hp": 46,
@@ -2246,7 +2246,7 @@
   {
     "name": "Bright Beacon",
     "id": "115",
-    "desc": "Bright Beacon, guardian of the Void. Sing: Put a counter on this card.",
+    "desc": "Bright Beacon, guardian of the Void. On play: Give this character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 0,
     "hp": 39,
@@ -2312,7 +2312,7 @@
   {
     "name": "Earth Smith",
     "id": "118",
-    "desc": "This legendary Earth Smith grants strength. Sing: Gain 1 life.",
+    "desc": "This legendary Earth Smith grants strength. On play: Gain 1 life.",
     "type": 2,
     "rarity": 0,
     "hp": 35,
@@ -2334,7 +2334,7 @@
   {
     "name": "Emerald Defender",
     "id": "119",
-    "desc": "Emerald Defender strikes with overwhelming force. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "desc": "Emerald Defender strikes with overwhelming force. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 42,
@@ -2356,7 +2356,7 @@
   {
     "name": "Annihilation",
     "id": "120",
-    "desc": "Cast Annihilation to gain the advantage. Sing: Deal 1 damage to opponent.",
+    "desc": "Cast Annihilation to gain the advantage. On play: Deal 1 damage to opponent's hero.",
     "type": 1,
     "rarity": 0,
     "hp": 39,
@@ -2378,7 +2378,7 @@
   {
     "name": "Phantom Rogue",
     "id": "121",
-    "desc": "This nature being commands great strength. Sing: Draw a card if you control a character.",
+    "desc": "This nature being commands great strength. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 2,
     "hp": 73,
@@ -2400,7 +2400,7 @@
   {
     "name": "Bind Spirit",
     "id": "122",
-    "desc": "Unleash Bind Spirit on your enemies.",
+    "desc": "",
     "type": 1,
     "rarity": 0,
     "hp": 44,
@@ -2422,7 +2422,7 @@
   {
     "name": "Frost Orb",
     "id": "123",
-    "desc": "Frost Orb amplifies your magic. Sing: Draw a card if you control a character.",
+    "desc": "Frost Orb amplifies your magic. On play: Draw a card if you control a character.",
     "type": 2,
     "rarity": 1,
     "hp": 69,
@@ -2444,7 +2444,7 @@
   {
     "name": "Silver Savior",
     "id": "124",
-    "desc": "Silver Savior, guardian of the Western Seas. Sing: Draw a card if you control a character.",
+    "desc": "Silver Savior, guardian of the Western Seas. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 1,
     "hp": 67,
@@ -2466,7 +2466,7 @@
   {
     "name": "Emerald Defender",
     "id": "125",
-    "desc": "This earth being commands great strength. Sing: Put a counter on this card.",
+    "desc": "This earth being commands great strength. On play: Give this character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 2,
     "hp": 83,
@@ -2510,7 +2510,7 @@
   {
     "name": "Teleport",
     "id": "127",
-    "desc": "Teleport bends reality to your will. Sing: Draw a card if you control a character.",
+    "desc": "Teleport bends reality to your will. On play: Draw a card if you control a character.",
     "type": 1,
     "rarity": 2,
     "hp": 71,
@@ -2532,7 +2532,7 @@
   {
     "name": "Hope Bearer",
     "id": "128",
-    "desc": "Hope Bearer, guardian of the Frozen North. Sing: You may tap 1 resource to reduce opponent's health by 4.",
+    "desc": "Hope Bearer, guardian of the Frozen North. On play: Deal 4 damage to opponent's hero.",
     "type": 0,
     "rarity": 3,
     "hp": 94,
@@ -2554,7 +2554,7 @@
   {
     "name": "Moonlight Archer",
     "id": "129",
-    "desc": "Moonlight Archer strikes with swift force. Sing: Gain 1 life.",
+    "desc": "Moonlight Archer strikes with swift force. On play: Gain 1 life.",
     "type": 0,
     "rarity": 0,
     "hp": 46,
@@ -2576,7 +2576,7 @@
   {
     "name": "Curse Hex",
     "id": "130",
-    "desc": "Curse Hex reshapes the battlefield. Sing: Reduce cost of your next spell by 1.",
+    "desc": "Curse Hex reshapes the battlefield. On play: Reduce cost of your next spell by 1.",
     "type": 1,
     "rarity": 2,
     "hp": 70,
@@ -2620,7 +2620,7 @@
   {
     "name": "Radiant Phoenix",
     "id": "132",
-    "desc": "A mighty light warrior with ancient powers. Sing: Create a 1/1 token.",
+    "desc": "A mighty light warrior with ancient powers. On play: Create a 1/1 token.",
     "type": 0,
     "rarity": 0,
     "hp": 37,
@@ -2642,7 +2642,7 @@
   {
     "name": "Flame Wave",
     "id": "133",
-    "desc": "Unleash Flame Wave on your enemies. Sing: Draw a card if you control a character.",
+    "desc": "On play: Draw a card if you control a character.",
     "type": 1,
     "rarity": 1,
     "hp": 63,
@@ -2708,7 +2708,7 @@
   {
     "name": "Wild Hunt",
     "id": "136",
-    "desc": "Unleash Wild Hunt on your enemies. Quest: Deal 2 damage whenever opponent plays a spell.",
+    "desc": "Whenever an opponent plays a spell: Deal 2 damage to opponent's hero.",
     "type": 1,
     "rarity": 1,
     "hp": 57,
@@ -2752,7 +2752,7 @@
   {
     "name": "Ivory Inquisitor",
     "id": "138",
-    "desc": "A mighty light warrior with ancient powers. Sing: Draw a card if you control a character.",
+    "desc": "A mighty light warrior with ancient powers. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 1,
     "hp": 57,
@@ -2774,7 +2774,7 @@
   {
     "name": "Ranger Trap",
     "id": "139",
-    "desc": "Equip Ranger Trap for power. Sing: Return a card from your discard pile to your hand.",
+    "desc": "Equip Ranger Trap for power. On play: Return a card from your discard pile to your hand.",
     "type": 2,
     "rarity": 0,
     "hp": 40,
@@ -2818,7 +2818,7 @@
   {
     "name": "Sapphire Seeker",
     "id": "141",
-    "desc": "A mighty arcane warrior with ancient powers. Protect your other characters from the first damage each turn.",
+    "desc": "A mighty arcane warrior with ancient powers. Give your other characters Ward.",
     "type": 0,
     "rarity": 2,
     "hp": 80,
@@ -2862,7 +2862,7 @@
   {
     "name": "Dagger of Shadow",
     "id": "143",
-    "desc": "Dagger of Shadow protects the bearer. Sing: Put a counter on this card.",
+    "desc": "Dagger of Shadow protects the bearer. On play: Give this character +1/+1 until end of turn.",
     "type": 2,
     "rarity": 1,
     "hp": 67,
@@ -2884,7 +2884,7 @@
   {
     "name": "Gold Giver",
     "id": "144",
-    "desc": "Gold Giver brings light power to the battle. Sing: A character gains 2 defense.",
+    "desc": "Gold Giver brings light power to the battle. On play: Give a character +2 DEF until end of turn.",
     "type": 0,
     "rarity": 1,
     "hp": 70,
@@ -2972,7 +2972,7 @@
   {
     "name": "Tidal Fury",
     "id": "148",
-    "desc": "Tidal Fury brings shadow power to the battle. Sing: Gain 1 life.",
+    "desc": "Tidal Fury brings shadow power to the battle. On play: Gain 1 life.",
     "type": 0,
     "rarity": 0,
     "hp": 39,
@@ -2994,7 +2994,7 @@
   {
     "name": "Wizard Hat",
     "id": "149",
-    "desc": "Wield Wizard Hat to triumph. Sing: Deal 3 damage to opponent.",
+    "desc": "Wield Wizard Hat to triumph. On play: Deal 3 damage to opponent's hero.",
     "type": 2,
     "rarity": 2,
     "hp": 72,
@@ -3016,7 +3016,7 @@
   {
     "name": "Time Keeper",
     "id": "150",
-    "desc": "A mighty arcane warrior with ancient powers. Sing: Draw a card if you control a character.",
+    "desc": "A mighty arcane warrior with ancient powers. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 0,
     "hp": 41,
@@ -3038,7 +3038,7 @@
   {
     "name": "Sanctuary",
     "id": "151",
-    "desc": "Cast Sanctuary to gain the advantage. Sing: Gain 3 life.",
+    "desc": "Cast Sanctuary to gain the advantage. On play: Gain 3 life.",
     "type": 1,
     "rarity": 2,
     "hp": 82,
@@ -3060,7 +3060,7 @@
   {
     "name": "Armor of Light",
     "id": "152",
-    "desc": "This legendary Armor of Light grants strength. Whenever an opponent's character enters: Deal 3 damage to it.",
+    "desc": "This legendary Armor of Light grants strength. Whenever an opponent's character enters: Deal 3 damage to that character.",
     "type": 2,
     "rarity": 2,
     "hp": 83,
@@ -3082,7 +3082,7 @@
   {
     "name": "Resurrection",
     "id": "153",
-    "desc": "Cast Resurrection to gain the advantage. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "desc": "Cast Resurrection to gain the advantage. Whenever an opponent's character enters: Deal 2 damage to that character.",
     "type": 1,
     "rarity": 1,
     "hp": 62,
@@ -3148,7 +3148,7 @@
   {
     "name": "Despair Reaper",
     "id": "156",
-    "desc": "This earth being commands great strength. Sing: Return a card from your discard pile to your hand.",
+    "desc": "This earth being commands great strength. On play: Return a card from your discard pile to your hand.",
     "type": 0,
     "rarity": 0,
     "hp": 49,
@@ -3170,7 +3170,7 @@
   {
     "name": "White Light",
     "id": "157",
-    "desc": "White Light amplifies your magic. Sing: You may tap 1 resource to reduce opponent's health by 1.",
+    "desc": "White Light amplifies your magic. On play: Deal 1 damage to opponent's hero.",
     "type": 3,
     "rarity": 0,
     "hp": 38,
@@ -3280,7 +3280,7 @@
   {
     "name": "Resurrection",
     "id": "162",
-    "desc": "Unleash Resurrection on your enemies. Sing: Reduce cost of your next spell by 1.",
+    "desc": "On play: Reduce cost of your next spell by 1.",
     "type": 1,
     "rarity": 4,
     "hp": 105,
@@ -3302,7 +3302,7 @@
   {
     "name": "Rewind",
     "id": "163",
-    "desc": "Unleash Rewind on your enemies. Sing: Put a counter on this card.",
+    "desc": "On play: Give this character +1/+1 until end of turn.",
     "type": 1,
     "rarity": 2,
     "hp": 77,
@@ -3346,7 +3346,7 @@
   {
     "name": "Celestial Angel",
     "id": "165",
-    "desc": "Celestial Angel strikes with unstoppable force. Sing: Deal 1 damage to opponent.",
+    "desc": "Celestial Angel strikes with unstoppable force. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 36,
@@ -3368,7 +3368,7 @@
   {
     "name": "Druid of the Forest",
     "id": "166",
-    "desc": "This light being commands great strength. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "This light being commands great strength. On play: Give a character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 3,
     "hp": 93,
@@ -3412,7 +3412,7 @@
   {
     "name": "Green Stone",
     "id": "168",
-    "desc": "Green Stone amplifies your magic. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "desc": "Green Stone amplifies your magic. Whenever an opponent's character enters: Deal 2 damage to that character.",
     "type": 3,
     "rarity": 1,
     "hp": 58,
@@ -3434,7 +3434,7 @@
   {
     "name": "Wonder Child",
     "id": "169",
-    "desc": "Wonder Child, guardian of the Frozen North. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "Wonder Child, guardian of the Frozen North. On play: Give a character +1/+1 until end of turn.",
     "type": 0,
     "rarity": 0,
     "hp": 46,
@@ -3478,7 +3478,7 @@
   {
     "name": "Frost Queen",
     "id": "171",
-    "desc": "This cosmic being commands great strength. Sing: Draw a card if you control a character.",
+    "desc": "This cosmic being commands great strength. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 0,
     "hp": 36,
@@ -3500,7 +3500,7 @@
   {
     "name": "Mind Control",
     "id": "172",
-    "desc": "Cast Mind Control to gain the advantage. Sing: Give a character +1/+1 until end of turn.",
+    "desc": "Cast Mind Control to gain the advantage. On play: Give a character +1/+1 until end of turn.",
     "type": 1,
     "rarity": 0,
     "hp": 42,
@@ -3522,7 +3522,7 @@
   {
     "name": "Dawn Singer",
     "id": "173",
-    "desc": "A mighty earth warrior with ancient powers. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "desc": "A mighty earth warrior with ancient powers. Whenever an opponent plays a spell: Deal 3 damage to opponent's hero.",
     "type": 0,
     "rarity": 2,
     "hp": 79,
@@ -3544,7 +3544,7 @@
   {
     "name": "Thunder Orb",
     "id": "174",
-    "desc": "Thunder Orb protects the bearer. Cannot be targeted by opponent's spells.",
+    "desc": "Thunder Orb protects the bearer. Ward.",
     "type": 2,
     "rarity": 5,
     "hp": 146,
@@ -3566,7 +3566,7 @@
   {
     "name": "Barbarian Club",
     "id": "175",
-    "desc": "Equip Barbarian Club for power. Sing: Gain 3 life.",
+    "desc": "Equip Barbarian Club for power. On play: Gain 3 life.",
     "type": 2,
     "rarity": 2,
     "hp": 81,
@@ -3610,7 +3610,7 @@
   {
     "name": "Rainbow Prism",
     "id": "177",
-    "desc": "Equip Rainbow Prism for power. Protect your other characters from the first damage each turn.",
+    "desc": "Equip Rainbow Prism for power. Give your other characters Ward.",
     "type": 3,
     "rarity": 1,
     "hp": 57,
@@ -3676,7 +3676,7 @@
   {
     "name": "Healing Light",
     "id": "180",
-    "desc": "Healing Light bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to it.",
+    "desc": "Healing Light bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to that character.",
     "type": 1,
     "rarity": 1,
     "hp": 59,
@@ -3720,7 +3720,7 @@
   {
     "name": "Protective Aura",
     "id": "182",
-    "desc": "Protective Aura reshapes the battlefield. Sing: Create a 1/1 token.",
+    "desc": "Protective Aura reshapes the battlefield. On play: Create a 1/1 token.",
     "type": 1,
     "rarity": 1,
     "hp": 70,
@@ -3764,7 +3764,7 @@
   {
     "name": "Cosmic Explorer",
     "id": "184",
-    "desc": "Cosmic Explorer strikes with devastating force. Quest: Deal 3 damage whenever opponent plays a spell.",
+    "desc": "Cosmic Explorer strikes with devastating force. Whenever an opponent plays a spell: Deal 3 damage to opponent's hero.",
     "type": 0,
     "rarity": 2,
     "hp": 82,
@@ -3786,7 +3786,7 @@
   {
     "name": "Blessed Healer",
     "id": "185",
-    "desc": "This fire being commands great strength. Cannot be targeted by opponent's spells.",
+    "desc": "This fire being commands great strength. Ward.",
     "type": 0,
     "rarity": 0,
     "hp": 44,
@@ -3830,7 +3830,7 @@
   {
     "name": "Yellow Power",
     "id": "187",
-    "desc": "Yellow Power protects the bearer. Protect your other characters from the first damage each turn.",
+    "desc": "Yellow Power protects the bearer. Give your other characters Ward.",
     "type": 3,
     "rarity": 1,
     "hp": 56,
@@ -3874,7 +3874,7 @@
   {
     "name": "Unholy Ritual",
     "id": "189",
-    "desc": "The power of Unholy Ritual cannot be denied. Sing: Create a 1/1 token.",
+    "desc": "The power of Unholy Ritual cannot be denied. On play: Create a 1/1 token.",
     "type": 1,
     "rarity": 0,
     "hp": 37,
@@ -3896,7 +3896,7 @@
   {
     "name": "Beast Tamer",
     "id": "190",
-    "desc": "Beast Tamer strikes with swift force. Sing: Deal 1 damage to opponent.",
+    "desc": "Beast Tamer strikes with swift force. On play: Deal 1 damage to opponent's hero.",
     "type": 0,
     "rarity": 0,
     "hp": 46,
@@ -3918,7 +3918,7 @@
   {
     "name": "Iron Forge Master",
     "id": "191",
-    "desc": "Iron Forge Master strikes with overwhelming force. Sing: Reduce cost of your next spell by 1.",
+    "desc": "Iron Forge Master strikes with overwhelming force. On play: Reduce cost of your next spell by 1.",
     "type": 0,
     "rarity": 2,
     "hp": 84,
@@ -3984,7 +3984,7 @@
   {
     "name": "Landslide",
     "id": "194",
-    "desc": "Cast Landslide to gain the advantage. Sing: Put a counter on this card.",
+    "desc": "Cast Landslide to gain the advantage. On play: Give this character +1/+1 until end of turn.",
     "type": 1,
     "rarity": 1,
     "hp": 56,
@@ -4006,7 +4006,7 @@
   {
     "name": "Prison Cage",
     "id": "195",
-    "desc": "Unleash Prison Cage on your enemies.",
+    "desc": "",
     "type": 1,
     "rarity": 0,
     "hp": 36,
@@ -4050,7 +4050,7 @@
   {
     "name": "Rainbow Prism",
     "id": "197",
-    "desc": "Rainbow Prism amplifies your magic. Protect your other characters from the first damage each turn.",
+    "desc": "Rainbow Prism amplifies your magic. Give your other characters Ward.",
     "type": 3,
     "rarity": 1,
     "hp": 60,
@@ -4072,7 +4072,7 @@
   {
     "name": "Annihilation",
     "id": "198",
-    "desc": "Annihilation reshapes the battlefield. Sing: Return a card from your discard pile to your hand.",
+    "desc": "Annihilation reshapes the battlefield. On play: Return a card from your discard pile to your hand.",
     "type": 1,
     "rarity": 1,
     "hp": 70,
@@ -4094,7 +4094,7 @@
   {
     "name": "Essence Drain",
     "id": "199",
-    "desc": "Essence Drain bends reality to your will. Sing: Gain 1 life.",
+    "desc": "Essence Drain bends reality to your will. On play: Gain 1 life.",
     "type": 1,
     "rarity": 0,
     "hp": 45,
@@ -4116,7 +4116,7 @@
   {
     "name": "Gold Giver",
     "id": "200",
-    "desc": "Gold Giver, guardian of the Frozen North. Sing: Draw a card if you control a character.",
+    "desc": "Gold Giver, guardian of the Frozen North. On play: Draw a card if you control a character.",
     "type": 0,
     "rarity": 1,
     "hp": 67,
@@ -4138,7 +4138,7 @@
   {
     "name": "Orc Axe",
     "id": "201",
-    "desc": "Orc Axe amplifies your magic. Sing: Put a counter on this card.",
+    "desc": "Orc Axe amplifies your magic. On play: Give this character +1/+1 until end of turn.",
     "type": 2,
     "rarity": 0,
     "hp": 41,
@@ -4182,7 +4182,7 @@
   {
     "name": "Silent Killer",
     "id": "203",
-    "desc": "This lightning being commands great strength. Sing: Gain 1 life.",
+    "desc": "This lightning being commands great strength. On play: Gain 1 life.",
     "type": 0,
     "rarity": 0,
     "hp": 35,
@@ -4204,7 +4204,7 @@
   {
     "name": "Storm Caller",
     "id": "204",
-    "desc": "Storm Caller brings ice power to the battle. Sing: You may tap 1 resource to reduce opponent's health by 4.",
+    "desc": "Storm Caller brings ice power to the battle. On play: Deal 4 damage to opponent's hero.",
     "type": 0,
     "rarity": 3,
     "hp": 92,
@@ -4226,7 +4226,7 @@
   {
     "name": "Black Shadow",
     "id": "205",
-    "desc": "Black Shadow amplifies your magic. Sing: Draw a card if you control a character.",
+    "desc": "Black Shadow amplifies your magic. On play: Draw a card if you control a character.",
     "type": 3,
     "rarity": 2,
     "hp": 79,
@@ -4248,7 +4248,7 @@
   {
     "name": "Gray Sage",
     "id": "206",
-    "desc": "Gray Sage brings lightning power to the battle. Protect your other characters from the first damage each turn.",
+    "desc": "Gray Sage brings lightning power to the battle. Give your other characters Ward.",
     "type": 0,
     "rarity": 1,
     "hp": 69,
@@ -4314,7 +4314,7 @@
   {
     "name": "Purple Energy",
     "id": "209",
-    "desc": "Purple Energy amplifies your magic. Sing: Deal 2 damage to opponent.",
+    "desc": "Purple Energy amplifies your magic. On play: Deal 2 damage to opponent's hero.",
     "type": 3,
     "rarity": 1,
     "hp": 55,
@@ -4358,7 +4358,7 @@
   {
     "name": "Lost Wanderer",
     "id": "211",
-    "desc": "Lost Wanderer strikes with unstoppable force. Sing: A character gains 3 defense.",
+    "desc": "Lost Wanderer strikes with unstoppable force. On play: Give a character +3 DEF until end of turn.",
     "type": 0,
     "rarity": 2,
     "hp": 81,

@@ -7,7 +7,7 @@
 script = ExtResource("1_q73fe")
 card_name = "Elf Bow"
 card_id = "056"
-description = "Wield Elf Bow to triumph. Sing: Put a counter on this card."
+description = "Wield Elf Bow to triumph. On play: Give this character +1/+1 until end of turn."
 card_type = 2
 hp = 44
 attack = 25

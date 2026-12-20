@@ -7,7 +7,7 @@
 script = ExtResource("1_d61pl")
 card_name = "Divine Protection"
 card_id = "111"
-description = "Cast Divine Protection to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to it."
+description = "Cast Divine Protection to gain the advantage. Whenever an opponent's character enters: Deal 1 damage to that character."
 card_type = 1
 hp = 47
 attack = 26

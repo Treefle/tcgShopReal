@@ -7,7 +7,7 @@
 script = ExtResource("1_bv0kd")
 card_name = "Pyroclasm"
 card_id = "090"
-description = "Unleash Pyroclasm on your enemies."
+description = ""
 card_type = 1
 rarity = 1
 hp = 62

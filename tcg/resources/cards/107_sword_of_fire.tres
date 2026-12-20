@@ -7,7 +7,7 @@
 script = ExtResource("1_016d2")
 card_name = "Sword of Fire"
 card_id = "107"
-description = "Sword of Fire amplifies your magic. Sing: Put a counter on this card."
+description = "Sword of Fire amplifies your magic. On play: Give this character +1/+1 until end of turn."
 card_type = 2
 rarity = 2
 hp = 74

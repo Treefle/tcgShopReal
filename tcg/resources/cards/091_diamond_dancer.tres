@@ -7,7 +7,7 @@
 script = ExtResource("1_cguut")
 card_name = "Diamond Dancer"
 card_id = "091"
-description = "Diamond Dancer, guardian of the Western Seas. Cannot be targeted by opponent's spells."
+description = "Diamond Dancer, guardian of the Western Seas. Ward."
 rarity = 1
 hp = 62
 attack = 36

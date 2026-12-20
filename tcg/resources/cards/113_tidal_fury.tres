@@ -7,7 +7,7 @@
 script = ExtResource("1_2donj")
 card_name = "Tidal Fury"
 card_id = "113"
-description = "This wind being commands great strength. Sing: A character gains 5 defense."
+description = "This wind being commands great strength. On play: Give a character +5 DEF until end of turn."
 rarity = 4
 hp = 118
 attack = 88

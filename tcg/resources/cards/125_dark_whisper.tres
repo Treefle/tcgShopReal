@@ -7,7 +7,7 @@
 script = ExtResource("1_kc43c")
 card_name = "Dark Whisper"
 card_id = "125"
-description = "A mighty wind warrior with ancient powers. Sing: A character gains 2 defense."
+description = "A mighty wind warrior with ancient powers. On play: Give a character +2 DEF until end of turn."
 rarity = 1
 hp = 56
 attack = 43

@@ -7,7 +7,7 @@
 script = ExtResource("1_scdu8")
 card_name = "Landslide"
 card_id = "073"
-description = "Landslide reshapes the battlefield. Cannot be targeted by opponent's spells."
+description = "Landslide reshapes the battlefield. Ward."
 card_type = 1
 rarity = 2
 hp = 73

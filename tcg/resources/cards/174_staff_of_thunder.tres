@@ -7,7 +7,7 @@
 script = ExtResource("1_li6f7")
 card_name = "Staff of Thunder"
 card_id = "174"
-description = "Staff of Thunder amplifies your magic. Sing: Reduce cost of your next spell by 1."
+description = "Staff of Thunder amplifies your magic. On play: Reduce cost of your next spell by 1."
 card_type = 2
 rarity = 1
 hp = 63

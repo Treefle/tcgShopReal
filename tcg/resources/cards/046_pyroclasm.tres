@@ -7,7 +7,7 @@
 script = ExtResource("1_0c1pa")
 card_name = "Pyroclasm"
 card_id = "046"
-description = "The power of Pyroclasm cannot be denied. Sing: Deal 2 damage to opponent."
+description = "The power of Pyroclasm cannot be denied. On play: Deal 2 damage to opponent's hero."
 card_type = 1
 rarity = 1
 hp = 56
