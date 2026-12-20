@@ -320,5 +320,5 @@ Open: none for this section.
 - **Cost:** you pay the shop price for sealed product you open.
 - **Pulled singles:** go to your personal collection.
 - **Reselling singles:** put them on the shelves for display. Customers can add them to their want lists, including cards the shop doesn't have yet, and ask for them.
-- **Sorting:** provide a couple of sort methods for store sections. Cross-shelf sorting across a collection of shelves is pinned for later.
+- **Sorting:** three methods, per shelf for now: **rarity**, **value**, and **alphabetical**. Cross-shelf sorting across a collection of shelves is pinned for later.
 - **Shelf contents UI:** the existing overview of all shelf cards was too messy. Rework it before reuse.
