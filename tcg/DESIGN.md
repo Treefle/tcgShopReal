@@ -332,3 +332,4 @@ Open: none for this section.
 - **Grading (5):** no added risk. The grade always reflects the card's hidden condition score.
 - **Shop upgrades (6):** a big part of the game. Shelves, cases, and a grading station unlock over time. Newer equipment improves quality of life.
 - **End-of-day screen (7):** a Stardew Valley-style summary of the day: sales, negotiations, disputes, walk-outs, and revenue.
+- **Upgrade unlocks:** each upgrade needs cash and a reputation threshold.
