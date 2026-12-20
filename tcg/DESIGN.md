@@ -42,12 +42,14 @@ Condition is stored **on the card instance**, not on the card definition. Two co
 
 ### 3.2 Data
 - Each card instance stores:
-  - `condition_written` (string or enum; blank until written)
-  - `condition_true` (hidden; the real condition used for pricing and disputes)
-- Pricing and customer reactions use the true condition. The written sticker may differ, and that gap is the minigame.
+  - `condition_written` (string or enum; blank until written). **Visible to customers** on the sticker.
+  - `condition_true` (secret, data-driven; never shown in the UI). This is the real condition used for pricing.
+- Pricing uses the true condition. The written sticker may differ, and that gap is the minigame.
 
-### 3.3 Open
-- Do customers see the sticker text? Default: yes, the sticker is visible on the card in the store. Confirm.
+### 3.3 Customer disputes
+- Customers can see the sticker and may **debate the written condition**. Eagle-eyed customers may notice a mismatch with the card's true condition.
+- A dispute forces the player to **re-decide** the condition: rewrite the sticker, and the true value does not change.
+- Dispute outcomes (accepted, rejected, or penalized) are a later design step. Record them when the minigame is designed.
 
 ## 4. Storage rules (ungraded, by price)
 
@@ -116,6 +118,5 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 
 ## 11. Open questions
 
-- Do customers see the written sticker text? (Default: yes.)
 - Exact sticker placement on the sleeve top (left, center, or right third)?
 - Condition vocabulary: NM / LP / MP / HP / DMG, or something else?
