@@ -157,7 +157,7 @@ Each card has three states. The same card face is used in all three.
 
 - **Rarity gem:** bottom-left corner of the card face. 30% smaller than the earlier top-right placement. Same shape and color on every card for a given rarity.
 - **Set number:** bottom-right corner, small type (for example `001 · 117/210`).
-- **Rarity art frame:** a frame around the **art only**, not the description. The card border stays neutral (gold). One frame color per tier, identical across all cards.
+- **Rarity art frame:** a frame around the **art only**, not the description. The frame has **beveled (chamfered) corners**. The card border stays neutral (gold). One frame color per tier, identical across all cards.
 
 | Rarity | Frame | Gem |
 |---|---|---|
