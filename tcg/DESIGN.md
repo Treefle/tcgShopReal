@@ -134,3 +134,11 @@ Based on mockup A (split panel), with elements from B.
 - **Set number:** small font, bottom-right corner (for example `001 · 117/210`).
 - **Price, condition, grade:** on the info side, not the card face.
 - **Sticker:** condition sticker on the sleeve, centered on the top edge (§3).
+
+## 13. Card states
+
+Each card has three states. The same card face is used in all three.
+
+- **Idle (on shelf):** the complete card, like mockup B. All info is on the face: opaque gold title plate flat on the card, stats pills, full description, rarity gem, and set number in the bottom-right corner. Condition sticker on the sleeve top.
+- **Hover (on shelf):** the title plate rises in 3D and grows to barely overlap the top edge of the card. Nothing else changes.
+- **Inspect (lifted to about 0.5 m):** the card's own title is hidden. The split panel from §12 shows the title, stats, description, and price.
