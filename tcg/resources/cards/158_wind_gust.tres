@@ -7,11 +7,8 @@
 script = ExtResource("1_mnmba")
 card_name = "Wind Gust"
 card_id = "158"
-description = "Wind Gust bends reality to your will. Ward."
+description = "On play: Paralyze target character. Deal 1 damage to opponent's hero."
 card_type = 1
-hp = 39
-attack = 22
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_xid0l")
 background_color = Color(0.5, 0.3, 1, 1)

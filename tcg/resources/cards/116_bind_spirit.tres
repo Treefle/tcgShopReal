@@ -7,11 +7,8 @@
 script = ExtResource("1_akoob")
 card_name = "Bind Spirit"
 card_id = "116"
-description = "Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
+description = "On play: Paralyze target character. Deal 1 damage to opponent's hero."
 card_type = 1
-hp = 38
-attack = 27
-defense = 22
 energy_cost = 1
 card_art = ExtResource("1_aiykj")
 background_color = Color(1, 1, 0.2, 1)

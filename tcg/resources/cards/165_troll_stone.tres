@@ -7,11 +7,8 @@
 script = ExtResource("1_v5f8f")
 card_name = "Troll Stone"
 card_id = "165"
-description = "Troll Stone amplifies your magic. On play: Draw a card if you control a character."
+description = "On play: Give a character +2 DEF until end of turn. Draw a card if you control a character."
 card_type = 2
-hp = 36
-attack = 27
-defense = 19
 energy_cost = 1
 card_art = ExtResource("1_3jk0p")
 background_color = Color(0.7, 0.9, 1, 1)

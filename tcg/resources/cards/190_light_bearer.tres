@@ -7,11 +7,11 @@
 script = ExtResource("1_4fn6l")
 card_name = "Light Bearer"
 card_id = "190"
-description = "Light Bearer strikes with precise force. Ward."
+description = "Ward."
 rarity = 1
-hp = 66
-attack = 34
-defense = 30
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_qes4s")
 background_color = Color(0.4, 0.8, 0.5, 1)

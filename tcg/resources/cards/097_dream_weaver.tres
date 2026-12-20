@@ -7,11 +7,11 @@
 script = ExtResource("1_q3uck")
 card_name = "Dream Weaver"
 card_id = "097"
-description = "This wind being commands great strength."
+description = "On play: Paralyze target character."
 rarity = 1
-hp = 67
-attack = 40
-defense = 22
+hp = 3
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_5ljyb")
 background_color = Color(0.7, 0.9, 1, 1)

@@ -7,10 +7,10 @@
 script = ExtResource("1_1")
 card_name = "Wind Spirit"
 card_id = "009"
-description = "A swift spirit that rides the wind. Can evade most attacks."
-hp = 60
-attack = 50
-defense = 20
+description = "Ward."
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_a1t27")
 background_color = Color(0.9, 1, 1, 1)

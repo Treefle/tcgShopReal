@@ -7,12 +7,9 @@
 script = ExtResource("1_p8rsk")
 card_name = "Dagger of Shadow"
 card_id = "043"
-description = "Dagger of Shadow protects the bearer. Whenever an opponent's character enters: Deal 4 damage to that character."
+description = "On play: Deal 4 damage to target character. Draw a card."
 card_type = 2
 rarity = 3
-hp = 94
-attack = 64
-defense = 59
 energy_cost = 4
 card_art = ExtResource("1_rqsqx")
 background_color = Color(1, 1, 0.8, 1)

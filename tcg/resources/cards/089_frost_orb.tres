@@ -7,11 +7,8 @@
 script = ExtResource("1_jojl1")
 card_name = "Frost Orb"
 card_id = "089"
-description = "Equip Frost Orb for power. On play: Return a card from your discard pile to your hand."
+description = "On play: Paralyze target character. Give a character +1 DEF until end of turn."
 card_type = 2
-hp = 36
-attack = 26
-defense = 23
 energy_cost = 1
 card_art = ExtResource("1_kg2yd")
 background_color = Color(0.5, 0.3, 1, 1)

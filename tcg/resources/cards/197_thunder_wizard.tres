@@ -7,10 +7,10 @@
 script = ExtResource("1_15da1")
 card_name = "Thunder Wizard"
 card_id = "197"
-description = "Thunder Wizard, guardian of the Void."
-hp = 46
-attack = 23
-defense = 14
+description = "On play: Deal 1 damage to target character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_6rwch")
 background_color = Color(1, 1, 0.8, 1)

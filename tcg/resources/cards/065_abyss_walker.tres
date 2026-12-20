@@ -7,11 +7,11 @@
 script = ExtResource("1_l7lym")
 card_name = "Abyss Walker"
 card_id = "065"
-description = "Abyss Walker, guardian of the Void. On play: Return a card from your discard pile to your hand."
+description = "On play: Return a card from your discard pile to your hand."
 rarity = 1
-hp = 57
-attack = 38
-defense = 28
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_72s5j")
 background_color = Color(0.6, 0.4, 0.2, 1)

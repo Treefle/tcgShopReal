@@ -7,12 +7,9 @@
 script = ExtResource("1_4nuki")
 card_name = "Mass Confusion"
 card_id = "193"
-description = "Mass Confusion bends reality to your will. Whenever an opponent's character enters: Deal 2 damage to that character."
+description = "On play: Paralyze target character. Deal 2 damage to opponent's hero."
 card_type = 1
 rarity = 1
-hp = 59
-attack = 34
-defense = 32
 energy_cost = 2
 card_art = ExtResource("1_i8gbv")
 background_color = Color(0.5, 0.3, 1, 1)

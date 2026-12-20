@@ -7,10 +7,10 @@
 script = ExtResource("1_326nf")
 card_name = "Crystal Sentinel"
 card_id = "198"
-description = "Crystal Sentinel, guardian of the Western Seas. On play: Give a character +1 DEF until end of turn."
-hp = 39
-attack = 18
-defense = 12
+description = "Taunt."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_cqqmo")
 background_color = Color(0.6, 0.4, 0.2, 1)

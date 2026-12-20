@@ -7,11 +7,8 @@
 script = ExtResource("1_ntxer")
 card_name = "Chaos Gem"
 card_id = "122"
-description = "Wield Chaos Gem to triumph. On play: Create a 1/1 token."
+description = "On play: Create a 1/1 token. Gain 1 life."
 card_type = 2
-hp = 42
-attack = 27
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_01h7c")
 background_color = Color(0.5, 0.3, 1, 1)

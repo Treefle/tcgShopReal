@@ -7,12 +7,9 @@
 script = ExtResource("1_euyjf")
 card_name = "Blue Gem"
 card_id = "101"
-description = "Blue Gem amplifies your magic. On play: Create a 1/1 token."
+description = "On play: Create a 1/1 token. Reduce the cost of your next spell by 1. Draw a card if you have less than 3 cards."
 card_type = 3
 rarity = 1
-hp = 59
-attack = 39
-defense = 33
 energy_cost = 2
 card_art = ExtResource("1_2ux3f")
 background_color = Color(0.4, 0.8, 1, 1)

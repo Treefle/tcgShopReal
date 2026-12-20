@@ -7,11 +7,11 @@
 script = ExtResource("1_rv0pg")
 card_name = "Gold Giver"
 card_id = "095"
-description = "A mighty fire warrior with ancient powers. Ward."
+description = "Ward."
 rarity = 1
-hp = 63
-attack = 41
-defense = 22
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_lu3yf")
 background_color = Color(1, 0.4, 0.2, 1)

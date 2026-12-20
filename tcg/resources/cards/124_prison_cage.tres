@@ -7,12 +7,9 @@
 script = ExtResource("1_ibpld")
 card_name = "Prison Cage"
 card_id = "124"
-description = "Cast Prison Cage to gain the advantage. Give your other characters Ward."
+description = "On play: Paralyze target character. Give a character Ward. Gain 2 life."
 card_type = 1
 rarity = 1
-hp = 68
-attack = 41
-defense = 33
 energy_cost = 2
 card_art = ExtResource("1_dtpou")
 background_color = Color(0.4, 0.8, 0.5, 1)

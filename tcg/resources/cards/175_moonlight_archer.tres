@@ -7,11 +7,11 @@
 script = ExtResource("1_vydja")
 card_name = "Moonlight Archer"
 card_id = "175"
-description = "Moonlight Archer strikes with precise force. Give your other characters Ward."
+description = "On play: Deal 2 damage to target character."
 rarity = 2
-hp = 74
-attack = 47
-defense = 42
+hp = 4
+attack = 2
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_u18pi")
 background_color = Color(1, 1, 0.8, 1)

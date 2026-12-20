@@ -7,10 +7,10 @@
 script = ExtResource("1_x65nq")
 card_name = "Rift Breaker"
 card_id = "157"
-description = "Rift Breaker, guardian of the Frozen North."
-hp = 36
-attack = 27
-defense = 22
+description = "Steps through cracks in the world."
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_as3l5")
 background_color = Color(1, 1, 0.8, 1)

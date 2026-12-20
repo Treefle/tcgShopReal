@@ -7,11 +7,11 @@
 script = ExtResource("1_ekdip")
 card_name = "Memory Thief"
 card_id = "131"
-description = "Memory Thief brings fire power to the battle. On play: Give a character +1/+1 until end of turn."
+description = "On play: Draw a card."
 rarity = 3
-hp = 94
-attack = 69
-defense = 62
+hp = 5
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_t4wxm")
 background_color = Color(1, 0.4, 0.2, 1)

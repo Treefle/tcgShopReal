@@ -7,11 +7,11 @@
 script = ExtResource("1_wsy11")
 card_name = "Earth Shaper"
 card_id = "136"
-description = "Earth Shaper strikes with devastating force. On play: Give a character +3 DEF until end of turn."
+description = "Taunt. Fortify."
 rarity = 2
-hp = 71
-attack = 56
-defense = 45
+hp = 2
+attack = 2
+defense = 1
 energy_cost = 3
 card_art = ExtResource("1_8xxh6")
 background_color = Color(0.4, 0.8, 0.5, 1)

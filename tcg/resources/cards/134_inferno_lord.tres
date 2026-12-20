@@ -7,11 +7,11 @@
 script = ExtResource("1_fnd7t")
 card_name = "Inferno Lord"
 card_id = "134"
-description = "A mighty nature warrior with ancient powers. On play: Give a character +1/+1 until end of turn."
+description = "Haste. On attack: Deal 1 damage to opponent's hero."
 rarity = 3
-hp = 91
-attack = 68
-defense = 59
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_ackc2")
 background_color = Color(0.4, 0.8, 0.5, 1)

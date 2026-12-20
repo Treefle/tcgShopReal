@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Celestial Dragon"
 card_id = "007"
-description = "An ancient dragon that controls the stars. Its power is unmatched in all the realms."
+description = "Ward. On attack: Deal 2 damage to opponent's hero."
 rarity = 4
-hp = 180
-attack = 120
-defense = 80
+hp = 5
+attack = 5
+defense = 1
 energy_cost = 6
 card_art = ExtResource("1_pricu")
 background_color = Color(0.9, 0.9, 1, 1)

@@ -7,11 +7,11 @@
 script = ExtResource("1_4wkfc")
 card_name = "Earth Shaper"
 card_id = "126"
-description = "A mighty light warrior with ancient powers."
+description = "Fortify."
 rarity = 1
-hp = 56
-attack = 38
-defense = 26
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_tg1kf")
 background_color = Color(1, 1, 0.8, 1)

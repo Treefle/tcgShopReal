@@ -7,10 +7,10 @@
 script = ExtResource("1_q4y6q")
 card_name = "Hope Bearer"
 card_id = "069"
-description = "This arcane being commands great strength. On play: Reduce cost of your next spell by 1."
-hp = 40
-attack = 17
-defense = 16
+description = "On play: Reduce the cost of your next spell by 1."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_mrsqa")
 background_color = Color(0.8, 0.6, 1, 1)

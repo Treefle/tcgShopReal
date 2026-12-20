@@ -7,11 +7,8 @@
 script = ExtResource("1_nemrd")
 card_name = "Amulet of Protection"
 card_id = "080"
-description = "Wield Amulet of Protection to triumph. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
+description = "On play: Give a character Ward. Give a character +2 DEF until end of turn. Gain 1 life."
 card_type = 2
-hp = 50
-attack = 25
-defense = 15
 energy_cost = 1
 card_art = ExtResource("1_bb167")
 background_color = Color(0.3, 0.2, 0.4, 1)

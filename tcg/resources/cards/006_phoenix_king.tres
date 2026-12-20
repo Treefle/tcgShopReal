@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Phoenix King"
 card_id = "006"
-description = "The immortal phoenix rises from ashes. When defeated, it returns with half HP."
+description = "Lifelink. On play: Return a card from your discard pile to your hand."
 rarity = 3
-hp = 140
-attack = 95
-defense = 60
+hp = 6
+attack = 4
+defense = 0
 energy_cost = 5
 card_art = ExtResource("1_umk4i")
 background_color = Color(1, 0.95, 0.85, 1)

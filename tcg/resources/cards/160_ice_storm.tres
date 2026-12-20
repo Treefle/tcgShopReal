@@ -7,11 +7,8 @@
 script = ExtResource("1_sl3ib")
 card_name = "Ice Storm"
 card_id = "160"
-description = "Ice Storm reshapes the battlefield. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
+description = "On play: Deal 1 damage to target character. Reduce the cost of your next spell by 1."
 card_type = 1
-hp = 44
-attack = 19
-defense = 15
 energy_cost = 1
 card_art = ExtResource("1_du2wt")
 background_color = Color(1, 1, 0.8, 1)

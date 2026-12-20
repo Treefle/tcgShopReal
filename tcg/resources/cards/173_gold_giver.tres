@@ -7,11 +7,11 @@
 script = ExtResource("1_46gba")
 card_name = "Gold Giver"
 card_id = "173"
-description = "Gold Giver strikes with unstoppable force. On play: Give a character +1/+1 until end of turn."
+description = "On play: Give a character Ward."
 rarity = 1
-hp = 66
-attack = 33
-defense = 30
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_ffcmo")
 background_color = Color(0.4, 0.8, 1, 1)

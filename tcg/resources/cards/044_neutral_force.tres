@@ -7,11 +7,8 @@
 script = ExtResource("1_iqbpy")
 card_name = "Neutral Force"
 card_id = "044"
-description = "This legendary Neutral Force grants strength."
+description = "On play: Reduce the cost of your next spell by 1. Draw a card if you have less than 3 cards."
 card_type = 3
-hp = 44
-attack = 27
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_wc6ub")
 background_color = Color(0.4, 0.8, 0.5, 1)

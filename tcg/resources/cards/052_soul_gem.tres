@@ -7,11 +7,8 @@
 script = ExtResource("1_lgjad")
 card_name = "Soul Gem"
 card_id = "052"
-description = "This legendary Soul Gem grants strength."
+description = "On play: Return a card from your discard pile to your hand. Gain 1 life."
 card_type = 2
-hp = 46
-attack = 21
-defense = 15
 energy_cost = 1
 card_art = ExtResource("1_nyst1")
 background_color = Color(0.8, 0.6, 1, 1)

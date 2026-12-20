@@ -7,12 +7,9 @@
 script = ExtResource("1_0c1pa")
 card_name = "Pyroclasm"
 card_id = "046"
-description = "The power of Pyroclasm cannot be denied. On play: Deal 2 damage to opponent's hero."
+description = "On play: Deal 1 damage to target character. Deal 3 damage to opponent's hero."
 card_type = 1
 rarity = 1
-hp = 56
-attack = 33
-defense = 32
 energy_cost = 2
 card_art = ExtResource("1_y2jy7")
 background_color = Color(0.7, 0.9, 1, 1)

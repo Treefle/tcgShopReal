@@ -7,10 +7,10 @@
 script = ExtResource("1_p8p7w")
 card_name = "Nightmare King"
 card_id = "210"
-description = "This earth being commands great strength. At end of turn: Draw a card if you have less than 3 cards."
-hp = 48
-attack = 25
-defense = 21
+description = "On play: Paralyze target character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_3ntoi")
 background_color = Color(0.6, 0.4, 0.2, 1)

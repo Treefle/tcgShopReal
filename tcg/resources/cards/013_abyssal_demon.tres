@@ -7,11 +7,11 @@
 script = ExtResource("1_80yc3")
 card_name = "Abyssal Demon"
 card_id = "013"
-description = "New card - add description"
+description = "Haste. Lifelink."
 rarity = 4
-hp = 50
-attack = 30
-defense = 20
-energy_cost = 2
+hp = 6
+attack = 5
+defense = 0
+energy_cost = 5
 card_art = ExtResource("1_na2kv")
 set_name = "Enchanted Realms"

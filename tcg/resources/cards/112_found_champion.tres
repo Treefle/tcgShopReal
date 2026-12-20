@@ -7,11 +7,11 @@
 script = ExtResource("1_2npx1")
 card_name = "Found Champion"
 card_id = "112"
-description = "This arcane being commands great strength."
+description = "Taunt."
 rarity = 1
-hp = 63
-attack = 42
-defense = 22
+hp = 2
+attack = 1
+defense = 1
 energy_cost = 2
 card_art = ExtResource("1_m2xhf")
 background_color = Color(0.8, 0.6, 1, 1)

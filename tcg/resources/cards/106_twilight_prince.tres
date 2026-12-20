@@ -7,11 +7,11 @@
 script = ExtResource("1_a1h82")
 card_name = "Twilight Prince"
 card_id = "106"
-description = "Twilight Prince, guardian of the Frozen North."
+description = "Rules the hour between day and night."
 rarity = 1
-hp = 59
-attack = 40
-defense = 31
+hp = 3
+attack = 3
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_fonfi")
 background_color = Color(1, 0.4, 0.2, 1)

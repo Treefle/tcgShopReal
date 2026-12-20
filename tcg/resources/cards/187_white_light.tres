@@ -7,12 +7,9 @@
 script = ExtResource("1_cf0v5")
 card_name = "White Light"
 card_id = "187"
-description = "This legendary White Light grants strength. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Draw a card. Gain 2 life."
 card_type = 3
 rarity = 1
-hp = 64
-attack = 36
-defense = 24
 energy_cost = 2
 card_art = ExtResource("1_1ijdq")
 background_color = Color(0.4, 0.8, 1, 1)

@@ -7,11 +7,11 @@
 script = ExtResource("1_xf73o")
 card_name = "Silver Savior"
 card_id = "096"
-description = "This arcane being commands great strength. On play: Give a character +2 DEF until end of turn."
+description = "Ward. On play: Give a character +2 DEF until end of turn."
 rarity = 1
-hp = 57
-attack = 39
-defense = 27
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_yc85f")
 background_color = Color(0.8, 0.6, 1, 1)

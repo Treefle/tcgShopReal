@@ -7,12 +7,9 @@
 script = ExtResource("1_0wajd")
 card_name = "Rewind"
 card_id = "150"
-description = "Rewind reshapes the battlefield."
+description = "On play: Return a card from your discard pile to your hand. Draw a card. Gain 4 life."
 card_type = 1
 rarity = 2
-hp = 77
-attack = 48
-defense = 39
 energy_cost = 3
 card_art = ExtResource("1_8tmea")
 background_color = Color(1, 1, 0.2, 1)

@@ -7,11 +7,8 @@
 script = ExtResource("1_yyp24")
 card_name = "Holy Blessing"
 card_id = "020"
-description = "Holy Blessing reshapes the battlefield. On play: Draw a card if you control a character."
+description = "On play: Draw a card if you control a character. Gain 1 life."
 card_type = 1
-hp = 36
-attack = 20
-defense = 12
 energy_cost = 1
 card_art = ExtResource("1_2l01m")
 background_color = Color(1, 1, 0.8, 1)

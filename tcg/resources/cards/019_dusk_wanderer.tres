@@ -7,11 +7,11 @@
 script = ExtResource("1_m3smo")
 card_name = "Dusk Wanderer"
 card_id = "019"
-description = "A mighty ice warrior with ancient powers. Ward."
+description = "Ward."
 rarity = 2
-hp = 75
-attack = 55
-defense = 48
+hp = 5
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_0u0gi")
 background_color = Color(0.4, 0.8, 1, 1)

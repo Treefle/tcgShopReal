@@ -7,11 +7,11 @@
 script = ExtResource("1_mbir0")
 card_name = "Despair Reaper"
 card_id = "180"
-description = "Despair Reaper brings lightning power to the battle. Whenever an opponent's character enters: Deal 2 damage to that character."
+description = "Whenever an opponent's character enters: Deal 1 damage to that character."
 rarity = 1
-hp = 64
-attack = 37
-defense = 23
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_hqlds")
 background_color = Color(1, 1, 0.2, 1)

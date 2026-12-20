@@ -7,11 +7,11 @@
 script = ExtResource("1_lk1al")
 card_name = "Frost Queen"
 card_id = "117"
-description = "This ice being commands great strength."
+description = "On attack: Paralyze target character."
 rarity = 2
-hp = 79
-attack = 52
-defense = 48
+hp = 2
+attack = 2
+defense = 1
 energy_cost = 3
 card_art = ExtResource("1_map16")
 background_color = Color(0.4, 0.8, 1, 1)

@@ -7,11 +7,11 @@
 script = ExtResource("1_yloop")
 card_name = "Ruby Rage"
 card_id = "022"
-description = "Ruby Rage, guardian of the Burning South. On play: Draw a card if you control a character."
+description = "Haste."
 rarity = 1
-hp = 68
-attack = 41
-defense = 28
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_pk077")
 background_color = Color(0.5, 0.3, 1, 1)

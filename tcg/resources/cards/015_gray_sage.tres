@@ -7,11 +7,11 @@
 script = ExtResource("1_8qukq")
 card_name = "Gray Sage"
 card_id = "015"
-description = "This arcane being commands great strength."
+description = "On play: Draw a card if you control a character."
 rarity = 1
-hp = 63
-attack = 32
-defense = 24
+hp = 3
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_jqhgr")
 background_color = Color(0.8, 0.6, 1, 1)

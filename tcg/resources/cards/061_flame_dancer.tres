@@ -7,11 +7,11 @@
 script = ExtResource("1_o1nt1")
 card_name = "Flame Dancer"
 card_id = "061"
-description = "Flame Dancer strikes with devastating force. Ward."
+description = "Haste. Ward."
 rarity = 3
-hp = 98
-attack = 65
-defense = 54
+hp = 5
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_drklf")
 background_color = Color(0.4, 0.8, 1, 1)

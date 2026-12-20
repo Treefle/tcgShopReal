@@ -7,12 +7,9 @@
 script = ExtResource("1_moqgb")
 card_name = "Temporal Loop"
 card_id = "144"
-description = "Temporal Loop bends reality to your will."
+description = "On play: Draw a card. Reduce the cost of your next spell by 1."
 card_type = 1
 rarity = 1
-hp = 56
-attack = 35
-defense = 28
 energy_cost = 2
 card_art = ExtResource("1_jld0a")
 background_color = Color(0.7, 0.9, 1, 1)

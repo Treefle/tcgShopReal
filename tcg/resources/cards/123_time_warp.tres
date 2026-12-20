@@ -7,11 +7,8 @@
 script = ExtResource("1_ps2uc")
 card_name = "Time Warp"
 card_id = "123"
-description = ""
+description = "On play: Paralyze target character. Reduce the cost of your next spell by 1."
 card_type = 1
-hp = 44
-attack = 24
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_kt0fl")
 background_color = Color(1, 0.4, 0.2, 1)

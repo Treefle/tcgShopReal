@@ -7,11 +7,11 @@
 script = ExtResource("1_2donj")
 card_name = "Tidal Fury"
 card_id = "113"
-description = "This wind being commands great strength. On play: Give a character +5 DEF until end of turn."
+description = "Haste. Lifelink."
 rarity = 4
-hp = 118
-attack = 88
-defense = 71
+hp = 6
+attack = 5
+defense = 0
 energy_cost = 5
 card_art = ExtResource("1_5el4i")
 background_color = Color(0.7, 0.9, 1, 1)

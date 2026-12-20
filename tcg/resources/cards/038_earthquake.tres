@@ -7,12 +7,9 @@
 script = ExtResource("1_blblp")
 card_name = "Earthquake"
 card_id = "038"
-description = "Earthquake bends reality to your will. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Deal 3 damage to target character. Deal 2 damage to opponent's hero."
 card_type = 1
 rarity = 2
-hp = 71
-attack = 56
-defense = 44
 energy_cost = 3
 card_art = ExtResource("1_e1cwn")
 background_color = Color(1, 0.4, 0.2, 1)

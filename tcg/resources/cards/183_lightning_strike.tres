@@ -7,11 +7,8 @@
 script = ExtResource("1_eil2x")
 card_name = "Lightning Strike"
 card_id = "183"
-description = "Lightning Strike bends reality to your will."
+description = "On play: Deal 3 damage to opponent's hero."
 card_type = 1
-hp = 46
-attack = 22
-defense = 18
 energy_cost = 1
 card_art = ExtResource("1_04kt6")
 background_color = Color(0.6, 0.4, 0.2, 1)

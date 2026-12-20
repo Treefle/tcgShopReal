@@ -7,10 +7,10 @@
 script = ExtResource("1_781nj")
 card_name = "Cursed Soul"
 card_id = "064"
-description = "Cursed Soul, guardian of the Eastern Peaks."
-hp = 44
-attack = 20
-defense = 16
+description = "It follows whoever opened its pack."
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_a26lw")
 background_color = Color(0.4, 0.8, 1, 1)

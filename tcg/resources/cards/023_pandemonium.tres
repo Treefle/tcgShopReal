@@ -7,11 +7,8 @@
 script = ExtResource("1_38s06")
 card_name = "Pandemonium"
 card_id = "023"
-description = "The power of Pandemonium cannot be denied. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
+description = "On play: Deal 1 damage to target character. Deal 1 damage to opponent's hero."
 card_type = 1
-hp = 48
-attack = 26
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_xo7a8")
 background_color = Color(1, 1, 0.2, 1)

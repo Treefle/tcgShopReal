@@ -7,11 +7,11 @@
 script = ExtResource("1_eile6")
 card_name = "Memory Thief"
 card_id = "139"
-description = "Memory Thief, guardian of the Frozen North."
+description = "On play: Return a card from your discard pile to your hand."
 rarity = 2
-hp = 70
-attack = 56
-defense = 47
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_0gii3")
 background_color = Color(0.4, 0.8, 0.5, 1)

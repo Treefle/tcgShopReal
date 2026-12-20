@@ -7,10 +7,10 @@
 script = ExtResource("1_uhy1p")
 card_name = "Abyss Walker"
 card_id = "179"
-description = "Abyss Walker, guardian of the Void. On play: Put a counter on this card."
-hp = 50
-attack = 28
-defense = 19
+description = "On play: Put a counter on this card."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_i0hpk")
 background_color = Color(1, 1, 0.2, 1)

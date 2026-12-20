@@ -7,11 +7,8 @@
 script = ExtResource("1_pm7mn")
 card_name = "White Light"
 card_id = "016"
-description = "White Light protects the bearer."
+description = "On play: Gain 3 life. Give a character Ward."
 card_type = 3
-hp = 38
-attack = 22
-defense = 17
 energy_cost = 1
 card_art = ExtResource("1_nfqyk")
 background_color = Color(0.3, 0.2, 0.4, 1)

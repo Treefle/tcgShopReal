@@ -7,11 +7,11 @@
 script = ExtResource("1_siwh8")
 card_name = "Loud Thunder"
 card_id = "211"
-description = "Loud Thunder, guardian of the Void. On play: Give a character +2 DEF until end of turn."
+description = "On play: Deal 2 damage to target character."
 rarity = 1
-hp = 60
-attack = 39
-defense = 30
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_d2kbh")
 background_color = Color(1, 1, 0.8, 1)

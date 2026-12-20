@@ -7,11 +7,11 @@
 script = ExtResource("1_kruye")
 card_name = "Pearl Dreamer"
 card_id = "204"
-description = "A mighty nature warrior with ancient powers. On play: Deal 2 damage to opponent's hero."
+description = "On play: Deal 2 damage to opponent's hero."
 rarity = 1
-hp = 56
-attack = 32
-defense = 22
+hp = 3
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_o1lcq")
 background_color = Color(0.4, 0.8, 0.5, 1)

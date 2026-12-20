@@ -7,12 +7,9 @@
 script = ExtResource("1_8i5u1")
 card_name = "Earthquake"
 card_id = "035"
-description = "Cast Earthquake to gain the advantage. Whenever an opponent plays a spell: Deal 2 damage to opponent's hero."
+description = "On play: Deal 3 damage to target character."
 card_type = 1
 rarity = 1
-hp = 55
-attack = 33
-defense = 25
 energy_cost = 2
 card_art = ExtResource("1_g03mh")
 background_color = Color(0.4, 0.8, 0.5, 1)

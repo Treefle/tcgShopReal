@@ -7,10 +7,10 @@
 script = ExtResource("1_1")
 card_name = "Thunder Fox"
 card_id = "001"
-description = "A swift fox with lightning powers. When it attacks, it can paralyze the opponent."
-hp = 80
-attack = 45
-defense = 30
+description = "On attack: Paralyze target character."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_vknts")
 background_color = Color(1, 0.95, 0.8, 1)

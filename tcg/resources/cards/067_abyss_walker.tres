@@ -7,11 +7,11 @@
 script = ExtResource("1_k57k1")
 card_name = "Abyss Walker"
 card_id = "067"
-description = "Abyss Walker, guardian of the Western Seas."
+description = "Haste. Lifelink."
 rarity = 3
-hp = 92
-attack = 69
-defense = 55
+hp = 5
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_sjfn6")
 background_color = Color(0.3, 0.2, 0.4, 1)

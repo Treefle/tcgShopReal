@@ -7,11 +7,11 @@
 script = ExtResource("1_6jb1u")
 card_name = "Gold Giver"
 card_id = "087"
-description = "Gold Giver, guardian of the Frozen North."
+description = "On play: Give your other characters Ward."
 rarity = 1
-hp = 59
-attack = 34
-defense = 31
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_6e3l0")
 background_color = Color(1, 0.4, 0.2, 1)

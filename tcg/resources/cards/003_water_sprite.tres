@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Water Sprite"
 card_id = "003"
-description = "A mystical water spirit that can heal allies and create defensive barriers."
+description = "On play: Give a character Ward. Gain 2 life."
 rarity = 1
-hp = 70
-attack = 40
-defense = 35
+hp = 3
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_n5iuw")
 background_color = Color(0.8, 0.9, 1, 1)

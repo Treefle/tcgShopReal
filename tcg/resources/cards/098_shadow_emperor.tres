@@ -7,11 +7,11 @@
 script = ExtResource("1_f1hws")
 card_name = "Shadow Emperor"
 card_id = "098"
-description = "A mighty fire warrior with ancient powers. Whenever an opponent plays a spell: Deal 4 damage to opponent's hero."
+description = "Whenever an opponent plays a spell: Deal 2 damage to opponent's hero."
 rarity = 3
-hp = 99
-attack = 68
-defense = 52
+hp = 5
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_jxwhw")
 background_color = Color(1, 0.4, 0.2, 1)

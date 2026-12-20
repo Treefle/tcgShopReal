@@ -7,10 +7,10 @@
 script = ExtResource("1_h5khy")
 card_name = "Beast Tamer"
 card_id = "135"
-description = "This light being commands great strength. On play: Draw a card if you control a character."
-hp = 43
-attack = 22
-defense = 14
+description = "On play: Create a 1/1 token."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_b20nc")
 background_color = Color(1, 1, 0.8, 1)

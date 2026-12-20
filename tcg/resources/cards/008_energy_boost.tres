@@ -7,7 +7,7 @@
 script = ExtResource("1_1")
 card_name = "Energy Boost"
 card_id = "008"
-description = "Restore 2 energy to your active character."
+description = "On play: Reduce the cost of your next spell by 1."
 card_type = 2
 card_art = ExtResource("1_1j5a1")
 background_color = Color(0.9, 1, 0.9, 1)

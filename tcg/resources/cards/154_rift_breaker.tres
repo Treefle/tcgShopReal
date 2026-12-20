@@ -7,10 +7,10 @@
 script = ExtResource("1_o7r2n")
 card_name = "Rift Breaker"
 card_id = "154"
-description = "Rift Breaker strikes with swift force. Whenever an opponent's character enters: Deal 1 damage to that character."
-hp = 47
-attack = 24
-defense = 21
+description = "Whenever an opponent's character enters: Deal 1 damage to that character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_225yc")
 background_color = Color(0.4, 0.8, 1, 1)

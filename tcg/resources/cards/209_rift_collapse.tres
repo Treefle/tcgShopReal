@@ -7,11 +7,8 @@
 script = ExtResource("1_12r1u")
 card_name = "Rift Collapse"
 card_id = "209"
-description = ""
+description = "On play: Deal 1 damage to target character. Deal 1 damage to opponent's hero."
 card_type = 1
-hp = 36
-attack = 26
-defense = 23
 energy_cost = 1
 card_art = ExtResource("1_qwrwt")
 background_color = Color(0.6, 0.4, 0.2, 1)

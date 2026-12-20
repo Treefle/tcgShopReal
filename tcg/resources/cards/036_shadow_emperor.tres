@@ -7,11 +7,11 @@
 script = ExtResource("1_i3705")
 card_name = "Shadow Emperor"
 card_id = "036"
-description = "Shadow Emperor, guardian of the Western Seas. On play: Put a counter on this card."
+description = "Taunt. On play: Put a counter on this card."
 rarity = 3
-hp = 97
-attack = 62
-defense = 58
+hp = 4
+attack = 2
+defense = 1
 energy_cost = 4
 card_art = ExtResource("1_jgg1e")
 background_color = Color(1, 1, 0.2, 1)

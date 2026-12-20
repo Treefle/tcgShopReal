@@ -7,12 +7,9 @@
 script = ExtResource("1_s67hj")
 card_name = "Frostbolt"
 card_id = "195"
-description = "The power of Frostbolt cannot be denied."
+description = "On play: Deal 3 damage to target character."
 card_type = 1
 rarity = 1
-hp = 64
-attack = 42
-defense = 26
 energy_cost = 2
 card_art = ExtResource("1_f5euh")
 background_color = Color(0.4, 0.8, 0.5, 1)

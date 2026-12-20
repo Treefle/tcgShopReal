@@ -7,11 +7,8 @@
 script = ExtResource("1_u2uly")
 card_name = "Renewal"
 card_id = "140"
-description = "The power of Renewal cannot be denied."
+description = "On play: Gain 4 life. Give a character +1 DEF until end of turn."
 card_type = 1
-hp = 40
-attack = 19
-defense = 21
 energy_cost = 1
 card_art = ExtResource("1_glhgo")
 background_color = Color(1, 0.4, 0.2, 1)

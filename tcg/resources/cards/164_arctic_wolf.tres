@@ -7,10 +7,10 @@
 script = ExtResource("1_gwd4v")
 card_name = "Arctic Wolf"
 card_id = "164"
-description = "This cosmic being commands great strength. On play: Deal 1 damage to opponent's hero."
-hp = 49
-attack = 24
-defense = 16
+description = "On play: Deal 1 damage to opponent's hero."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_7fl2j")
 background_color = Color(0.5, 0.3, 1, 1)

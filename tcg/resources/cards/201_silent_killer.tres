@@ -7,10 +7,10 @@
 script = ExtResource("1_sxqpc")
 card_name = "Silent Killer"
 card_id = "201"
-description = "Silent Killer, guardian of the Eastern Peaks. On play: Give a character +1/+1 until end of turn."
-hp = 38
-attack = 23
-defense = 14
+description = "Haste."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_uj7f8")
 background_color = Color(1, 0.4, 0.2, 1)

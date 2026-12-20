@@ -7,10 +7,10 @@
 script = ExtResource("1_1")
 card_name = "Forest Guardian"
 card_id = "010"
-description = "Protects the ancient forest from all threats. Gains power from nature."
-hp = 90
-attack = 40
-defense = 45
+description = "Taunt. At end of turn: Put a counter on this card."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_bc3a8")
 background_color = Color(0.85, 1, 0.85, 1)

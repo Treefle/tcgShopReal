@@ -7,10 +7,10 @@
 script = ExtResource("1_4gpiq")
 card_name = "Gray Sage"
 card_id = "032"
-description = "This cosmic being commands great strength."
-hp = 50
-attack = 20
-defense = 19
+description = "On play: Reduce the cost of your next spell by 1."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_iin52")
 background_color = Color(0.5, 0.3, 1, 1)

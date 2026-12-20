@@ -7,12 +7,9 @@
 script = ExtResource("1_rr8gj")
 card_name = "Thunderstorm"
 card_id = "151"
-description = "The power of Thunderstorm cannot be denied. On play: Gain 3 life."
+description = "On play: Deal 5 damage to opponent's hero. Paralyze target character."
 card_type = 1
 rarity = 2
-hp = 75
-attack = 57
-defense = 44
 energy_cost = 3
 card_art = ExtResource("1_2tntm")
 background_color = Color(0.4, 0.8, 1, 1)

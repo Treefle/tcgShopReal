@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Shadow Assassin"
 card_id = "011"
-description = "Strikes from the shadows with deadly precision."
+description = "Haste."
 rarity = 1
-hp = 70
-attack = 70
-defense = 20
+hp = 2
+attack = 4
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_0v053")
 background_color = Color(0.8, 0.8, 0.85, 1)

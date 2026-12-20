@@ -7,12 +7,9 @@
 script = ExtResource("1_15lhi")
 card_name = "Rainbow Prism"
 card_id = "104"
-description = "Rainbow Prism protects the bearer. On play: Give a character +1/+1 until end of turn."
+description = "On play: Draw a card. Give a character Ward. Give a character +3/+3 until end of turn. Reduce the cost of your next spell by 1. Gain 2 life."
 card_type = 3
 rarity = 3
-hp = 100
-attack = 67
-defense = 57
 energy_cost = 4
 card_art = ExtResource("1_3p3g3")
 background_color = Color(0.8, 0.6, 1, 1)

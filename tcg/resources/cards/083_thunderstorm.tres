@@ -7,12 +7,9 @@
 script = ExtResource("1_57tu4")
 card_name = "Thunderstorm"
 card_id = "083"
-description = "Thunderstorm reshapes the battlefield. On play: Gain 2 life."
+description = "On play: Deal 2 damage to target character. Deal 2 damage to opponent's hero."
 card_type = 1
 rarity = 1
-hp = 61
-attack = 43
-defense = 29
 energy_cost = 2
 card_art = ExtResource("1_0oqpu")
 background_color = Color(0.6, 0.4, 0.2, 1)

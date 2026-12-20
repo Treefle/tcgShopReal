@@ -7,10 +7,10 @@
 script = ExtResource("1_6kjc0")
 card_name = "Phantom Rogue"
 card_id = "057"
-description = "Phantom Rogue, guardian of the Western Seas. On play: Create a 1/1 token."
-hp = 40
-attack = 26
-defense = 21
+description = "On play: Create a 1/1 token."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_o2kyf")
 background_color = Color(0.3, 0.2, 0.4, 1)

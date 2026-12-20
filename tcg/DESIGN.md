@@ -129,6 +129,7 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 
 ## 11. Open questions
 
+- Card rules questions from the balance pass are listed in §39.6.
 
 
 ## 12. Card panel: chosen direction (hybrid of A and B)
@@ -404,3 +405,63 @@ Open: none for this section.
 
 - Each shelf has 36 sockets: 3 rows of 12, generated in `shelf_3d.gd`. Columns are 0.15 m apart, which fits one real 63 mm card with a gap. Rows stay at the existing board heights.
 - Card scale is unchanged (63 × 89 mm). The art-to-frame proportion is a layout question in `scenes/card.tscn` and is still open.
+
+## 39. Card balance pass (Dec 20, 2026; not playtested)
+
+All 213 cards in `resources/cards` were rewritten to use the keywords in §20 and the triggers and effects in §21, and their cost and stats were rebalanced. The full before-and-after list is in `CARD_BALANCE.md`. `tools/check_card_balance.py` checks every card against the rules below.
+
+### 39.1 Stat scale
+- The old stats (HP 35–180, ATK 17–120, DEF 12–80) didn't fit 30 hero life, damage = ATK − DEF, or effects like "Gain 1 life" and "+1/+1". Stats are now on a small scale: ATK 1–5, HP 1–6, DEF 0–1 before Fortify.
+- **Stat value** of a character = ATK + HP + 2 × DEF. DEF counts double because it cuts every hit.
+- **Character budget** = 2 × cost + 2, plus 1 for Rare and Holo Rare and 2 for Ultra Rare, minus the value of its text. A vanilla 1-cost is 2/2, a vanilla 3-cost is 4/4.
+- **Spell, Item and Energy budget** = 2 × cost + 1, plus the same rarity bonus, spent on effects (within 1).
+- Spells, items and energy cards have no HP, ATK or DEF (all 0), matching §17's stat display rule.
+
+### 39.2 Text values (in stat points)
+| Text | Value |
+|---|---|
+| Taunt / Ward / Lifelink | 1 each |
+| Haste / Fortify | 2 each |
+| Deal N damage to opponent's hero | N |
+| Deal N damage to target character | 1.5 × N, rounded up |
+| Draw a card | 3 (2 with a condition) |
+| Gain N life | N ÷ 2, rounded up |
+| Give a character +X/+Y until end of turn | (X + Y) ÷ 2, rounded down, min 1 |
+| Give a character +N DEF until end of turn | N ÷ 2, rounded up |
+| Create a 1/1 token / Return a card from your discard pile / Paralyze target character / Put a counter on this card | 2 each |
+| Reduce the cost of your next spell by 1 / Give a character Ward | 1 each |
+| Give your other characters Ward | 3 |
+
+Trigger multipliers: On play × 1, On attack × 1.5, At end of turn × 2, Whenever an opponent's character enters × 1.5, Whenever an opponent plays a spell × 1.5.
+
+### 39.3 Writing rules used
+- Card text is rules text only: keywords first ("Taunt. Fortify."), then "Trigger: Effect." in the exact §21 wording. The old filler lines ("guardian of the Western Seas", "strikes with unstoppable force") are gone.
+- Four vanilla characters keep one short flavor line, since §12 says the description is always shown: Cursed Soul (064), Twilight Prince (106), Rift Breaker (157), Ruby Rage (202).
+- Keywords go on characters only. Spells, items and energy cards use **On play** only, because the doc doesn't say they stay in play. Old persistent triggers and counters on those cards became one-shot On play effects.
+- "Give your other characters Ward" now has an On play trigger, as §21 requires.
+- "Reduce cost of your next spell by 1" now reads "Reduce the cost of your next spell by 1", as in §21.
+- Repeating draw ("At end of turn: Draw a card if you have less than 3 cards") stays on two characters only: Diamond Dancer (127, cost 5) and Time Keeper (128, cost 3). Cheap cards that had it now use Ward, Lifelink, Taunt or a one-time draw.
+- Keyword spread: Haste 19, Ward 19, Taunt 14, Lifelink 14, Fortify 5.
+
+### 39.4 Cost changes
+- Abyssal Demon (013): 2 → 5. It was an Ultra Rare placeholder ("New card - add description"); now 5/6 Haste, Lifelink.
+- Holy Blessing (024): 4 → 3.
+- Monk Fists (029): 3 → 2.
+- Binding Chain (066): 4 → 3.
+- Every other card keeps its cost.
+
+### 39.5 Watch in playtest
+- Five 1-cost characters with "Whenever an opponent's character enters: Deal 1 damage to that character" (039, 103, 110, 154, 161) are 1/1, one point over budget.
+- Fortify's +10 DEF cap (§23) is very strong with damage = ATK − DEF on this scale. Rock Golem (002) and Earth Shaper (136) have Taunt and Fortify.
+- Tokens are 1/1 with 0 DEF, so any DEF 1 character ignores them.
+
+### 39.6 Open questions from this pass
+- Do items, energy and location cards stay in play, or are they one-shot like spells? Treated as one-shot for now.
+- What do energy cards do, since energy goes up by 1 each turn on its own? There's no "gain energy" effect in §21.
+- Does DEF reduce spell damage ("Deal N damage to target character"), or only combat damage?
+- When one card says "Paralyze target character" and "Deal N damage to target character", is it the same target?
+- There's no permanent buff to another character, so items can't act as equipment. Should "Give a character +X/+Y" have a permanent version?
+- No death or "when this dies" trigger, so Phoenix King's old rebirth text has no match (it now returns a card from the discard pile).
+- Two cards share id 013 (Abyssal Demon and Frostbolt). Many names repeat with different stats (for example four Thunderstorms). Same name, different card, or should repeats be reprints?
+- `card_data_generated.json` is an older generated set of 200 cards; only 4 of them match a card in the game (updated to match). The importer doesn't overwrite existing cards.
+- The element field and the elemental triangle in `DUEL_RULES.md` aren't used by any card. `DUEL_RULES.md` (20 life, ink) is older than §17.

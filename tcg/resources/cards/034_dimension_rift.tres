@@ -7,12 +7,9 @@
 script = ExtResource("1_anv8r")
 card_name = "Dimension Rift"
 card_id = "034"
-description = "The power of Dimension Rift cannot be denied. On play: Give a character +2 DEF until end of turn."
+description = "On play: Return a card from your discard pile to your hand. Draw a card if you control a character."
 card_type = 1
 rarity = 1
-hp = 69
-attack = 35
-defense = 23
 energy_cost = 2
 card_art = ExtResource("1_8vwv7")
 background_color = Color(0.7, 0.9, 1, 1)

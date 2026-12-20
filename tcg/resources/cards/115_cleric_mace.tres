@@ -7,12 +7,9 @@
 script = ExtResource("1_kawic")
 card_name = "Cleric Mace"
 card_id = "115"
-description = "Cleric Mace protects the bearer. On play: Return a card from your discard pile to your hand."
+description = "On play: Give a character +4/+4 until end of turn. Give a character Ward. Gain 3 life."
 card_type = 2
 rarity = 2
-hp = 85
-attack = 51
-defense = 40
 energy_cost = 3
 card_art = ExtResource("1_fkow3")
 background_color = Color(1, 0.4, 0.2, 1)

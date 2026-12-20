@@ -7,11 +7,8 @@
 script = ExtResource("1_qv7sb")
 card_name = "Corruption"
 card_id = "063"
-description = "Corruption reshapes the battlefield. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Deal 2 damage to opponent's hero. Gain 2 life."
 card_type = 1
-hp = 49
-attack = 21
-defense = 15
 energy_cost = 1
 card_art = ExtResource("1_3dnxa")
 background_color = Color(0.8, 0.6, 1, 1)

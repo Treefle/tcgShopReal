@@ -7,12 +7,9 @@
 script = ExtResource("1_1owqs")
 card_name = "Cloak of Invisibility"
 card_id = "191"
-description = "This legendary Cloak of Invisibility grants strength. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Give a character Ward. Draw a card."
 card_type = 2
 rarity = 1
-hp = 60
-attack = 34
-defense = 27
 energy_cost = 2
 card_art = ExtResource("1_noj7e")
 background_color = Color(0.7, 0.9, 1, 1)

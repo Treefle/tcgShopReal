@@ -7,12 +7,9 @@
 script = ExtResource("1_66p4s")
 card_name = "Death Mark"
 card_id = "169"
-description = "Cast Death Mark to gain the advantage. Whenever an opponent plays a spell: Deal 3 damage to opponent's hero."
+description = "On play: Deal 4 damage to target character. Gain 2 life."
 card_type = 1
 rarity = 2
-hp = 71
-attack = 51
-defense = 44
 energy_cost = 3
 card_art = ExtResource("1_mmvdv")
 background_color = Color(1, 1, 0.2, 1)

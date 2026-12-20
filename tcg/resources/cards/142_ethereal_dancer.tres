@@ -7,11 +7,11 @@
 script = ExtResource("1_3wd6y")
 card_name = "Ethereal Dancer"
 card_id = "142"
-description = "A mighty cosmic warrior with ancient powers. On play: Create a 1/1 token."
+description = "On play: Create a 1/1 token."
 rarity = 2
-hp = 72
-attack = 47
-defense = 39
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_iasui")
 background_color = Color(0.5, 0.3, 1, 1)

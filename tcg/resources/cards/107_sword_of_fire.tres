@@ -7,12 +7,9 @@
 script = ExtResource("1_016d2")
 card_name = "Sword of Fire"
 card_id = "107"
-description = "Sword of Fire amplifies your magic. On play: Put a counter on this card."
+description = "On play: Deal 3 damage to target character. Give a character +4/+0 until end of turn."
 card_type = 2
 rarity = 2
-hp = 74
-attack = 48
-defense = 44
 energy_cost = 3
 card_art = ExtResource("1_f3w1r")
 background_color = Color(0.3, 0.2, 0.4, 1)

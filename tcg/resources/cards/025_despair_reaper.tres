@@ -7,10 +7,10 @@
 script = ExtResource("1_yqvop")
 card_name = "Despair Reaper"
 card_id = "025"
-description = "Despair Reaper strikes with overwhelming force. At end of turn: Draw a card if you have less than 3 cards."
-hp = 43
-attack = 25
-defense = 14
+description = "Lifelink."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_vkfno")
 background_color = Color(1, 0.4, 0.2, 1)

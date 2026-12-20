@@ -7,11 +7,11 @@
 script = ExtResource("1_a4mk4")
 card_name = "Phantom Rogue"
 card_id = "130"
-description = "This nature being commands great strength. On play: Draw a card if you control a character."
+description = "Haste. On play: Draw a card if you control a character."
 rarity = 2
-hp = 73
-attack = 58
-defense = 38
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_l33gs")
 background_color = Color(0.4, 0.8, 0.5, 1)

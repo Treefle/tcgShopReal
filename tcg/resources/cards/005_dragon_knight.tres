@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Dragon Knight"
 card_id = "005"
-description = "A legendary knight who rides a dragon into battle. Commands respect and fear."
+description = "Haste. On play: Paralyze target character."
 rarity = 2
-hp = 120
-attack = 80
-defense = 50
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_nw4bc")
 background_color = Color(0.95, 0.9, 1, 1)

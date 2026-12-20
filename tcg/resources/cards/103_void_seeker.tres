@@ -7,10 +7,10 @@
 script = ExtResource("1_bnlg8")
 card_name = "Void Seeker"
 card_id = "103"
-description = "Void Seeker brings shadow power to the battle. Whenever an opponent's character enters: Deal 1 damage to that character."
-hp = 45
-attack = 25
-defense = 16
+description = "Whenever an opponent's character enters: Deal 1 damage to that character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_foevn")
 background_color = Color(0.3, 0.2, 0.4, 1)

@@ -7,13 +7,10 @@
 script = ExtResource("1_mo8ti")
 card_name = "Holy Blessing"
 card_id = "024"
-description = "Holy Blessing reshapes the battlefield. On play: Reduce cost of your next spell by 1."
+description = "On play: Gain 4 life. Draw a card. Reduce the cost of your next spell by 1. Give a character Ward."
 card_type = 1
 rarity = 3
-hp = 88
-attack = 72
-defense = 60
-energy_cost = 4
+energy_cost = 3
 card_art = ExtResource("1_qgl5g")
 background_color = Color(1, 0.4, 0.2, 1)
 frame_color = Color(0.7, 0.28, 0.14, 1)

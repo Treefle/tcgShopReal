@@ -7,11 +7,11 @@
 script = ExtResource("1_8deu5")
 card_name = "Inferno Lord"
 card_id = "207"
-description = "Inferno Lord brings cosmic power to the battle."
+description = "Haste. On attack: Deal 2 damage to opponent's hero."
 rarity = 4
-hp = 114
-attack = 88
-defense = 78
+hp = 5
+attack = 4
+defense = 0
 energy_cost = 5
 card_art = ExtResource("1_3343l")
 background_color = Color(0.5, 0.3, 1, 1)

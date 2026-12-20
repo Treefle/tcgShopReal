@@ -7,12 +7,9 @@
 script = ExtResource("1_yeal1")
 card_name = "Teleport"
 card_id = "118"
-description = "Teleport reshapes the battlefield. On play: Reduce cost of your next spell by 1."
+description = "On play: Return a card from your discard pile to your hand. Reduce the cost of your next spell by 1. Draw a card if you have less than 3 cards."
 card_type = 1
 rarity = 1
-hp = 60
-attack = 36
-defense = 29
 energy_cost = 2
 card_art = ExtResource("1_k0atq")
 background_color = Color(0.7, 0.9, 1, 1)

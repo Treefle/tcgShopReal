@@ -7,10 +7,10 @@
 script = ExtResource("1_srull")
 card_name = "Stone Guardian"
 card_id = "081"
-description = "Stone Guardian, guardian of the Void. At end of turn: Draw a card if you have less than 3 cards."
-hp = 47
-attack = 28
-defense = 15
+description = "Taunt."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_laaxo")
 background_color = Color(0.6, 0.4, 0.2, 1)

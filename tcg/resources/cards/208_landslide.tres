@@ -7,12 +7,9 @@
 script = ExtResource("1_lv442")
 card_name = "Landslide"
 card_id = "208"
-description = "Cast Landslide to gain the advantage. On play: Put a counter on this card."
+description = "On play: Deal 3 damage to target character."
 card_type = 1
 rarity = 1
-hp = 56
-attack = 41
-defense = 29
 energy_cost = 2
 card_art = ExtResource("1_h4a2g")
 background_color = Color(0.6, 0.4, 0.2, 1)

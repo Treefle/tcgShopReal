@@ -7,13 +7,10 @@
 script = ExtResource("1_xflbe")
 card_name = "Monk Fists"
 card_id = "029"
-description = "Monk Fists amplifies your magic. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Give a character +3/+1 until end of turn. Draw a card."
 card_type = 2
 rarity = 2
-hp = 79
-attack = 53
-defense = 47
-energy_cost = 3
+energy_cost = 2
 card_art = ExtResource("1_vlt3x")
 background_color = Color(0.6, 0.4, 0.2, 1)
 frame_color = Color(0.42, 0.28, 0.14, 1)

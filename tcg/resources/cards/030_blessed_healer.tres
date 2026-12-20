@@ -7,10 +7,10 @@
 script = ExtResource("1_muxaj")
 card_name = "Blessed Healer"
 card_id = "030"
-description = "A mighty light warrior with ancient powers."
-hp = 35
-attack = 26
-defense = 20
+description = "Lifelink."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_xwjm8")
 background_color = Color(1, 1, 0.8, 1)

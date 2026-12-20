@@ -7,12 +7,9 @@
 script = ExtResource("1_31mfv")
 card_name = "Green Stone"
 card_id = "059"
-description = "Green Stone amplifies your magic."
+description = "On play: Gain 4 life. Draw a card if you control a character."
 card_type = 3
 rarity = 1
-hp = 65
-attack = 33
-defense = 25
 energy_cost = 2
 card_art = ExtResource("1_2d3td")
 background_color = Color(0.7, 0.9, 1, 1)

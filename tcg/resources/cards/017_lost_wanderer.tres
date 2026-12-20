@@ -7,11 +7,11 @@
 script = ExtResource("1_d3wyr")
 card_name = "Lost Wanderer"
 card_id = "017"
-description = "Lost Wanderer strikes with unstoppable force."
+description = "Haste."
 rarity = 1
-hp = 57
-attack = 40
-defense = 26
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_ckd0t")
 background_color = Color(0.3, 0.2, 0.4, 1)

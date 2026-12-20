@@ -7,12 +7,9 @@
 script = ExtResource("1_xo0s8")
 card_name = "Flame Wave"
 card_id = "132"
-description = "Flame Wave bends reality to your will."
+description = "On play: Deal 3 damage to target character. Deal 2 damage to opponent's hero."
 card_type = 1
 rarity = 2
-hp = 72
-attack = 48
-defense = 42
 energy_cost = 3
 card_art = ExtResource("1_nt4v4")
 background_color = Color(0.8, 0.6, 1, 1)

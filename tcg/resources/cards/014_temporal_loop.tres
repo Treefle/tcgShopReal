@@ -7,12 +7,9 @@
 script = ExtResource("1_vh2a2")
 card_name = "Temporal Loop"
 card_id = "014"
-description = "Temporal Loop bends reality to your will. At end of turn: Draw a card if you have less than 3 cards."
+description = "On play: Return a card from your discard pile to your hand. Draw a card if you have less than 3 cards."
 card_type = 1
 rarity = 1
-hp = 57
-attack = 35
-defense = 25
 energy_cost = 2
 card_art = ExtResource("1_rswf8")
 background_color = Color(1, 0.4, 0.2, 1)

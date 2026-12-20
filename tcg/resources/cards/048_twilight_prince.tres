@@ -7,11 +7,11 @@
 script = ExtResource("1_rd2a1")
 card_name = "Twilight Prince"
 card_id = "048"
-description = "Twilight Prince brings light power to the battle. On play: Gain 2 life."
+description = "On play: Gain 2 life."
 rarity = 1
-hp = 59
-attack = 38
-defense = 24
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_b7tno")
 background_color = Color(1, 1, 0.8, 1)

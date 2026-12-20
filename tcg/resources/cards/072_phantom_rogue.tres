@@ -7,11 +7,11 @@
 script = ExtResource("1_jdhgv")
 card_name = "Phantom Rogue"
 card_id = "072"
-description = "Phantom Rogue, guardian of the Eastern Peaks. On play: Put a counter on this card."
+description = "On play: Put a counter on this card."
 rarity = 1
-hp = 61
-attack = 39
-defense = 33
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_1ecel")
 background_color = Color(0.4, 0.8, 1, 1)

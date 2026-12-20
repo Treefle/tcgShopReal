@@ -7,12 +7,9 @@
 script = ExtResource("1_scdu8")
 card_name = "Landslide"
 card_id = "073"
-description = "Landslide reshapes the battlefield. Ward."
+description = "On play: Deal 4 damage to target character. Deal 1 damage to opponent's hero."
 card_type = 1
 rarity = 2
-hp = 73
-attack = 56
-defense = 37
 energy_cost = 3
 card_art = ExtResource("1_yltl0")
 background_color = Color(0.7, 0.9, 1, 1)

@@ -7,11 +7,8 @@
 script = ExtResource("1_agtcv")
 card_name = "Prison Cage"
 card_id = "070"
-description = "On play: Deal 1 damage to opponent's hero."
+description = "On play: Paralyze target character. Deal 1 damage to opponent's hero."
 card_type = 1
-hp = 43
-attack = 18
-defense = 19
 energy_cost = 1
 card_art = ExtResource("1_siwdw")
 background_color = Color(0.3, 0.2, 0.4, 1)

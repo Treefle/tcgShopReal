@@ -7,11 +7,11 @@
 script = ExtResource("1_u8vjy")
 card_name = "Eternal Guardian"
 card_id = "184"
-description = "A mighty light warrior with ancient powers. Give your other characters Ward."
+description = "Taunt. On play: Give your other characters Ward."
 rarity = 3
-hp = 99
-attack = 63
-defense = 61
+hp = 3
+attack = 2
+defense = 1
 energy_cost = 4
 card_art = ExtResource("1_btrwy")
 background_color = Color(1, 1, 0.8, 1)

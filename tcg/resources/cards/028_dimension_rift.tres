@@ -7,11 +7,8 @@
 script = ExtResource("1_5ilrp")
 card_name = "Dimension Rift"
 card_id = "028"
-description = "Dimension Rift bends reality to your will. On play: Return a card from your discard pile to your hand."
+description = "On play: Return a card from your discard pile to your hand. Gain 1 life."
 card_type = 1
-hp = 40
-attack = 21
-defense = 20
 energy_cost = 1
 card_art = ExtResource("1_6c0gr")
 background_color = Color(0.8, 0.6, 1, 1)

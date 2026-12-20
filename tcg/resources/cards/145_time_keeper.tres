@@ -7,11 +7,11 @@
 script = ExtResource("1_uucv3")
 card_name = "Time Keeper"
 card_id = "145"
-description = "Time Keeper brings wind power to the battle."
+description = "Ward. Fortify."
 rarity = 2
-hp = 79
-attack = 52
-defense = 38
+hp = 2
+attack = 2
+defense = 1
 energy_cost = 3
 card_art = ExtResource("1_ffdb3")
 background_color = Color(0.7, 0.9, 1, 1)

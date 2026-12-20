@@ -7,11 +7,8 @@
 script = ExtResource("1_v11y4")
 card_name = "Renewal"
 card_id = "109"
-description = "On play: Put a counter on this card."
+description = "On play: Return a card from your discard pile to your hand. Gain 2 life."
 card_type = 1
-hp = 37
-attack = 23
-defense = 13
 energy_cost = 1
 card_art = ExtResource("1_8f83u")
 background_color = Color(0.6, 0.4, 0.2, 1)

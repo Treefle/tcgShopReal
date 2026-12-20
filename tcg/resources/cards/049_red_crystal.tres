@@ -7,12 +7,9 @@
 script = ExtResource("1_scpr5")
 card_name = "Red Crystal"
 card_id = "049"
-description = "Red Crystal amplifies your magic. Ward."
+description = "On play: Deal 6 damage to opponent's hero. Draw a card."
 card_type = 3
 rarity = 3
-hp = 92
-attack = 72
-defense = 53
 energy_cost = 4
 card_art = ExtResource("1_hl8re")
 background_color = Color(0.6, 0.4, 0.2, 1)

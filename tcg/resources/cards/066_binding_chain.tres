@@ -7,13 +7,10 @@
 script = ExtResource("1_3ad76")
 card_name = "Binding Chain"
 card_id = "066"
-description = "Wield Binding Chain to triumph."
+description = "On play: Paralyze target character. Draw a card. Gain 2 life. Reduce the cost of your next spell by 1."
 card_type = 2
 rarity = 3
-hp = 85
-attack = 71
-defense = 58
-energy_cost = 4
+energy_cost = 3
 card_art = ExtResource("1_jeowh")
 background_color = Color(0.5, 0.3, 1, 1)
 frame_color = Color(0.35, 0.21, 0.7, 1)

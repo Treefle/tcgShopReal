@@ -7,10 +7,10 @@
 script = ExtResource("1_sqra3")
 card_name = "Holy Knight"
 card_id = "177"
-description = "Holy Knight, guardian of the Frozen North."
-hp = 47
-attack = 25
-defense = 19
+description = "Ward."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_dirii")
 background_color = Color(0.7, 0.9, 1, 1)

@@ -7,10 +7,10 @@
 script = ExtResource("1_6s1u6")
 card_name = "Light Sentinel"
 card_id = "159"
-description = "Light Sentinel, guardian of the Burning South."
-hp = 44
-attack = 25
-defense = 18
+description = "Taunt."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_r284q")
 background_color = Color(0.4, 0.8, 1, 1)

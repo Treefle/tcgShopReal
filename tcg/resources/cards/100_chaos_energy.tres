@@ -7,12 +7,9 @@
 script = ExtResource("1_urp0x")
 card_name = "Chaos Energy"
 card_id = "100"
-description = "Chaos Energy protects the bearer. On play: Return a card from your discard pile to your hand."
+description = "On play: Return a card from your discard pile to your hand. Draw a card. Deal 2 damage to opponent's hero."
 card_type = 3
 rarity = 2
-hp = 79
-attack = 55
-defense = 37
 energy_cost = 3
 card_art = ExtResource("1_m8vvj")
 background_color = Color(1, 1, 0.2, 1)

@@ -7,12 +7,9 @@
 script = ExtResource("1_qfrtn")
 card_name = "Thunder Rage"
 card_id = "166"
-description = "The power of Thunder Rage cannot be denied. On play: Deal 4 damage to opponent's hero."
+description = "On play: Deal 4 damage to target character. Deal 4 damage to opponent's hero."
 card_type = 1
 rarity = 3
-hp = 87
-attack = 64
-defense = 56
 energy_cost = 4
 card_art = ExtResource("1_tg0xq")
 background_color = Color(0.7, 0.9, 1, 1)

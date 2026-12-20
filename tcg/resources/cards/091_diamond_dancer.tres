@@ -7,11 +7,11 @@
 script = ExtResource("1_cguut")
 card_name = "Diamond Dancer"
 card_id = "091"
-description = "Diamond Dancer, guardian of the Western Seas. Ward."
+description = "Ward."
 rarity = 1
-hp = 62
-attack = 36
-defense = 33
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_jetos")
 background_color = Color(1, 0.4, 0.2, 1)

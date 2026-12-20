@@ -7,11 +7,11 @@
 script = ExtResource("1_cvbs2")
 card_name = "Ivory Inquisitor"
 card_id = "148"
-description = "A mighty light warrior with ancient powers. On play: Draw a card if you control a character."
+description = "Ward. On play: Draw a card if you control a character."
 rarity = 1
-hp = 57
-attack = 38
-defense = 23
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_lsdu7")
 background_color = Color(1, 1, 0.8, 1)

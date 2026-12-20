@@ -7,11 +7,8 @@
 script = ExtResource("1_gv8ap")
 card_name = "Earth Smith"
 card_id = "062"
-description = "Earth Smith protects the bearer. Ward."
+description = "On play: Give a character +3 DEF until end of turn. Gain 1 life."
 card_type = 2
-hp = 45
-attack = 24
-defense = 21
 energy_cost = 1
 card_art = ExtResource("1_v1f1p")
 background_color = Color(0.8, 0.6, 1, 1)

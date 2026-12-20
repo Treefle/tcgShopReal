@@ -7,11 +7,11 @@
 script = ExtResource("1_kbyhh")
 card_name = "Loud Thunder"
 card_id = "102"
-description = "This earth being commands great strength. Ward."
+description = "Ward. Haste. On play: Deal 2 damage to opponent's hero."
 rarity = 4
-hp = 119
-attack = 85
-defense = 69
+hp = 5
+attack = 4
+defense = 0
 energy_cost = 5
 card_art = ExtResource("1_d75ox")
 background_color = Color(0.6, 0.4, 0.2, 1)

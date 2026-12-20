@@ -7,10 +7,10 @@
 script = ExtResource("1_l1s3x")
 card_name = "Storm Caller"
 card_id = "182"
-description = "A mighty shadow warrior with ancient powers. Give your other characters Ward."
-hp = 46
-attack = 25
-defense = 23
+description = "On play: Deal 1 damage to target character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_ft0m8")
 background_color = Color(0.3, 0.2, 0.4, 1)

@@ -7,11 +7,8 @@
 script = ExtResource("1_nshxl")
 card_name = "White Light"
 card_id = "071"
-description = "This legendary White Light grants strength. Whenever an opponent's character enters: Deal 1 damage to that character."
+description = "On play: Gain 2 life. Draw a card if you control a character."
 card_type = 3
-hp = 36
-attack = 17
-defense = 15
 energy_cost = 1
 card_art = ExtResource("1_hf7ns")
 background_color = Color(0.4, 0.8, 1, 1)

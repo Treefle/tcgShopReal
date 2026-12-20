@@ -7,10 +7,10 @@
 script = ExtResource("1_fxyno")
 card_name = "Heart Thief"
 card_id = "171"
-description = "This earth being commands great strength. Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
-hp = 48
-attack = 27
-defense = 21
+description = "Whenever an opponent plays a spell: Deal 1 damage to opponent's hero."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_1d3ut")
 background_color = Color(0.6, 0.4, 0.2, 1)

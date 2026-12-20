@@ -7,12 +7,9 @@
 script = ExtResource("1_yt0go")
 card_name = "Holy Relic"
 card_id = "199"
-description = "Holy Relic protects the bearer. Ward."
+description = "On play: Gain 5 life. Give a character Ward. Draw a card. Return a card from your discard pile to your hand."
 card_type = 2
 rarity = 3
-hp = 91
-attack = 64
-defense = 59
 energy_cost = 4
 card_art = ExtResource("1_pxhph")
 background_color = Color(1, 1, 0.8, 1)

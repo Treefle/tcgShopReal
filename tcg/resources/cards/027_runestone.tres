@@ -7,11 +7,8 @@
 script = ExtResource("1_xqxx5")
 card_name = "Runestone"
 card_id = "027"
-description = "Wield Runestone to triumph. On play: Gain 1 life."
+description = "On play: Give a character +2 DEF until end of turn. Draw a card if you have less than 3 cards."
 card_type = 2
-hp = 37
-attack = 18
-defense = 23
 energy_cost = 1
 card_art = ExtResource("1_5ub6n")
 background_color = Color(0.6, 0.4, 0.2, 1)

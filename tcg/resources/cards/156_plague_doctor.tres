@@ -7,11 +7,11 @@
 script = ExtResource("1_a1ste")
 card_name = "Plague Doctor"
 card_id = "156"
-description = "This lightning being commands great strength. On play: Deal 2 damage to opponent's hero."
+description = "Lifelink. On play: Deal 1 damage to opponent's hero."
 rarity = 1
-hp = 56
-attack = 35
-defense = 33
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_tbt6v")
 background_color = Color(1, 1, 0.2, 1)

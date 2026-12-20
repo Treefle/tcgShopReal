@@ -7,11 +7,11 @@
 script = ExtResource("1_8q6ua")
 card_name = "Plague Doctor"
 card_id = "108"
-description = "This nature being commands great strength. On play: Return a card from your discard pile to your hand."
+description = "Lifelink. On play: Return a card from your discard pile to your hand."
 rarity = 3
-hp = 97
-attack = 67
-defense = 62
+hp = 4
+attack = 2
+defense = 1
 energy_cost = 4
 card_art = ExtResource("1_4w4l6")
 background_color = Color(0.4, 0.8, 0.5, 1)

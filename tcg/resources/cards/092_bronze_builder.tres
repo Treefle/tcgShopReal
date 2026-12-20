@@ -7,11 +7,11 @@
 script = ExtResource("1_s3ri6")
 card_name = "Bronze Builder"
 card_id = "092"
-description = "A mighty earth warrior with ancient powers. On play: Draw a card if you control a character."
+description = "Fortify."
 rarity = 1
-hp = 68
-attack = 33
-defense = 30
+hp = 3
+attack = 1
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_ruduk")
 background_color = Color(0.6, 0.4, 0.2, 1)

@@ -7,11 +7,11 @@
 script = ExtResource("1_kc43c")
 card_name = "Dark Whisper"
 card_id = "125"
-description = "A mighty wind warrior with ancient powers. On play: Give a character +2 DEF until end of turn."
+description = "Haste."
 rarity = 1
-hp = 56
-attack = 43
-defense = 27
+hp = 2
+attack = 2
+defense = 0
 energy_cost = 2
 card_art = ExtResource("1_6xd0m")
 background_color = Color(0.7, 0.9, 1, 1)

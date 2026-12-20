@@ -7,12 +7,9 @@
 script = ExtResource("1_gdudp")
 card_name = "Mass Confusion"
 card_id = "181"
-description = "Mass Confusion reshapes the battlefield. On play: Give a character +1/+1 until end of turn."
+description = "On play: Paralyze target character. Draw a card if you have less than 3 cards."
 card_type = 1
 rarity = 1
-hp = 69
-attack = 32
-defense = 33
 energy_cost = 2
 card_art = ExtResource("1_ko1xv")
 background_color = Color(1, 1, 0.8, 1)

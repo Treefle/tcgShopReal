@@ -7,10 +7,10 @@
 script = ExtResource("1_axvid")
 card_name = "Wind Walker"
 card_id = "060"
-description = "Wind Walker strikes with swift force. On play: Return a card from your discard pile to your hand."
-hp = 37
-attack = 24
-defense = 18
+description = "Haste."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_wlgsp")
 background_color = Color(0.8, 0.6, 1, 1)

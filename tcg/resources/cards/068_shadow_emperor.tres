@@ -7,11 +7,11 @@
 script = ExtResource("1_f47nm")
 card_name = "Shadow Emperor"
 card_id = "068"
-description = "Shadow Emperor brings arcane power to the battle. On play: Deal 3 damage to opponent's hero."
+description = "On play: Deal 3 damage to opponent's hero."
 rarity = 2
-hp = 74
-attack = 56
-defense = 45
+hp = 3
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_kr7fg")
 background_color = Color(0.8, 0.6, 1, 1)

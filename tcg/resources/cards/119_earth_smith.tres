@@ -7,12 +7,9 @@
 script = ExtResource("1_c87qu")
 card_name = "Earth Smith"
 card_id = "119"
-description = "Wield Earth Smith to triumph. On play: Gain 5 life."
+description = "On play: Give a character +5 DEF until end of turn. Give a character Ward. Gain 5 life. Draw a card. Return a card from your discard pile to your hand."
 card_type = 2
 rarity = 4
-hp = 112
-attack = 87
-defense = 78
 energy_cost = 5
 card_art = ExtResource("1_k5u2a")
 background_color = Color(1, 1, 0.2, 1)

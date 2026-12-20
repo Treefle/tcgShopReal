@@ -7,11 +7,11 @@
 script = ExtResource("1_ofipq")
 card_name = "Wandering Bard"
 card_id = "018"
-description = "Wandering Bard, guardian of the Western Seas."
+description = "On play: Give a character +2/+2 until end of turn."
 rarity = 2
-hp = 77
-attack = 48
-defense = 43
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_r2q5y")
 background_color = Color(0.4, 0.8, 1, 1)

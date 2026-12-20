@@ -7,11 +7,11 @@
 script = ExtResource("1_2mk7u")
 card_name = "Celestial Angel"
 card_id = "188"
-description = "Celestial Angel strikes with overwhelming force. At end of turn: Draw a card if you have less than 3 cards."
+description = "Lifelink. On play: Give your other characters Ward."
 rarity = 2
-hp = 85
-attack = 47
-defense = 42
+hp = 3
+attack = 2
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_n1feg")
 background_color = Color(0.6, 0.4, 0.2, 1)

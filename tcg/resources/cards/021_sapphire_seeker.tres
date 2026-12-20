@@ -7,11 +7,11 @@
 script = ExtResource("1_1pjwe")
 card_name = "Sapphire Seeker"
 card_id = "021"
-description = "This light being commands great strength."
+description = "Ward. On play: Draw a card."
 rarity = 3
-hp = 91
-attack = 72
-defense = 59
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 4
 card_art = ExtResource("1_ppryx")
 background_color = Color(1, 1, 0.8, 1)

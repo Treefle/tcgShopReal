@@ -7,11 +7,8 @@
 script = ExtResource("1_vprno")
 card_name = "Forest Fury"
 card_id = "094"
-description = "Forest Fury bends reality to your will."
+description = "On play: Give a character +3/+3 until end of turn."
 card_type = 1
-hp = 48
-attack = 28
-defense = 17
 energy_cost = 1
 card_art = ExtResource("1_vxuih")
 background_color = Color(1, 0.4, 0.2, 1)

@@ -7,12 +7,9 @@
 script = ExtResource("1_a67g7")
 card_name = "Growth Spell"
 card_id = "152"
-description = "Cast Growth Spell to gain the advantage. Whenever an opponent plays a spell: Deal 4 damage to opponent's hero."
+description = "On play: Give a character +5/+5 until end of turn. Create a 1/1 token. Create a 1/1 token."
 card_type = 1
 rarity = 3
-hp = 95
-attack = 72
-defense = 57
 energy_cost = 4
 card_art = ExtResource("1_s0sjv")
 background_color = Color(0.5, 0.3, 1, 1)

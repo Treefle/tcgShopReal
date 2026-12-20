@@ -7,11 +7,11 @@
 script = ExtResource("1_n8esn")
 card_name = "Blessed Healer"
 card_id = "078"
-description = "This ice being commands great strength. On play: Reduce cost of your next spell by 1."
+description = "Lifelink. On play: Gain 2 life."
 rarity = 2
-hp = 78
-attack = 54
-defense = 40
+hp = 4
+attack = 3
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_h3x8g")
 background_color = Color(0.4, 0.8, 1, 1)

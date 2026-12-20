@@ -7,10 +7,10 @@
 script = ExtResource("1_1nmwv")
 card_name = "Ruby Rage"
 card_id = "202"
-description = "Ruby Rage strikes with unstoppable force."
-hp = 44
-attack = 18
-defense = 18
+description = "Burns hot and fast."
+hp = 1
+attack = 3
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_66wab")
 background_color = Color(0.4, 0.8, 0.5, 1)

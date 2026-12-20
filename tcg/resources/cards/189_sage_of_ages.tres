@@ -7,10 +7,10 @@
 script = ExtResource("1_aptir")
 card_name = "Sage of Ages"
 card_id = "189"
-description = "This shadow being commands great strength."
-hp = 50
-attack = 25
-defense = 18
+description = "On play: Draw a card if you have less than 3 cards."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_doaia")
 background_color = Color(0.3, 0.2, 0.4, 1)

@@ -7,11 +7,8 @@
 script = ExtResource("1_1le5o")
 card_name = "Death Mark"
 card_id = "076"
-description = "Death Mark reshapes the battlefield. On play: Give a character +1 DEF until end of turn."
+description = "On play: Deal 2 damage to target character."
 card_type = 1
-hp = 50
-attack = 18
-defense = 18
 energy_cost = 1
 card_art = ExtResource("1_if3j7")
 background_color = Color(0.3, 0.2, 0.4, 1)

@@ -7,11 +7,8 @@
 script = ExtResource("1_j4dur")
 card_name = "Chaos Energy"
 card_id = "203"
-description = "Chaos Energy protects the bearer. On play: Gain 1 life."
+description = "On play: Deal 2 damage to opponent's hero. Reduce the cost of your next spell by 1."
 card_type = 3
-hp = 47
-attack = 22
-defense = 17
 energy_cost = 1
 card_art = ExtResource("1_7khby")
 background_color = Color(0.4, 0.8, 1, 1)

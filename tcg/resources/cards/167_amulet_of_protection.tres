@@ -7,12 +7,9 @@
 script = ExtResource("1_hmcw0")
 card_name = "Amulet of Protection"
 card_id = "167"
-description = "Wield Amulet of Protection to triumph."
+description = "On play: Give a character Ward. Give a character +4 DEF until end of turn. Gain 6 life. Draw a card."
 card_type = 2
 rarity = 3
-hp = 99
-attack = 67
-defense = 52
 energy_cost = 4
 card_art = ExtResource("1_6w0vq")
 background_color = Color(0.6, 0.4, 0.2, 1)

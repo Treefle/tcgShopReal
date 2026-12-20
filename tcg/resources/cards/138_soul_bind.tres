@@ -7,12 +7,9 @@
 script = ExtResource("1_xy3yp")
 card_name = "Soul Bind"
 card_id = "138"
-description = "Soul Bind reshapes the battlefield."
+description = "On play: Paralyze target character. Return a card from your discard pile to your hand."
 card_type = 1
 rarity = 1
-hp = 58
-attack = 37
-defense = 30
 energy_cost = 2
 card_art = ExtResource("1_x5rm2")
 background_color = Color(0.6, 0.4, 0.2, 1)

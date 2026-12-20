@@ -7,12 +7,9 @@
 script = ExtResource("1_shrsd")
 card_name = "Ranger Trap"
 card_id = "045"
-description = "Ranger Trap amplifies your magic."
+description = "On play: Paralyze target character. Draw a card if you control a character."
 card_type = 2
 rarity = 1
-hp = 64
-attack = 41
-defense = 25
 energy_cost = 2
 card_art = ExtResource("1_5g5ge")
 background_color = Color(0.7, 0.9, 1, 1)

@@ -7,11 +7,11 @@
 script = ExtResource("1_1")
 card_name = "Flame Warrior"
 card_id = "004"
-description = "A fierce warrior wielding the power of fire. Deals massive damage but has low defense."
+description = "Haste."
 rarity = 1
-hp = 90
-attack = 65
-defense = 25
+hp = 2
+attack = 4
+defense = 0
 energy_cost = 3
 card_art = ExtResource("1_rrs37")
 background_color = Color(1, 0.85, 0.8, 1)

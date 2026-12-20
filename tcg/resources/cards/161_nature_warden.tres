@@ -7,10 +7,10 @@
 script = ExtResource("1_omurv")
 card_name = "Nature Warden"
 card_id = "161"
-description = "Nature Warden strikes with overwhelming force. Whenever an opponent's character enters: Deal 1 damage to that character."
-hp = 38
-attack = 25
-defense = 20
+description = "Whenever an opponent's character enters: Deal 1 damage to that character."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_7mm0s")
 background_color = Color(0.7, 0.9, 1, 1)

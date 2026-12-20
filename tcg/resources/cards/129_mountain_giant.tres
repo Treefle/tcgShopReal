@@ -7,10 +7,10 @@
 script = ExtResource("1_51vvv")
 card_name = "Mountain Giant"
 card_id = "129"
-description = "A mighty fire warrior with ancient powers."
-hp = 39
-attack = 17
-defense = 17
+description = "Taunt."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_suqlb")
 background_color = Color(1, 0.4, 0.2, 1)

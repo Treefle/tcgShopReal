@@ -7,10 +7,10 @@
 script = ExtResource("1_wje3t")
 card_name = "Stone Guardian"
 card_id = "200"
-description = "Stone Guardian strikes with devastating force."
-hp = 49
-attack = 20
-defense = 15
+description = "Taunt."
+hp = 2
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_lgcpk")
 background_color = Color(0.3, 0.2, 0.4, 1)

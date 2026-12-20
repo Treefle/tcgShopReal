@@ -7,12 +7,9 @@
 script = ExtResource("1_ibrq3")
 card_name = "Void Seal"
 card_id = "075"
-description = "The power of Void Seal cannot be denied. On play: Draw a card if you control a character."
+description = "On play: Paralyze target character. Draw a card if you have less than 3 cards."
 card_type = 1
 rarity = 1
-hp = 56
-attack = 37
-defense = 30
 energy_cost = 2
 card_art = ExtResource("1_uy2o4")
 background_color = Color(0.4, 0.8, 1, 1)

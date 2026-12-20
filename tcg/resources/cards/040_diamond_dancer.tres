@@ -7,10 +7,10 @@
 script = ExtResource("1_mow7y")
 card_name = "Diamond Dancer"
 card_id = "040"
-description = "Diamond Dancer strikes with overwhelming force. On play: Return a card from your discard pile to your hand."
-hp = 48
-attack = 27
-defense = 21
+description = "On play: Return a card from your discard pile to your hand."
+hp = 1
+attack = 1
+defense = 0
 energy_cost = 1
 card_art = ExtResource("1_yy81c")
 background_color = Color(0.4, 0.8, 1, 1)
