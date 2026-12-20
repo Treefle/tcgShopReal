@@ -8,10 +8,44 @@ var hovered := false
 
 @onready var summary_label: Label3D = $SummaryLabel
 
+## Sockets per shelf: 3 rows x 12 columns = 36. A column is one real card (63 mm) plus a
+## 87 mm gap, so 12 columns use 1.8 m of the 2.0 m shelf.
+const ROW_Y := [0.45, 1.05, 1.65]
+const COLUMNS := 12
+const COLUMN_SPACING := 0.15
+const SLOT_Z := 0.2
+const CARD_ANCHOR := Vector3(0.0, 0.18, 0.04)
+
 func _ready() -> void:
 	add_to_group("buildable")
+	_build_slots()
 	slots.clear()
 	_collect_slots(self)
+
+func _build_slots() -> void:
+	# Remove any slots from the scene file so only the generated grid remains.
+	for child in get_children():
+		if child is ShelfSlot3D:
+			remove_child(child)
+			child.queue_free()
+	var first_x := -(COLUMNS - 1) * COLUMN_SPACING * 0.5
+	for row in range(ROW_Y.size()):
+		for col in range(COLUMNS):
+			var slot := ShelfSlot3D.new()
+			slot.name = "Slot_%d_%d" % [row, col]
+			slot.collision_layer = 2
+			slot.collision_mask = 0
+			slot.position = Vector3(first_x + col * COLUMN_SPACING, ROW_Y[row], SLOT_Z)
+			var anchor := Node3D.new()
+			anchor.name = "CardAnchor"
+			anchor.position = CARD_ANCHOR
+			slot.add_child(anchor)
+			var cs := CollisionShape3D.new()
+			var shape := BoxShape3D.new()
+			shape.size = Vector3(COLUMN_SPACING, 0.16, 0.2)
+			cs.shape = shape
+			slot.add_child(cs)
+			add_child(slot)
 
 func set_hovered(active: bool) -> void:
 	hovered = active

@@ -399,3 +399,8 @@ Open: none for this section.
 - **Supply terminal:** a fixture at the back wall. E opens it while aimed. It unlocks tiers (tier 1 costs $300) and orders stock. Orders arrive at the start of the next day. Esc closes it. The game pauses while it's open.
 - **Style:** floor is warm wood and walls are cream, from the character palette. Shelves, counters and lighting are not restyled yet.
 - **Not verified in Godot.** Pending a play test.
+
+## 38. Shelf sockets
+
+- Each shelf has 36 sockets: 3 rows of 12, generated in `shelf_3d.gd`. Columns are 0.15 m apart, which fits one real 63 mm card with a gap. Rows stay at the existing board heights.
+- Card scale is unchanged (63 × 89 mm). The art-to-frame proportion is a layout question in `scenes/card.tscn` and is still open.
