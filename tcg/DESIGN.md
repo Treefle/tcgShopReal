@@ -327,3 +327,4 @@ Open: none for this section.
 
 - **Reputation:** each sale, dispute, and walk-out changes a shop reputation score. High reputation unlocks the best rewards: better customers, bigger want lists, and top-tier grading. "The customer was right" lowers it.
 - **Shelf price tags:** every shelf shows a visible digital price display, like a modern shelf screen. It shows the price you set, which carries the ±10% negotiation margin, and customers react to it.
+- **Restock orders:** a supplier screen takes orders for packs, boxes, and singles. Orders arrive the next morning, so buying costs a day of planning.
