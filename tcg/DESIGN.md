@@ -174,3 +174,5 @@ Colors are placeholders until the frame art is made.
 
 - **Bottom border:** thinned to 2 px. Side and top borders stay at 5 px.
 - **Drop shadow:** cheap offset shadow under the card (0 4 px blur 6 px, 35% black) for depth. In Godot this will be a simple blob or offset quad, not a real-time shadow.
+
+- **Art frame rim:** all four sides of the rarity frame are equal, about 3 px at mockup scale. The frame's top edge sits flush with the bottom of the title banner. Thinned from the earlier thicker bottom.
