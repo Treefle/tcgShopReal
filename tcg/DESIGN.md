@@ -197,10 +197,16 @@ Colors are placeholders until the frame art is made.
 - **Combat:** the attacker picks the target. The defender strikes back.
 - **Stats:** DEF reduces incoming damage. Damage taken = max(0, attack − defense).
 - **Stat display:** only character cards show HP, ATK, and DEF pills. Spells, items, and energy cards hide stats.
-- **Keywords:** a few core keywords, shown as card text. Proposed set: Taunt, Haste, Ward. To confirm.
+- **Keywords:** a few core keywords, shown as card text. Starting set: **Taunt**, **Haste**, and one keyword still to name (chosen "Other").
 - **Condition and grade:** shop only. They don't change duel stats.
 
 ## 18. Foil
 
 - Foil shimmer applies to **Holo Rare and Secret Rare**.
-- Build a couple of holo pattern options to compare before choosing one.
+- Build two holo pattern options to compare: **Rainbow sweep** and **Prism facets**.
+
+## 19. Deck and opening
+
+- **Deck size:** 30 cards.
+- **Opening hand:** draw 5.
+- **Draw:** 1 card per turn.
