@@ -7,7 +7,7 @@
 script = ExtResource("1_v11y4")
 card_name = "Renewal"
 card_id = "109"
-description = "On play: Give this character +1/+1 until end of turn."
+description = "On play: Put a counter on this card."
 card_type = 1
 hp = 37
 attack = 23

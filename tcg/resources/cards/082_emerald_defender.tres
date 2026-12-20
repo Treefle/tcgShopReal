@@ -7,7 +7,7 @@
 script = ExtResource("1_qyj45")
 card_name = "Emerald Defender"
 card_id = "082"
-description = "A mighty arcane warrior with ancient powers. On play: Give this character +1/+1 until end of turn."
+description = "A mighty arcane warrior with ancient powers. On play: Put a counter on this card."
 hp = 43
 attack = 21
 defense = 16

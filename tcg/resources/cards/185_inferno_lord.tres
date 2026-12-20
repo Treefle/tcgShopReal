@@ -7,7 +7,7 @@
 script = ExtResource("1_piose")
 card_name = "Inferno Lord"
 card_id = "185"
-description = "Inferno Lord strikes with overwhelming force. On play: Give this character +1/+1 until end of turn."
+description = "Inferno Lord strikes with overwhelming force. On play: Put a counter on this card."
 hp = 50
 attack = 25
 defense = 18

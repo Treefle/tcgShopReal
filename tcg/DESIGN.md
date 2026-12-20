@@ -218,7 +218,7 @@ Five keywords, each shown as card text:
 - **Haste:** can attack the turn it's played.
 - **Ward:** the first damage or spell that targets this character is blocked.
 - **Lifelink:** when this character deals damage, you gain that much hero life.
-- **Fortify:** this character gains +1 DEF at the start of each of your turns, up to a cap. *Cap not yet set.*
+- **Fortify:** this character gains +1 DEF at the start of each of your turns, up to a cap of **+10 DEF** (experimental; tune after playtesting).
 
 ## 21. Triggers and allowed effects
 
@@ -242,6 +242,7 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - Return a card from your discard pile to your hand.
 - Reduce the cost of your next spell by 1.
 - Give a character Ward, or give your other characters Ward.
+- Put a counter on this card. Counters are tracked as data on the card instance, not as physical tokens. Each counter adds +1/+1.
 
 ## 22. Description rewrite (done)
 
@@ -250,9 +251,14 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - **Effect changes:** "Deal N damage to opponent" → "opponent's hero." "A character gains N defense" → "Give a character +N DEF until end of turn."
 - **Dropped:** "Unleash X on your enemies." That template had no mechanic, so the flavor line is gone. Cards with nothing else left now read only "Ward." (for example Frostbolt).
 - **Converted, to confirm:**
-  - "Put a counter on this card" → "Give this character +1/+1 until end of turn." Counters aren't in the list.
+  - Counters: kept as "Put a counter on this card" (reverted from an earlier +1/+1 conversion). Counters are data, not physical tokens.
   - "You may tap N resources to…" → the effect with no cost. Resources aren't defined.
   - "Cannot be targeted by opponent's spells" → **Ward**. Close, not exact: Ward blocks the first hit, not every spell.
   - "Protect your other characters from the first damage each turn" → "Give your other characters Ward."
 - **Not converted:** one card still reads "When it attacks, it can paralyze the opponent." Paralyze isn't in the list, so it needs a decision.
 - **Not updated:** the card generator in `addons/card_data_generator/` still writes the old wording.
+
+## 23. Experiments
+
+- Fortify cap: +10 DEF (experimental).
+- Counters: kept as a data-driven mechanic. Each counter is +1/+1 on the card instance.

@@ -7,7 +7,7 @@
 script = ExtResource("1_jp3jv")
 card_name = "Healing Light"
 card_id = "120"
-description = "The power of Healing Light cannot be denied. On play: Give this character +1/+1 until end of turn."
+description = "The power of Healing Light cannot be denied. On play: Put a counter on this card."
 card_type = 1
 rarity = 2
 hp = 78

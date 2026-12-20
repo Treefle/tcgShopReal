@@ -1212,7 +1212,7 @@
   {
     "name": "Inferno Lord",
     "id": "068",
-    "desc": "Inferno Lord, guardian of the Burning South. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Inferno Lord, guardian of the Burning South. On play: Put a counter on this card.",
     "type": 0,
     "rarity": 1,
     "hp": 69,
@@ -1278,7 +1278,7 @@
   {
     "name": "Sand Sculptor",
     "id": "071",
-    "desc": "Sand Sculptor, guardian of the Western Seas. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Sand Sculptor, guardian of the Western Seas. On play: Put a counter on this card.",
     "type": 0,
     "rarity": 0,
     "hp": 50,
@@ -1696,7 +1696,7 @@
   {
     "name": "Rainbow Prism",
     "id": "090",
-    "desc": "This legendary Rainbow Prism grants strength. On play: Give this character +1/+1 until end of turn.",
+    "desc": "This legendary Rainbow Prism grants strength. On play: Put a counter on this card.",
     "type": 3,
     "rarity": 0,
     "hp": 45,
@@ -2246,7 +2246,7 @@
   {
     "name": "Bright Beacon",
     "id": "115",
-    "desc": "Bright Beacon, guardian of the Void. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Bright Beacon, guardian of the Void. On play: Put a counter on this card.",
     "type": 0,
     "rarity": 0,
     "hp": 39,
@@ -2466,7 +2466,7 @@
   {
     "name": "Emerald Defender",
     "id": "125",
-    "desc": "This earth being commands great strength. On play: Give this character +1/+1 until end of turn.",
+    "desc": "This earth being commands great strength. On play: Put a counter on this card.",
     "type": 0,
     "rarity": 2,
     "hp": 83,
@@ -2862,7 +2862,7 @@
   {
     "name": "Dagger of Shadow",
     "id": "143",
-    "desc": "Dagger of Shadow protects the bearer. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Dagger of Shadow protects the bearer. On play: Put a counter on this card.",
     "type": 2,
     "rarity": 1,
     "hp": 67,
@@ -3302,7 +3302,7 @@
   {
     "name": "Rewind",
     "id": "163",
-    "desc": "On play: Give this character +1/+1 until end of turn.",
+    "desc": "On play: Put a counter on this card.",
     "type": 1,
     "rarity": 2,
     "hp": 77,
@@ -3984,7 +3984,7 @@
   {
     "name": "Landslide",
     "id": "194",
-    "desc": "Cast Landslide to gain the advantage. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Cast Landslide to gain the advantage. On play: Put a counter on this card.",
     "type": 1,
     "rarity": 1,
     "hp": 56,
@@ -4138,7 +4138,7 @@
   {
     "name": "Orc Axe",
     "id": "201",
-    "desc": "Orc Axe amplifies your magic. On play: Give this character +1/+1 until end of turn.",
+    "desc": "Orc Axe amplifies your magic. On play: Put a counter on this card.",
     "type": 2,
     "rarity": 0,
     "hp": 41,
