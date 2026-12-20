@@ -61,6 +61,8 @@ func _update_material() -> void:
 
 	if card_viewport and card_ui and card_data:
 		card_ui.card_data = card_data
+		# card.gd's update_card_display() re-shows the stats row and other text, so re-hide them after every data update.
+		_apply_full_art_layout()
 		texture = card_viewport.get_texture()
 	elif card_data and card_data.card_art:
 		texture = card_data.card_art

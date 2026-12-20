@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://mmjtv65oxq01" path="res://scripts/card_3d.gd" id="1_card_script"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_card"]
-size = Vector2(0.064, 0.089)
+size = Vector2(0.063, 0.089)
 
 [sub_resource type="BoxMesh" id="BoxMesh_body"]
 size = Vector3(0.063, 0.089, 0.003)
