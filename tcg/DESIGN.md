@@ -313,3 +313,12 @@ Open: none for this section.
 - **Loading:** left-click fill places carried products on the aimed shelf, staggered by 0.07 s per slot. With nothing carried, the old inventory fill runs, now staggered too.
 - **Unloading:** right-click collect removes shelf stock in a staggered shrink-out and banks it to inventory.
 - **Not verified:** Godot isn't available here. The model scale (0.5) and carry offset are guesses to tune in the editor.
+
+## 28. Player pack opening, singles, and sorting (decided)
+
+- **Opening for yourself:** anywhere, with F (existing open key). No dedicated table.
+- **Cost:** you pay the shop price for sealed product you open.
+- **Pulled singles:** go to your personal collection.
+- **Reselling singles:** put them on the shelves for display. Customers can add them to their want lists, including cards the shop doesn't have yet, and ask for them.
+- **Sorting:** provide a couple of sort methods for store sections. Cross-shelf sorting across a collection of shelves is pinned for later.
+- **Shelf contents UI:** the existing overview of all shelf cards was too messy. Rework it before reuse.
