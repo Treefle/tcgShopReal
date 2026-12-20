@@ -365,6 +365,6 @@ Open: none for this section.
 ## 33. Disputes, claims, and offers (revised)
 
 - **Dispute chance:** 5% per card at checkout.
-- **Customer claim:** near the true band. About 10% of claims are outliers at a random band. Claims display with a "?" (for example "LP?") to show uncertainty.
+- **Customer claim:** 40% the true band, 25% one band better, 25% one band worse, 10% a random outlier band. Claims display with a "?" (for example "LP?") to show uncertainty. At the NM or DMG edge, the missing side falls back to the one band that exists.
 - **Sale band:** the band the sale is priced at. The player picks it: the customer's claim or the player's own rating. The price is base value × that band × grade, so the chosen band replaces the hidden score for that sale.
 - **Offers:** customers always offer less than the sticker price. Normal offers are 90–99% of the price. About 25% of offers are lowballs at 70–89%.

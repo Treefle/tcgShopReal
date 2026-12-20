@@ -13,16 +13,27 @@ enum DisputeChoice { CUSTOMER_CLAIM, PLAYER_RATING }
 ## Chance a card at checkout is challenged by the customer.
 const DISPUTE_CHANCE := 0.05
 
-## Chance a customer's claim is an outlier (off from the true band).
-const CLAIM_OUTLIER_CHANCE := 0.10
+## Claim distribution around the true band (DESIGN.md §34).
+## 40% exact, 25% one band better, 25% one band worse, 10% random outlier.
+const CLAIM_EXACT_CHANCE := 0.40
+const CLAIM_ONE_STEP_CHANCE := 0.25
 
 ## Chance a customer lowballs instead of a normal offer.
 const LOWBALL_CHANCE := 0.25
 
-## Customer's claimed band: near the true band, with ~10% outliers at a random band.
+## Customer's claimed band. Enum order is best (NM) to worst (DMG).
 static func customer_claim(true_band: ConditionBand) -> ConditionBand:
-	if randf() >= CLAIM_OUTLIER_CHANCE:
+	var roll := randf()
+	var true_index := int(true_band)
+	var last_index := ConditionBand.size() - 1
+	if roll < CLAIM_EXACT_CHANCE:
 		return true_band
+	if roll < CLAIM_EXACT_CHANCE + CLAIM_ONE_STEP_CHANCE:
+		# One band better (toward NM); at the top edge, fall back to one band worse.
+		return ConditionBand.values()[maxi(0, true_index - 1)] if true_index > 0 else ConditionBand.values()[mini(last_index, true_index + 1)]
+	if roll < CLAIM_EXACT_CHANCE + CLAIM_ONE_STEP_CHANCE * 2.0:
+		# One band worse (toward DMG); at the bottom edge, fall back to one band better.
+		return ConditionBand.values()[mini(last_index, true_index + 1)] if true_index < last_index else ConditionBand.values()[maxi(0, true_index - 1)]
 	return randi() % ConditionBand.size() as ConditionBand
 
 ## Display text for a customer's assessment. The "?" marks it as uncertain.
