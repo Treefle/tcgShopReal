@@ -104,7 +104,8 @@ static func grade_multiplier(grade: float) -> float:
 
 ## Base sale price: card value × condition band × grade (§25).
 static func base_price(card_value: int, band: ConditionBand, grade: float = 0.0) -> int:
-	var value := float(card_value) * CONDITION_MULTIPLIER[band] * grade_multiplier(grade)
+	var multiplier: float = CONDITION_MULTIPLIER[band]
+	var value: float = float(card_value) * multiplier * grade_multiplier(grade)
 	return maxi(1, roundi(value))
 
 ## Negotiation range around a price: ±10%. Returns Vector2i(low, high).
