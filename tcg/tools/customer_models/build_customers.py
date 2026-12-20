@@ -96,7 +96,7 @@ def common_body(prefix, s, p):
 
     # eyes
     for side in (-1, 1):
-        parts.append(add("uvsphere", "eye", (side * 0.045 * s, -0.12 * s, 1.67 * s), material=dark, r=0.018 * s, seg=6, rings=4))
+        parts.append(add("uvsphere", "eye", (side * 0.045 * s, -(HEAD_R + 0.006) * s, 1.67 * s), material=dark, r=0.02 * s, seg=6, rings=4))
     return parts, {"hair": hair, "dark": dark, "top": top, "skin": skin, "pants": pants, "shoes": shoes}
 
 
