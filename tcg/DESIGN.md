@@ -177,3 +177,5 @@ Colors are placeholders until the frame art is made.
 
 - **Art frame rim:** all four sides of the rarity frame are equal, about 3 px at mockup scale. The frame's top edge sits flush with the bottom of the title banner. Thinned from the earlier thicker bottom.
 - **Art:** inset slightly inside the rarity frame (about 3 px smaller per side at mockup scale), so the frame rim is a little wider. Drop shadow to the bottom and right (3 px offset, 4 px blur, 45% black).
+
+- **Gem outlines:** every rarity symbol has a stroke. The Holo Rare star is an SVG shape with a stroke, not a CSS clip-path, so the outline renders.
