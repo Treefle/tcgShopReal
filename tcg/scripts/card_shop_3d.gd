@@ -10,6 +10,7 @@ extends Node3D
 @onready var clock_label: Label = $CashUI/ClockLabel
 @onready var store_status_label: Label = $CashUI/StoreStatusLabel
 @onready var center_reticle: CenterReticle = $CashUI/CenterReticle
+@onready var cash_ui: CanvasLayer = $CashUI
 
 @export var customer_spawn_interval := 0.1
 @export var starting_cash := 200
@@ -22,6 +23,8 @@ var customer_scene := preload("res://scenes/customer_3d.tscn")
 var scan_card_scene := preload("res://scenes/scan_card_3d.tscn")
 var checkout_scene := preload("res://scenes/checkout_counter_3d.tscn")
 var pack_opening_ui_scene := preload("res://scenes/pack_opening_ui.tscn")
+var duel_scene := preload("res://scenes/duel_scene.tscn")
+var stats_ui_scene := preload("res://scenes/stats_ui.tscn")
 var booster_pack_system: BoosterPack = null
 var pack_opening_ui: PackOpeningUI = null
 var customers_to_cleanup: Array[Customer3D] = []
@@ -61,6 +64,11 @@ var selected_pack_index := 0
 var opened_box_packs: Array[CardData] = []
 var prompt_label: Label = null
 var is_showing_celebration := false
+var duel_prompt_label: Label = null
+var active_duel: DuelScene = null
+var active_duel_customer: Customer3D = null
+var spawned_customer_count := 0
+var stats_ui: StatsUI = null
 
 ## Game state and UI
 var daily_report_ui: DailyReportUI = null
@@ -91,6 +99,8 @@ func _ready() -> void:
 	_setup_celebration_audio()
 	_setup_particle_system()
 	_setup_pack_opening_ui()
+	_setup_duel_prompt_ui()
+	_setup_stats_ui()
 	
 	if cash_label:
 		_update_cash_label()
@@ -98,6 +108,12 @@ func _ready() -> void:
 	print("CardShop3D _ready completed")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("duel_customer"):
+		_try_start_customer_duel()
+
+	if event.is_action_pressed("stats_screen"):
+		_toggle_stats_screen()
+
 	# Handle interact action for checking out customers
 	if event.is_action_pressed("interact"):
 		_try_checkout_customer()
@@ -202,6 +218,7 @@ func _process(delta: float) -> void:
 
 	_update_card_hovers()
 	_update_reticle()
+	_update_duel_prompt()
 
 func _update_card_hovers() -> void:
 	if not player or not hovered_shelf:
@@ -420,11 +437,220 @@ func _try_checkout_with_card() -> bool:
 # 	grabbed_card.global_rotation = camera.global_rotation
 
 func _try_checkout_customer() -> void:
+	if active_duel:
+		return
 	if not player:
 		return
 	var customer = player.get_aimed_customer()
 	if customer and customer == active_customer and not customer.is_queued_for_deletion():
 		customer.scan_all()
+
+func _try_start_customer_duel() -> void:
+	if active_duel or not player:
+		return
+
+	var customer = _get_duel_target_customer()
+	if not customer:
+		return
+
+	var player_deck = _build_player_duel_deck()
+	if player_deck.size() < 30:
+		_show_toast("Need at least 30 playable cards in inventory to duel.")
+		return
+
+	active_duel = duel_scene.instantiate() as DuelScene
+	if not active_duel:
+		return
+
+	active_duel_customer = customer
+	get_tree().root.add_child(active_duel)
+	active_duel.configure_match(player_deck, customer.get_duel_deck(), customer.get_duelist_name(), customer.get_play_style_name())
+	active_duel.duel_finished.connect(_on_duel_finished)
+	active_duel.duel_closed.connect(_on_duel_closed)
+
+	player.set_physics_process(false)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	_show_toast("Duel started vs %s" % customer.get_duelist_name())
+
+func _on_duel_finished(winner_name: String, loser_name: String, is_player_victory: bool) -> void:
+	if active_duel_customer and not active_duel_customer.is_queued_for_deletion():
+		active_duel_customer.mark_duel_complete()
+	_show_toast("Duel Result: %s defeated %s" % [winner_name, loser_name])
+	
+	if is_player_victory:
+		var reward_cards = _generate_duel_victory_reward()
+		if reward_cards and not reward_cards.is_empty():
+			var added = inventory.add_cards(reward_cards) if inventory else 0
+			if added > 0:
+				GameStats.record_duel_result(true, added)
+				_show_toast("Victory! Earned %d card(s)!" % added)
+			else:
+				GameStats.record_duel_result(true, 0)
+				_show_toast("Victory! (Inventory full)")
+		else:
+			GameStats.record_duel_result(true, 0)
+	else:
+		GameStats.record_duel_result(false, 0)
+
+func _on_duel_closed() -> void:
+	if player:
+		player.set_physics_process(true)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	active_duel = null
+	active_duel_customer = null
+	if duel_prompt_label:
+		duel_prompt_label.visible = false
+
+func _setup_stats_ui() -> void:
+	if not stats_ui_scene:
+		return
+	stats_ui = stats_ui_scene.instantiate() as StatsUI
+	if stats_ui:
+		add_child(stats_ui)
+		stats_ui.closed.connect(_on_stats_closed)
+
+func _toggle_stats_screen() -> void:
+	if not stats_ui:
+		return
+	if stats_ui.visible:
+		stats_ui._close()
+	else:
+		stats_ui.show_stats()
+
+func _on_stats_closed() -> void:
+	pass
+
+func _setup_duel_prompt_ui() -> void:
+	if not cash_ui:
+		return
+	duel_prompt_label = Label.new()
+	duel_prompt_label.name = "DuelPromptLabel"
+	duel_prompt_label.anchor_left = 0.5
+	duel_prompt_label.anchor_top = 0.86
+	duel_prompt_label.anchor_right = 0.5
+	duel_prompt_label.anchor_bottom = 0.86
+	duel_prompt_label.offset_left = -420
+	duel_prompt_label.offset_right = 420
+	duel_prompt_label.offset_top = -24
+	duel_prompt_label.offset_bottom = 24
+	duel_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	duel_prompt_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	duel_prompt_label.add_theme_font_size_override("font_size", 18)
+	duel_prompt_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.5, 1.0))
+	duel_prompt_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	duel_prompt_label.visible = false
+	cash_ui.add_child(duel_prompt_label)
+
+func _update_duel_prompt() -> void:
+	if not duel_prompt_label:
+		return
+	if active_duel or is_showing_celebration or is_in_pack_selection:
+		duel_prompt_label.visible = false
+		return
+
+	var duel_target = _get_duel_target_customer()
+	if not duel_target:
+		duel_prompt_label.visible = false
+		return
+
+	duel_prompt_label.visible = true
+	duel_prompt_label.text = "[G] Duel %s (%s Deck)" % [duel_target.get_duelist_name(), duel_target.get_play_style_name()]
+
+func _get_duel_target_customer() -> Customer3D:
+	if not player:
+		return null
+
+	var aimed = player.get_aimed_customer()
+	if _can_duel_customer(aimed):
+		return aimed
+
+	var nearest: Customer3D = null
+	var nearest_distance := INF
+	for child in customers_root.get_children():
+		var customer = child as Customer3D
+		if not _can_duel_customer(customer):
+			continue
+		var distance = player.global_position.distance_to(customer.global_position)
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = customer
+
+	if nearest and nearest_distance <= 3.2:
+		return nearest
+	return null
+
+func _can_duel_customer(customer: Customer3D) -> bool:
+	if customer == null:
+		return false
+	if customer.is_queued_for_deletion():
+		return false
+	if customer != active_customer:
+		return false
+	if player.global_position.distance_to(customer.global_position) > 4.2:
+		return false
+	if active_duel:
+		return false
+	return customer.can_initiate_duel()
+
+func _build_player_duel_deck() -> Array[CardData]:
+	if not inventory:
+		return []
+
+	var candidates: Array[CardData] = []
+	var copy_count := {}
+
+	for card in inventory.cards:
+		if not _is_duel_playable_card(card):
+			continue
+		var count = int(copy_count.get(card.card_id, 0))
+		if count >= 2:
+			continue
+		copy_count[card.card_id] = count + 1
+		candidates.append(card)
+		if candidates.size() >= 30:
+			return candidates
+
+	for card in inventory.card_pool:
+		if candidates.size() >= 30:
+			break
+		if not _is_duel_playable_card(card):
+			continue
+		var count = int(copy_count.get(card.card_id, 0))
+		if count >= 2:
+			continue
+		copy_count[card.card_id] = count + 1
+		candidates.append(card)
+
+	return candidates
+
+func _is_duel_playable_card(card: CardData) -> bool:
+	if not card:
+		return false
+	if card.card_id.begins_with("product_"):
+		return false
+	return card.card_type != CardData.CardType.ENERGY
+
+func _generate_duel_victory_reward() -> Array[CardData]:
+	var reward: Array[CardData] = []
+	if not inventory or inventory.card_pool.is_empty():
+		return reward
+	
+	var roll = randf()
+	var card_pool = inventory.card_pool
+	
+	if roll < 0.65:
+		var card_count = randi_range(3, 5)
+		for i in range(card_count):
+			if card_pool.size() > 0:
+				reward.append(card_pool.pick_random())
+				if reward.size() >= card_count:
+					break
+	else:
+		var pack = inventory._create_booster_pack_product()
+		if pack:
+			reward.append(pack)
+	
+	return reward
 
 func _try_open_inventory_product() -> void:
 	if not inventory:
@@ -475,6 +701,7 @@ func _try_open_inventory_product() -> void:
 	if inventory.is_booster_pack(product):
 		open_cooldown_left = open_pack_cooldown
 		var pulled_cards = booster_pack_system.open_pack()
+		GameStats.record_booster_opened(pulled_cards.size())
 		# Show cards in the pack opening UI instead of immediately adding to inventory
 		_show_pack_opening_interface(pulled_cards)
 		print("Opened Booster Pack: showing %d cards." % pulled_cards.size())
@@ -491,6 +718,7 @@ func _open_selected_pack() -> void:
 
 	open_cooldown_left = open_pack_cooldown
 	var pulled_cards = booster_pack_system.open_pack()
+	GameStats.record_booster_opened(pulled_cards.size())
 	# Show cards in the pack opening UI
 	_show_pack_opening_interface(pulled_cards)
 	print("Opened Pack #%d: showing %d cards." % [selected_pack_index + 1, pulled_cards.size()])
@@ -1258,16 +1486,21 @@ func _spawn_customer(delta: float) -> void:
 	if checkout == null:
 		customer.queue_free()
 		return
-	var ok = customer.setup(shelves, checkout, scan_card_scene)
+	var card_pool_for_duels: Array[CardData] = []
+	if inventory:
+		card_pool_for_duels = inventory.card_pool
+	var ok = customer.setup(shelves, checkout, scan_card_scene, card_pool_for_duels, spawned_customer_count)
 	if not ok:
 		customer.queue_free()
 		return
+	spawned_customer_count += 1
 	customer.checkout_complete.connect(_on_customer_checkout)
 	active_customer = customer
 
 func _on_customer_checkout(total_price: int) -> void:
 	print("_on_customer_checkout called, price: ", total_price)
 	cash_balance += total_price
+	GameStats.record_cash_earned(total_price)
 	print("  Updated cash balance")
 	_update_cash_label()
 	print("  Updated cash label")

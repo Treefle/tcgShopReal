@@ -120,6 +120,9 @@ func _collect_all_cards() -> void:
 	if not is_ready_to_collect:
 		return
 	
+	if not displayed_cards.is_empty():
+		GameStats.record_cards_collected(displayed_cards)
+	
 	is_ready_to_collect = false
 	prompt_label.visible = false
 	

@@ -21,15 +21,39 @@ var selected_cards: Array[CardData] = []
 var scan_cards: Array[ScanCard3D] = []
 var carry_cards: Array[ScanCard3D] = []
 var current_status_text := ""
+var duel_deck: Array[CardData] = []
+var play_style_name := "Balanced"
+var preferred_element: CardData.Element = CardData.Element.NEUTRAL
+var duelist_name := "Customer"
+var has_dueled_player := false
+
+const DUEL_DECK_SIZE := 30
+const MAX_DECK_COPIES := 2
 
 enum State { WALK_TO_SHELF, WALK_TO_CHECKOUT, WAITING, DONE }
 var state := State.WALK_TO_SHELF
 
-func setup(available_shelves: Array[Shelf3D], checkout: CheckoutCounter3D, scan_scene: PackedScene) -> bool:
+func setup(available_shelves: Array[Shelf3D], checkout: CheckoutCounter3D, scan_scene: PackedScene, card_pool: Array[CardData] = [], customer_index: int = 0) -> bool:
 	shelves = available_shelves
 	checkout_point = checkout
 	scan_card_scene = scan_scene
+	_configure_duelist_profile(card_pool, customer_index)
 	return _select_shelf()
+
+func can_initiate_duel() -> bool:
+	return state == State.WAITING and not has_dueled_player and duel_deck.size() >= DUEL_DECK_SIZE
+
+func get_duel_deck() -> Array[CardData]:
+	return duel_deck.duplicate()
+
+func get_duelist_name() -> String:
+	return duelist_name
+
+func get_play_style_name() -> String:
+	return play_style_name
+
+func mark_duel_complete() -> void:
+	has_dueled_player = true
 
 func _physics_process(delta: float) -> void:
 	match state:
@@ -217,3 +241,101 @@ func _hide_credit_card() -> void:
 		return
 	credit_card_area.visible = false
 	credit_card_area.monitoring = false
+
+func _configure_duelist_profile(card_pool: Array[CardData], customer_index: int) -> void:
+	var style_cycle = [
+		{"name": "Aggro Rush", "element": CardData.Element.FIRE, "creatures": 22, "support": 6, "locations": 2, "prefer_low": true},
+		{"name": "Tidal Tempo", "element": CardData.Element.WATER, "creatures": 20, "support": 8, "locations": 2, "prefer_low": false},
+		{"name": "Stone Control", "element": CardData.Element.EARTH, "creatures": 18, "support": 10, "locations": 2, "prefer_low": false},
+		{"name": "Balanced Midrange", "element": CardData.Element.NEUTRAL, "creatures": 20, "support": 8, "locations": 2, "prefer_low": false}
+	]
+
+	var style = style_cycle[customer_index % style_cycle.size()]
+	play_style_name = str(style["name"])
+	preferred_element = style["element"] as CardData.Element
+	duelist_name = "%s #%02d" % [play_style_name, customer_index + 1]
+	has_dueled_player = false
+
+	duel_deck = _build_style_deck(
+		card_pool,
+		int(style["creatures"]),
+		int(style["support"]),
+		int(style["locations"]),
+		bool(style["prefer_low"]),
+		customer_index
+	)
+
+func _build_style_deck(card_pool: Array[CardData], creature_target: int, support_target: int, location_target: int, prefer_low_curve: bool, customer_index: int) -> Array[CardData]:
+	var result: Array[CardData] = []
+	if card_pool.is_empty():
+		return result
+
+	var creatures: Array[CardData] = []
+	var support: Array[CardData] = []
+	var locations: Array[CardData] = []
+
+	for card in card_pool:
+		if card == null or card.card_id.begins_with("product_"):
+			continue
+		match card.card_type:
+			CardData.CardType.CHARACTER:
+				creatures.append(card)
+			CardData.CardType.LOCATION:
+				locations.append(card)
+			_:
+				support.append(card)
+
+	var copy_count := {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(98731 + customer_index * 421)
+
+	result.append_array(_pick_cards_weighted(creatures, creature_target, copy_count, rng, prefer_low_curve, true))
+	result.append_array(_pick_cards_weighted(support, support_target, copy_count, rng, false, true))
+	result.append_array(_pick_cards_weighted(locations, location_target, copy_count, rng, false, true))
+
+	if result.size() < DUEL_DECK_SIZE:
+		result.append_array(_pick_cards_weighted(card_pool, DUEL_DECK_SIZE - result.size(), copy_count, rng, prefer_low_curve, false))
+
+	result.shuffle()
+	if result.size() > DUEL_DECK_SIZE:
+		result.resize(DUEL_DECK_SIZE)
+	return result
+
+func _pick_cards_weighted(source: Array[CardData], amount: int, copy_count: Dictionary, rng: RandomNumberGenerator, prefer_low_curve: bool, prioritize_element: bool) -> Array[CardData]:
+	var picks: Array[CardData] = []
+	if source.is_empty() or amount <= 0:
+		return picks
+
+	var weighted_pool: Array[CardData] = source.duplicate()
+	weighted_pool.sort_custom(func(a, b): return _deck_weight(a, rng, prefer_low_curve, prioritize_element) > _deck_weight(b, rng, prefer_low_curve, prioritize_element))
+
+	for card in weighted_pool:
+		if picks.size() >= amount:
+			break
+		if card == null or card.card_id.begins_with("product_"):
+			continue
+		var current_count = int(copy_count.get(card.card_id, 0))
+		if current_count >= MAX_DECK_COPIES:
+			continue
+		copy_count[card.card_id] = current_count + 1
+		picks.append(card)
+
+	return picks
+
+func _deck_weight(card: CardData, rng: RandomNumberGenerator, prefer_low_curve: bool, prioritize_element: bool) -> float:
+	var weight := 0.0
+	if prioritize_element and preferred_element != CardData.Element.NEUTRAL and card.element == preferred_element:
+		weight += 6.0
+
+	if prefer_low_curve:
+		weight += max(0.0, 5.0 - float(card.energy_cost))
+	else:
+		weight += min(4.0, float(card.energy_cost) * 0.75)
+
+	if card.card_type == CardData.CardType.CHARACTER:
+		weight += 1.5
+	if card.card_type == CardData.CardType.LOCATION and preferred_element != CardData.Element.NEUTRAL and card.element == preferred_element:
+		weight += 2.0
+
+	weight += rng.randf_range(0.0, 1.0)
+	return weight

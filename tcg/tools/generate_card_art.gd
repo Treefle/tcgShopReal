@@ -104,6 +104,8 @@ func build_prompt(card: CardData) -> String:
 			prompt += "magical item, artifact, "
 		CardData.CardType.ENERGY:
 			prompt += "energy orb, power source, "
+		CardData.CardType.LOCATION:
+			prompt += "fantasy landscape, battlefield location, scenic environment, "
 	
 	# Add rarity-based quality
 	match card.rarity:

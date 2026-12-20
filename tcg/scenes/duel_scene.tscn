@@ -1,0 +1,341 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/duel_scene.gd" id="1_duel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.09, 0.13, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.4, 0.58, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_back"]
+bg_color = Color(0.18, 0.24, 0.34, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.82, 0.96, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DuelScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_duel")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TurnLabel" type="Label" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Turn 1"
+
+[node name="PhaseLabel" type="Label" parent="Margin/VBox/TopRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Player turn"
+
+[node name="PlayersRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="BoardRow" type="HBoxContainer" parent="Margin/VBox"]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PlayerDeckPanel" type="Panel" parent="Margin/VBox/BoardRow"]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PlayerDeckStackRoot" type="Control" parent="Margin/VBox/BoardRow/PlayerDeckPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -30.0
+offset_right = 36.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StackBack" type="Panel" parent="Margin/VBox/BoardRow/PlayerDeckPanel/PlayerDeckStackRoot"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 68.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="StackMid" type="Panel" parent="Margin/VBox/BoardRow/PlayerDeckPanel/PlayerDeckStackRoot"]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 64.0
+offset_bottom = 84.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="StackFront" type="Panel" parent="Margin/VBox/BoardRow/PlayerDeckPanel/PlayerDeckStackRoot"]
+layout_mode = 1
+offset_right = 60.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="PlayerDeckVBox" type="VBoxContainer" parent="Margin/VBox/BoardRow/PlayerDeckPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerDeckTitle" type="Label" parent="Margin/VBox/BoardRow/PlayerDeckPanel/PlayerDeckVBox"]
+layout_mode = 2
+text = "Deck"
+horizontal_alignment = 1
+
+[node name="PlayerDeckCount" type="Label" parent="Margin/VBox/BoardRow/PlayerDeckPanel/PlayerDeckVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "30"
+horizontal_alignment = 1
+
+[node name="PlayerHandPanel" type="Panel" parent="Margin/VBox/BoardRow"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PlayerHandMargin" type="MarginContainer" parent="Margin/VBox/BoardRow/PlayerHandPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerHandVBox" type="VBoxContainer" parent="Margin/VBox/BoardRow/PlayerHandPanel/PlayerHandMargin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PlayerHandTitle" type="Label" parent="Margin/VBox/BoardRow/PlayerHandPanel/PlayerHandMargin/PlayerHandVBox"]
+layout_mode = 2
+text = "Your Hand"
+
+[node name="PlayerHandScroll" type="ScrollContainer" parent="Margin/VBox/BoardRow/PlayerHandPanel/PlayerHandMargin/PlayerHandVBox"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="HandPreviewContainer" type="HBoxContainer" parent="Margin/VBox/BoardRow/PlayerHandPanel/PlayerHandMargin/PlayerHandVBox/PlayerHandScroll"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayerDiscardPanel" type="Panel" parent="Margin/VBox/BoardRow"]
+custom_minimum_size = Vector2(170, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PlayerDiscardStackRoot" type="Control" parent="Margin/VBox/BoardRow/PlayerDiscardPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -30.0
+offset_right = 36.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StackBack" type="Panel" parent="Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardStackRoot"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 68.0
+offset_bottom = 88.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="StackMid" type="Panel" parent="Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardStackRoot"]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 64.0
+offset_bottom = 84.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="StackFront" type="Panel" parent="Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardStackRoot"]
+layout_mode = 1
+offset_right = 60.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card_back")
+
+[node name="PlayerDiscardVBox" type="VBoxContainer" parent="Margin/VBox/BoardRow/PlayerDiscardPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerDiscardTitle" type="Label" parent="Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardVBox"]
+layout_mode = 2
+text = "Discard"
+horizontal_alignment = 1
+
+[node name="PlayerDiscardCount" type="Label" parent="Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+
+[node name="PlayerPanel" type="Panel" parent="Margin/VBox/PlayersRow"]
+custom_minimum_size = Vector2(420, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="PlayerSummary" type="Label" parent="Margin/VBox/PlayersRow/PlayerPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player"
+autowrap_mode = 3
+
+[node name="OpponentPanel" type="Panel" parent="Margin/VBox/PlayersRow"]
+custom_minimum_size = Vector2(420, 210)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="OpponentSummary" type="Label" parent="Margin/VBox/PlayersRow/OpponentPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Opponent"
+autowrap_mode = 3
+
+[node name="ActionsRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HandSelector" type="OptionButton" parent="Margin/VBox/ActionsRow"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AttackerSelector" type="OptionButton" parent="Margin/VBox/ActionsRow"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TargetSelector" type="OptionButton" parent="Margin/VBox/ActionsRow"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayInkButton" type="Button" parent="Margin/VBox/ActionsRow"]
+layout_mode = 2
+text = "Play Ink"
+
+[node name="PlayCardButton" type="Button" parent="Margin/VBox/ActionsRow"]
+layout_mode = 2
+text = "Play Card"
+
+[node name="AttackButton" type="Button" parent="Margin/VBox/ActionsRow"]
+layout_mode = 2
+text = "Attack"
+
+[node name="EndTurnButton" type="Button" parent="Margin/VBox/ActionsRow"]
+layout_mode = 2
+text = "End Turn"
+
+[node name="NewDuelButton" type="Button" parent="Margin/VBox/ActionsRow"]
+layout_mode = 2
+text = "New Duel"
+
+[node name="LogPanel" type="Panel" parent="Margin/VBox"]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="LogText" type="RichTextLabel" parent="Margin/VBox/LogPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = false
+scroll_following = true

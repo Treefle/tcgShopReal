@@ -79,6 +79,8 @@ func generate_description(prompt: String, card_type: int) -> String:
 			return _generate_item_description(prompt)
 		3:  # Energy
 			return _generate_energy_description(prompt)
+		4:  # Location
+			return _generate_location_description(prompt)
 	return ""
 
 func _generate_character_description(prompt: String) -> String:
@@ -142,6 +144,10 @@ func _generate_item_description(prompt: String) -> String:
 
 func _generate_energy_description(prompt: String) -> String:
 	return ENERGY_DESCRIPTIONS.pick_random()
+
+func _generate_location_description(prompt: String) -> String:
+	var element = ["fire", "water", "earth"].pick_random()
+	return "Location — Your %s characters gain +1 power while this location is active." % element
 
 func _extract_name_from_prompt(prompt: String) -> String:
 	# Try to extract card name from prompt
