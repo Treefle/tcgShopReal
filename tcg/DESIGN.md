@@ -169,3 +169,8 @@ Each card has three states. The same card face is used in all three.
 | Secret Rare | Rainbow foil | White |
 
 Colors are placeholders until the frame art is made.
+
+## 15. Card finish (mockup)
+
+- **Bottom border:** thinned to 2 px. Side and top borders stay at 5 px.
+- **Drop shadow:** cheap offset shadow under the card (0 4 px blur 6 px, 35% black) for depth. In Godot this will be a simple blob or offset quad, not a real-time shadow.
