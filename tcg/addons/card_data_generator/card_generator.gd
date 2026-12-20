@@ -3,35 +3,39 @@ extends RefCounted
 
 ## Local card data generator using templates
 
+## Ability templates use the allowed trigger and effect list (DESIGN.md §21).
 const CHARACTER_ABILITIES = [
-	"Sing: Deal {0} damage to an opponent's character.",
-	"Sing: Draw a card. You may discard a card.",
-	"Sing: Give a character +{0}/+0 until the end of the turn.",
-	"Sing: Create a 1/1 character token.",
-	"Sing: Prevent the next {0} damage that would be dealt to you.",
-	"Sing: Your characters can't be challenged this turn.",
-	"Sing: Look at the top 3 cards of your deck. Put one into your hand.",
-	"Sing: Choose a character. Exile it.",
-	"Sing: Return a character from your graveyard to your hand.",
+	"On play: Deal {0} damage to opponent's hero.",
+	"On play: Draw a card.",
+	"On play: Give a character +{0}/+0 until end of turn.",
+	"On play: Create a 1/1 token.",
+	"On play: Gain {0} life.",
+	"On play: Return a card from your discard pile to your hand.",
+	"On play: Reduce the cost of your next spell by 1.",
+	"On attack: Deal {0} damage to target character.",
+	"On attack: Paralyze target character.",
+	"At end of turn: Draw a card if you control a character.",
+	"Whenever an opponent's character enters: Deal {0} damage to that character.",
+	"Whenever an opponent plays a spell: Deal {0} damage to opponent's hero.",
+	"Put a counter on this card.",
 ]
 
 const SPELL_ABILITIES = [
 	"Deal {0} damage to target character.",
 	"Draw {0} cards.",
-	"Target opponent sacrifices a character.",
-	"Destroy all characters with {0} or less power.",
-	"Target character gets -{0}/-{0} until the end of the turn.",
+	"Gain {0} life.",
+	"Give a character +{0}/+{0} until end of turn.",
 	"Create {0} 1/1 tokens.",
-	"Exile target card from a graveyard.",
-	"Return target card from your graveyard to your hand.",
+	"Return a card from your discard pile to your hand.",
+	"Paralyze target character.",
 ]
 
 const ITEM_ABILITIES = [
-	"Equip: Equipped character has +{0}/+0.",
-	"Equip: Equipped character has +0/+{0}.",
-	"Equip: When equipped character deals damage, draw a card.",
-	"Equip: Whenever equipped character is challenged, gain {0} life.",
-	"Equip: Equipped character has ward {0}.",
+	"Ward.",
+	"Taunt.",
+	"Fortify.",
+	"Lifelink.",
+	"Put a counter on this card.",
 ]
 
 const ENERGY_DESCRIPTIONS = [

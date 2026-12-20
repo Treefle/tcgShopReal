@@ -242,6 +242,7 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 - Return a card from your discard pile to your hand.
 - Reduce the cost of your next spell by 1.
 - Give a character Ward, or give your other characters Ward.
+- **Paralyze target character:** the target can't attack during its controller's next turn.
 - Put a counter on this card. Counters are tracked as data on the card instance, not as physical tokens. Each counter adds +1/+1.
 
 ## 22. Description rewrite (done)
@@ -262,3 +263,10 @@ Every special effect is written as **Trigger: Effect.** A card with no trigger h
 
 - Fortify cap: +10 DEF (experimental).
 - Counters: kept as a data-driven mechanic. Each counter is +1/+1 on the card instance.
+
+## 24. Decisions (from questions)
+
+- **Paralyze:** added as an allowed effect. The target can't attack during its controller's next turn. The one card with paralyze keeps it.
+- **Resources:** same as energy. Spent from the energy pool.
+- **Counters:** no cap per card. Data-driven, +1/+1 each.
+- **Card generator:** `addons/card_data_generator/card_generator.gd` ability templates now use the allowed trigger and effect list. Not run or tested in Godot here.
