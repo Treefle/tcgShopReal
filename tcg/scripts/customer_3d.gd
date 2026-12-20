@@ -5,6 +5,15 @@ signal checkout_complete(total_price: int)
 
 
 @export var move_speed := 2.4
+
+## Counter footprint matches checkout_counter_3d (2.6 x 0.8 m body).
+const COUNTER_HALF_X := 1.3
+const COUNTER_HALF_Z := 0.4
+const CLEARANCE := 0.45
+const WAYPOINT_REACH := 0.35
+const ARRIVE_DISTANCE := 0.3
+var _route: Array[Vector3] = []
+var _route_target := Vector3.INF
 @export var max_items := 3
 @export var scan_card_scene: PackedScene
 
@@ -106,12 +115,24 @@ func _physics_process(delta: float) -> void:
 			_play_anim("idle")
 
 func _move_towards(target: Vector3, delta: float) -> void:
-	var direction = target - global_position
-	direction.y = 0
-	if direction.length() < 2.0:
-		_on_reached_target()
+	if target != _route_target:
+		_route_target = target
+		_route = _build_route(target)
+	# Drop waypoints we've reached; the last point is the real target.
+	while _route.size() > 1 and _flat_distance(global_position, _route[0]) < WAYPOINT_REACH:
+		_route.pop_front()
+	var goal: Vector3 = _route[0]
+	var is_final := _route.size() == 1
+	var reach := ARRIVE_DISTANCE if is_final else WAYPOINT_REACH
+	if _flat_distance(global_position, goal) < reach:
+		if is_final:
+			_on_reached_target()
+		else:
+			_route.pop_front()
 		return
 
+	var direction := goal - global_position
+	direction.y = 0
 	direction = direction.normalized()
 	_play_anim("walk")
 	look_at(global_position + direction, Vector3.UP)
@@ -120,6 +141,54 @@ func _move_towards(target: Vector3, delta: float) -> void:
 	velocity.x = direction.x * move_speed
 	velocity.z = direction.z * move_speed
 	move_and_slide()
+
+## Route to target, going around the checkout counter if the straight line would cross it.
+func _build_route(target: Vector3) -> Array[Vector3]:
+	var route: Array[Vector3] = []
+	if checkout_point == null or not _segment_blocked(global_position, target):
+		route.append(target)
+		return route
+	var best: Vector3 = Vector3.ZERO
+	var best_cost := INF
+	for corner in _counter_corners():
+		if _segment_blocked(global_position, corner) or _segment_blocked(corner, target):
+			continue
+		var cost := _flat_distance(global_position, corner) + _flat_distance(corner, target)
+		if cost < best_cost:
+			best_cost = cost
+			best = corner
+	if best_cost < INF:
+		route.append(best)
+	route.append(target)
+	return route
+
+## Counter footprint corners in world space, padded so the customer clears the edges.
+func _counter_corners() -> Array[Vector3]:
+	var xf := checkout_point.global_transform
+	var hx := COUNTER_HALF_X + CLEARANCE
+	var hz := COUNTER_HALF_Z + CLEARANCE
+	var out: Array[Vector3] = []
+	for sx in [-1.0, 1.0]:
+		for sz in [-1.0, 1.0]:
+			out.append(xf * Vector3(sx * hx, 0.0, sz * hz))
+	return out
+
+func _segment_blocked(from: Vector3, to: Vector3) -> bool:
+	if checkout_point == null:
+		return false
+	var inv := checkout_point.global_transform.affine_inverse()
+	var a := inv * from
+	var b := inv * to
+	var hx := COUNTER_HALF_X + CLEARANCE
+	var hz := COUNTER_HALF_Z + CLEARANCE
+	for i in range(1, 21):
+		var p := a.lerp(b, float(i) / 21.0)
+		if absf(p.x) < hx and absf(p.z) < hz:
+			return true
+	return false
+
+func _flat_distance(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
 
 func _get_shelf_target() -> Vector3:
 	if target_shelf:
