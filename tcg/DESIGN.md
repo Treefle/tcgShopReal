@@ -376,3 +376,11 @@ Open: none for this section.
 - **Blender pass:** the GLBs now come from Blender 5.0 (`tools/customer_models/build_customers.py`): one joined, bevelled mesh per customer, about 2.3k–3k faces, per-part materials.
 - **Not done:** still primitive-built, not sculpted or retopologised. No rig or animation yet. Not wired into `customer_3d.tscn`, which still uses a capsule.
 - **Goofy pass:** longer necks (`NECK_EXTRA` +0.16 m), bigger heads (r 0.145), bigger hands (r 0.075), and bigger shoes. Head-level parts move up with the neck.
+
+## 35. Rigged customers (first pass)
+
+- **Rig:** 13 bones per customer (root, hips, spine, neck, head, thighs and shins, arms and hands). Automatic skin weights on the joined mesh.
+- **Animations:** idle, walk, browse, haggle. Each GLB has all four, plus one skin.
+- **Files:** `resources/customers/*.glb`, built by `tools/customer_models/rig_customers.py`.
+- **Known issue:** automatic weights pull the torso when the arm raises. Needs manual weight painting.
+- **Not from Mixamo:** Mixamo needs an Adobe login, which isn't available here, so the rig and animations are built in Blender.
