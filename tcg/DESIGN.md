@@ -35,7 +35,7 @@ Central design reference for the Godot TCG shop sim. Build from this document. U
 Condition is stored **on the card instance**, not on the card definition. Two copies of the same card can have different conditions.
 
 ### 3.1 Sticker
-- Every card in a sleeve has a **sticker on the top edge of the sleeve**.
+- Every card in a sleeve has a **sticker centered on the top edge of the sleeve**.
 - The sticker is a writable spot. The player writes the condition on it (for example NM, LP, MP, HP, or DMG).
 - An unwritten sticker is blank. A blank card is treated as unassessed.
 - Condition scale: **NM / LP / MP / HP / DMG** (near mint, lightly played, moderately played, heavily played, damaged).
@@ -119,4 +119,4 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 
 ## 11. Open questions
 
-- Exact sticker placement on the sleeve top (left, center, or right third)?
+
