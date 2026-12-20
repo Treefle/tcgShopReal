@@ -286,8 +286,10 @@ Decided so far:
 - **Grading:** send out, return a CGA slab after a set number of in-game days.
 - **End-of-day review:** sales, margins, and dispute outcomes.
 
-To clarify:
-- "The customer was right": what does the prompt mean when the player's own rating stands? (See the next question.)
-- Cash vs. trade-up: when is each option offered?
-- Box wholesale cost and pack value.
-- Grading turnaround in days.
+Resolved:
+- **"The customer was right":** shown as feedback only. No score change, no sale penalty.
+- **Cash vs. trade-up:** the customer chooses.
+- **Box wholesale cost:** set in the balance pass, not now.
+- **Grading turnaround:** 1 in-game day.
+
+Open: none for this section.
