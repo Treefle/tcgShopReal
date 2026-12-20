@@ -56,6 +56,16 @@ func pop_next_openable_product() -> CardData:
 			return card
 	return null
 
+## Pops the first booster pack or box matching set_name ("" matches any set).
+func pop_product_for_set(set_name: String) -> CardData:
+	for i in range(cards.size()):
+		var card = cards[i]
+		var is_product := is_booster_pack(card) or is_booster_box(card)
+		if is_product and (set_name == "" or card.set_name == set_name):
+			cards.remove_at(i)
+			return card
+	return null
+
 func add_card(card: CardData) -> bool:
 	if card == null:
 		return false

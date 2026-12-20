@@ -304,3 +304,12 @@ Open: none for this section.
   - Multipliers are placeholders for the balance pass.
 - **Not wired yet:** checkout still uses the static `CardData.price` in `customer_3d.gd`. Per-card condition score and grade need instance data first. Negotiation and dispute UI, the "the customer was right" text, and the end-of-day review are also not built.
 - **Not verified:** Godot isn't available here, so the file hasn't been loaded.
+
+## 27. Carrying and shelf motion (built, not verified)
+
+- **Carry:** Q takes up to 12 products from inventory, one set at a time. R drops them back. The carried set is in `scripts/carry_stack.gd`.
+- **HUD:** top-right corner panel shows the set name and count (`scripts/carry_hud.gd`).
+- **Carry model:** one product model in the bottom-right of the first-person camera. Box if carrying boxes, pack otherwise.
+- **Loading:** left-click fill places carried products on the aimed shelf, staggered by 0.07 s per slot. With nothing carried, the old inventory fill runs, now staggered too.
+- **Unloading:** right-click collect removes shelf stock in a staggered shrink-out and banks it to inventory.
+- **Not verified:** Godot isn't available here. The model scale (0.5) and carry offset are guesses to tune in the editor.

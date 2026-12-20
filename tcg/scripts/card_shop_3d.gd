@@ -93,6 +93,7 @@ func _ready() -> void:
 	_collect_checkouts()
 	cash_balance = starting_cash
 	booster_pack_system = BoosterPack.new()
+	_setup_carry()
 	add_child(booster_pack_system)
 	booster_pack_system.load_cards_from_directory(inventory.cards_path)
 	_setup_celebration_ui()
@@ -113,6 +114,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("stats_screen"):
 		_toggle_stats_screen()
+
+	if event.is_action_pressed("carry_take"):
+		_try_take_products()
+	if event.is_action_pressed("carry_drop"):
+		_drop_carry()
 
 	# Handle interact action for checking out customers
 	if event.is_action_pressed("interact"):
@@ -337,7 +343,69 @@ func _try_fill_shelf() -> void:
 	var shelf = player.get_aimed_shelf()
 	if shelf == null:
 		return
+	if not carry.is_empty():
+		shelf.fill_from_carry(carry, card_scene, player.get_card_spawn_transform(), self)
+		return
 	shelf.fill_from_inventory(inventory, card_scene, player.get_card_spawn_transform(), self)
+
+## Carry: setup, HUD and model, take/drop products.
+var carry := CarryStack.new()
+var carry_hud: CarryHUD = null
+var carry_model_root: Node3D = null
+
+func _setup_carry() -> void:
+	carry_hud = CarryHUD.new()
+	add_child(carry_hud)
+	carry_model_root = Node3D.new()
+	carry_model_root.position = Vector3(0.30, -0.26, -0.55)
+	carry_model_root.rotation_degrees = Vector3(-8.0, -16.0, 6.0)
+	player.camera.add_child(carry_model_root)
+	carry.changed.connect(_refresh_carry)
+	_refresh_carry()
+
+func _refresh_carry() -> void:
+	if carry_hud:
+		carry_hud.show_stack(carry.set_name_text(), carry.count(), CarryStack.MAX_CARRY)
+	if carry_model_root:
+		for child in carry_model_root.get_children():
+			child.queue_free()
+		if not carry.is_empty():
+			var model := _make_carry_model(carry.items[0])
+			if model:
+				model.scale = Vector3.ONE * 0.5
+				carry_model_root.add_child(model)
+
+func _make_carry_model(card: CardData) -> Node3D:
+	if card.card_id == Inventory3D.PRODUCT_BOOSTER_BOX_ID:
+		var box := preload("res://scenes/booster_box_3d.tscn").instantiate() as BoosterBox3D
+		if box:
+			box.set_card_data(card)
+		return box
+	var pack := preload("res://scenes/booster_pack_3d.tscn").instantiate() as BoosterPack3D
+	if pack:
+		pack.set_card_data(card)
+	return pack
+
+## Takes products from inventory into the carry, up to MAX_CARRY, one set at a time.
+func _try_take_products() -> void:
+	if not inventory:
+		return
+	var taken := 0
+	while not carry.is_full():
+		var product := inventory.pop_product_for_set(carry.set_name_text())
+		if product == null:
+			break
+		carry.take(product)
+		taken += 1
+	if taken == 0:
+		_show_toast("No products to carry")
+
+## Returns everything in the carry to inventory.
+func _drop_carry() -> void:
+	if not inventory:
+		return
+	while not carry.is_empty():
+		inventory.add_card(carry.pop())
 
 func _try_pickup_shelf() -> void:
 	if not player or not inventory:

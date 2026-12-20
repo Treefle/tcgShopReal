@@ -146,6 +146,8 @@ func _ensure_input_map() -> void:
 	_add_action("build_shelf", [KEY_1])
 	_add_action("build_checkout", [KEY_2])
 	_add_action("build_self_checkout", [KEY_3])
+	_add_action("carry_take", [KEY_Q])
+	_add_action("carry_drop", [KEY_R])
 	_add_mouse_action("place_all", MOUSE_BUTTON_LEFT)
 	_add_mouse_action("pickup_all", MOUSE_BUTTON_RIGHT)
 

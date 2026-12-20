@@ -52,7 +52,7 @@ func get_card_center_position() -> Vector3:
 		return card_anchor.global_position
 	return global_position
 
-func place_card(card: Node3D) -> void:
+func place_card(card: Node3D, delay: float = 0.0) -> void:
 	if occupied or card == null:
 		return
 
@@ -63,9 +63,33 @@ func place_card(card: Node3D) -> void:
 	_update_ghost_visibility()
 
 	var tween = create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
 	tween.tween_property(card, "global_position", card_anchor.global_position, move_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(card, "global_rotation", card_anchor.global_rotation, move_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_callback(Callable(self, "_finalize_card").bind(card))
+
+## Frees the slot now and shrinks the card away after a stagger delay.
+## Returns the card data immediately so the caller can bank it.
+func take_card_animated(delay: float = 0.0) -> CardData:
+	if not occupied or not is_instance_valid(placed_card):
+		return null
+	var card_data: CardData = null
+	if placed_card.has_method("get_card_data"):
+		card_data = placed_card.get_card_data()
+	var leaving := placed_card
+	placed_card = null
+	occupied = false
+	current_hover_amount = 0.0
+	card_base_position = Vector3.ZERO
+	card_base_rotation = Vector3.ZERO
+	_update_ghost_visibility()
+	var tween = create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
+	tween.tween_property(leaving, "scale", Vector3.ZERO, move_duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tween.tween_callback(leaving.queue_free)
+	return card_data
 
 func _finalize_card(card: Node3D) -> void:
 	if not is_instance_valid(card):

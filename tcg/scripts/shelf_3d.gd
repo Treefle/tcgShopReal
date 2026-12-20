@@ -2,6 +2,8 @@ extends Node3D
 class_name Shelf3D
 
 var slots: Array[ShelfSlot3D] = []
+
+const STAGGER_DELAY := 0.07
 var hovered := false
 
 @onready var summary_label: Label3D = $SummaryLabel
@@ -63,6 +65,7 @@ func fill_from_inventory(inventory: Inventory3D, card_scene: PackedScene, spawn_
 	var booster_box_scene = preload("res://scenes/booster_box_3d.tscn")
 	var booster_pack_scene = preload("res://scenes/booster_pack_3d.tscn")
 
+	var step := 0
 	for slot in _get_ordered_slots():
 		if slot.is_occupied():
 			continue
@@ -90,17 +93,58 @@ func fill_from_inventory(inventory: Inventory3D, card_scene: PackedScene, spawn_
 		if item_instance:
 			parent.add_child(item_instance)
 			item_instance.global_transform = spawn_transform
-			slot.place_card(item_instance)
+			slot.place_card(item_instance, float(step) * STAGGER_DELAY)
+			step += 1
 
+## Carried products go onto the shelf, one per empty slot, staggered.
+func fill_from_carry(carry: CarryStack, card_scene: PackedScene, spawn_transform: Transform3D, parent: Node) -> void:
+	if carry == null or card_scene == null or parent == null:
+		return
+	var step := 0
+	for slot in _get_ordered_slots():
+		if carry.is_empty():
+			break
+		if slot.is_occupied():
+			continue
+		var card_data := carry.pop()
+		var item_instance := _make_item(card_data, card_scene)
+		if item_instance == null:
+			continue
+		parent.add_child(item_instance)
+		item_instance.global_transform = spawn_transform
+		slot.place_card(item_instance, float(step) * STAGGER_DELAY)
+		step += 1
+
+func _make_item(card_data: CardData, card_scene: PackedScene) -> Node3D:
+	if card_data.card_id == Inventory3D.PRODUCT_BOOSTER_BOX_ID:
+		var box := preload("res://scenes/booster_box_3d.tscn").instantiate() as BoosterBox3D
+		if box:
+			box.set_card_data(card_data)
+		return box
+	if card_data.card_id == Inventory3D.PRODUCT_BOOSTER_PACK_ID:
+		var pack := preload("res://scenes/booster_pack_3d.tscn").instantiate() as BoosterPack3D
+		if pack:
+			pack.set_card_data(card_data)
+		return pack
+	var card := card_scene.instantiate() as Card3D
+	if card:
+		card.set_card_data(card_data)
+	return card
+
+## Unloads shelf stock into inventory, one slot at a time, staggered.
 func collect_all(inventory: Inventory3D) -> void:
 	if inventory == null:
 		return
+	var step := 0
 	for slot in _get_ordered_slots():
+		if not slot.is_occupied():
+			continue
 		if not inventory.can_add():
 			return
-		var card_data = slot.take_card()
+		var card_data := slot.take_card_animated(float(step) * STAGGER_DELAY)
 		if card_data:
 			inventory.add_card(card_data)
+			step += 1
 
 func _get_ordered_slots() -> Array[ShelfSlot3D]:
 	var ordered: Array[ShelfSlot3D] = slots.duplicate()
