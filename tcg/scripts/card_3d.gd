@@ -19,7 +19,12 @@ const CARD_UI_SCALE := 4.0
 var card_ui: Card = null
 var card_base_scale := Vector3.ONE
 
+## World scale of a card object. 1.0 is the real 63 x 89 mm card. Lowered so the card
+## reads smaller than real size in the shop; tune this one value.
+const CARD_WORLD_SCALE := 0.7
+
 func _ready() -> void:
+	scale = Vector3.ONE * CARD_WORLD_SCALE
 	_ensure_card_ui()
 	_update_material()
 	_setup_body()
