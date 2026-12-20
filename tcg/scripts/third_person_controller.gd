@@ -141,7 +141,7 @@ func _ensure_input_map() -> void:
 	_add_action("interact", [KEY_E])
 	_add_action("duel_customer", [KEY_G])
 	_add_action("open_product", [KEY_F])
-	_add_action("stats_screen", [KEY_S])
+	_add_action("stats_screen", [KEY_TAB])
 	_add_action("build_mode", [KEY_B])
 	_add_action("build_shelf", [KEY_1])
 	_add_action("build_checkout", [KEY_2])
