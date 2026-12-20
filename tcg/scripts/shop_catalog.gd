@@ -33,8 +33,11 @@ const ENTRIES := {
 }
 
 
+## Returns a copy of the entry with its id filled in.
 static func entry(id: String) -> Dictionary:
-	return ENTRIES[id]
+	var e: Dictionary = ENTRIES[id].duplicate()
+	e["id"] = id
+	return e
 
 
 ## Half the purchase price comes back when a piece is sold.
