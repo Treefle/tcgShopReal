@@ -1,0 +1,121 @@
+# Design Document
+
+Central design reference for the Godot TCG shop sim. Build from this document. Update it when decisions change.
+
+## 1. Current state (as of this document)
+
+- Shop, shelves, booster packs, store clock, and daily report exist (see `STORE_SYSTEM.md`).
+- **No dueling code exists.** Dueling is a placeholder for now.
+- Card is a flat quad (0.064 × 0.089 m, already real-size) textured from a SubViewport render of a 2D card UI. Hover scales the whole card up. This is being replaced.
+- `CardData` has: name, id, description, type, rarity, HP/ATK/DEF/energy cost, art, colors, price, set name/number, foil. No condition or grade fields yet.
+- Shelves are built from boxes plus `ShelfSlot3D` areas. No stands yet.
+- Shelves cost 50 to buy and sell for 25.
+- No grails, bulk, graded, or slab systems yet.
+
+## 2. Card
+
+### 2.1 Physical spec
+- Size: 63 × 89 mm (standard TCG size).
+- Depth: **3 mm** (a card in a sleeve, stacked slightly thick).
+- Mesh: a thin box, not a quad, so edges and depth read correctly.
+
+### 2.2 Card face
+- Layout: art and text balanced on the face.
+- Rarity is shown on the card.
+- Stats (HP / ATK / DEF / energy cost) and the card text stay on the face.
+- **Price, condition, and grade do not appear on the card face.** Condition is written on the sleeve sticker (see §3). Price and grade appear on the slab or listing.
+- Placeholder art: use the existing `resources/card_art/*.png` where a card has one. Use a generic placeholder otherwise.
+
+### 2.3 Card redesign
+- This is a whole redesign of the card layout and fields, not a patch.
+- Card data keeps the existing stats as fields and redesigns the layout around them.
+
+## 3. Condition (sticker on sleeve)
+
+Condition is stored **on the card instance**, not on the card definition. Two copies of the same card can have different conditions.
+
+### 3.1 Sticker
+- Every card in a sleeve has a **sticker on the top edge of the sleeve**.
+- The sticker is a writable spot. The player writes the condition on it (for example NM, LP, MP, HP, or DMG).
+- An unwritten sticker is blank. A blank card is treated as unassessed.
+- The written condition is **player-managed**. The player decides and writes it. This is the condition minigame and is built after the store (see §9).
+
+### 3.2 Data
+- Each card instance stores:
+  - `condition_written` (string or enum; blank until written)
+  - `condition_true` (hidden; the real condition used for pricing and disputes)
+- Pricing and customer reactions use the true condition. The written sticker may differ, and that gap is the minigame.
+
+### 3.3 Open
+- Do customers see the sticker text? Default: yes, the sticker is visible on the card in the store. Confirm.
+
+## 4. Storage rules (ungraded, by price)
+
+| Card value | Storage |
+|---|---|
+| Under $1 | No sleeve |
+| $1 and above | Penny sleeve |
+| Over $100 | Top loader |
+
+Penny sleeves carry the condition sticker (§3). Top loaders also carry a sticker on the top edge.
+
+## 5. Shelves and stands
+
+- Each card slot has a **small stand baked into the shelf mesh**, about 12° back.
+- Stands hold a card upright at real size.
+- Slot positions are **fixed**. Cards snap to preset slots.
+
+## 6. Inspect mode
+
+- Clicking a card on the shelf lifts it to about **0.5 m** in front of the camera so text is readable.
+- Click again to return it.
+- Hover shows a small preview. Click opens the full inspect view.
+
+## 7. Store layout
+
+Reference: a **local card shop**. Small and busy: display cases, bins, a counter, a wall.
+
+### 7.1 Sections
+- **Grails:** the top graded cards. Most grails are graded. Grails sit in a locked glass case.
+- **Bulk:** ungraded cards in bins, sorted by price tier (§4).
+- **Graded wall:** slabs.
+- **Mid tier ($50–$500):** at least **33% of mid-tier cards are graded**.
+
+### 7.2 Fixtures
+- Glass case (grails).
+- Bins (bulk).
+- Wall (graded).
+- Shelves (general stock, §5).
+
+## 8. Graded slabs
+
+- Company: **CGA** (fake name). Do not use lookalikes of real grading companies.
+- Shared **slab prefab**. Each slab varies only the label, grade, and cert number.
+- Grade scale: **1–10 with half points**.
+- Slab shows: card name, set, grade, cert number, and CGA label.
+
+## 9. Duel (placeholder)
+
+- Style: Hearthstone-style board (hero life, hand, mana, minions).
+- Camera: angled table view.
+- Opponent: AI.
+- Decks: built from the player's shop collection.
+- Card rules keep HP / ATK / DEF / energy cost as fields.
+- Not built yet. Design only.
+
+## 10. Build order
+
+1. **This doc** (done).
+2. **Card panel:** two 2D mockup designs for the click/hover panel. Pick one.
+3. **Card redesign and 3 mm mesh.**
+4. **Shelf stands and fixed slots.**
+5. **Inspect mode** (lift to 0.5 m).
+6. **Store layout:** sections, bins, glass case, graded wall, CGA slab prefab.
+7. **Condition minigame** (sticker writing, true vs. written condition).
+8. **Duel.** Last.
+
+## 11. Open questions
+
+- Do customers see the written sticker text? (Default: yes.)
+- Exact sticker placement on the sleeve top (left, center, or right third)?
+- Condition vocabulary: NM / LP / MP / HP / DMG, or something else?
