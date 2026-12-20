@@ -120,3 +120,17 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 ## 11. Open questions
 
 
+
+## 12. Card panel: chosen direction (hybrid of A and B)
+
+Based on mockup A (split panel), with elements from B.
+
+- **Layout:** split, close to 50/50. Card image on the left, info on the right.
+- **Stats:** shown as pills (HP / ATK / DEF). Stats can be hidden or collapsed.
+- **Description:** always shown. Never removed.
+- **Title:** the gold title font lives in the panel. On the card itself the title is **hidden in inspect mode**.
+- **Title plate (3D):** the card's top title is an opaque 3D plate. On hover it rises and grows to barely overlap the top edge of the card.
+- **Rarity:** one fixed gem symbol. Same shape, size, and color on every card.
+- **Set number:** small font, bottom-right corner (for example `001 · 117/210`).
+- **Price, condition, grade:** on the info side, not the card face.
+- **Sticker:** condition sticker on the sleeve, centered on the top edge (§3).
