@@ -15,6 +15,9 @@ const CASE_WIDTH := 2.6
 const CASE_DEPTH := 0.8
 const BASE_HEIGHT := 0.5
 const CASE_TOP := 0.95
+## Real trading card size: 63 x 89 mm.
+const CARD_WIDTH := 0.063
+const CARD_HEIGHT := 0.089
 
 ## Grail stands inside the glass case. Each holds one graded card, or null.
 var slot_cards: Array = [null, null, null]
@@ -59,8 +62,8 @@ func _build_showcase() -> void:
 		add_child(pivot)
 		_slot_pivots.append(pivot)
 		# Plinth and a dark back brace so the card stands upright.
-		_box(Vector3(0.24, 0.04, 0.24), Vector3(0.0, 0.02, 0.0), trim, pivot)
-		_box(Vector3(0.22, 0.3, 0.02), Vector3(0.0, 0.19, -0.1), _solid_mat(BASE_COLOR), pivot)
+		_box(Vector3(0.09, 0.04, 0.09), Vector3(0.0, 0.02, 0.0), trim, pivot)
+		_box(Vector3(0.07, CARD_HEIGHT + 0.02, 0.01), Vector3(0.0, 0.04 + CARD_HEIGHT * 0.5, -0.02), _solid_mat(BASE_COLOR), pivot)
 
 func _box(size: Vector3, pos: Vector3, mat: Material, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -117,7 +120,7 @@ func interact_at(world_point: Vector3, inventory_ref: Inventory3D) -> String:
 func _show_slot_card(index: int, card: CardData) -> void:
 	_clear_slot_visual(index)
 	var quad := QuadMesh.new()
-	quad.size = Vector2(0.2, 0.28)
+	quad.size = Vector2(CARD_WIDTH, CARD_HEIGHT)
 	var mat := StandardMaterial3D.new()
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	if card.card_art:
@@ -127,7 +130,7 @@ func _show_slot_card(index: int, card: CardData) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = mat
-	mi.position = Vector3(0.0, 0.18, 0.0)
+	mi.position = Vector3(0.0, 0.04 + CARD_HEIGHT * 0.5, 0.0)
 	_slot_pivots[index].add_child(mi)
 	_slot_visuals[index] = mi
 
