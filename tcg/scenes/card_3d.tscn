@@ -5,12 +5,18 @@
 [sub_resource type="PlaneMesh" id="PlaneMesh_card"]
 size = Vector2(0.064, 0.089)
 
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(0.063, 0.089, 0.003)
+
 [node name="Card3D" type="Node3D" unique_id=1922512568]
 script = ExtResource("1_card_script")
 
 [node name="CardMesh" type="MeshInstance3D" parent="." unique_id=907587577]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0, 0)
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, 0, 0.0016)
 mesh = SubResource("PlaneMesh_card")
+
+[node name="CardBody" type="MeshInstance3D" parent="." unique_id=907587578]
+mesh = SubResource("BoxMesh_body")
 
 [node name="PriceLabel" type="Label3D" parent="." unique_id=2087132008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)

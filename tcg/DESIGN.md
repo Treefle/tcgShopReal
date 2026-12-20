@@ -179,3 +179,9 @@ Colors are placeholders until the frame art is made.
 - **Art:** inset slightly inside the rarity frame (about 3 px smaller per side at mockup scale), so the frame rim is a little wider. Drop shadow to the bottom and right (3 px offset, 4 px blur, 45% black).
 
 - **Gem outlines:** every rarity symbol has a stroke. The Holo Rare star is an SVG shape with a stroke, not a CSS clip-path, so the outline renders.
+
+## 16. Build status (Godot)
+
+- **Built:** 3 mm card body. `scenes/card_3d.tscn` has a `CardBody` box (63 × 89 × 3 mm, cream stock) behind the printed face. The face plane sits 1.6 mm in front, so the edges read as card stock. `scripts/card_3d.gd` applies the body material in `_setup_body()`.
+- **Not built yet:** the 2D card face redesign (title plate, stat pills, rarity frame, gem, set number), hover lift, and inspect mode. The face is still the old layout in `scenes/card.tscn`.
+- **Not verified:** Godot is not installed in the build environment, so the scenes haven't been opened or run. Open the project in Godot 4.6 to check the body and face alignment.

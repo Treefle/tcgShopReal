@@ -10,6 +10,7 @@ class_name Card3D
 @onready var card_mesh: MeshInstance3D = $CardMesh
 @onready var price_label: Label3D = $PriceLabel
 @onready var card_viewport: SubViewport = $CardViewport
+@onready var card_body: MeshInstance3D = $CardBody
 
 const CARD_UI_SCENE := preload("res://scenes/card.tscn")
 const CARD_UI_BASE_SIZE := Vector2(200, 320)
@@ -21,6 +22,7 @@ var card_base_scale := Vector3.ONE
 func _ready() -> void:
 	_ensure_card_ui()
 	_update_material()
+	_setup_body()
 	card_base_scale = scale
 
 func _process(_delta: float) -> void:
@@ -28,6 +30,14 @@ func _process(_delta: float) -> void:
 	if price_label and scale.length() > 0:
 		var inverse_scale = card_base_scale / scale
 		price_label.scale = inverse_scale
+
+## Card body: 3 mm stock behind the printed face. Edges read as card stock.
+func _setup_body() -> void:
+	if card_body:
+		var body_mat := StandardMaterial3D.new()
+		body_mat.albedo_color = Color(0.93, 0.89, 0.8, 1)
+		body_mat.roughness = 0.9
+		card_body.material_override = body_mat
 
 func set_card_data(data: CardData) -> void:
 	card_data = data
