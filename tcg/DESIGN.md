@@ -47,7 +47,15 @@ Condition is stored **on the card instance**, not on the card definition. Two co
   - `condition_written` (string or enum; blank until written). **Visible to customers** on the sticker.
   - `condition_score` (integer 1–100; secret, data-driven; never shown in the UI). This is the real condition used for pricing.
 - Pricing uses `condition_score`. The written sticker may differ, and that gap is the minigame.
-- Open: how the 1–100 score maps to the NM / LP / MP / HP / DMG bands the player writes.
+- Score-to-band mapping (even steps, 20 points each):
+
+| Score | Band |
+|---|---|
+| 81–100 | NM |
+| 61–80 | LP |
+| 41–60 | MP |
+| 21–40 | HP |
+| 1–20 | DMG |
 
 ### 3.3 Customer disputes
 - Customers can see the sticker and may **debate the written condition**. Eagle-eyed customers may notice a mismatch with the card's true condition.
