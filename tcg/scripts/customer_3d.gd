@@ -11,6 +11,16 @@ signal checkout_complete(total_price: int)
 @onready var status_label: Label3D = $StatusLabel
 @onready var card_hold: Node3D = $CardHold
 @onready var price_label: Label3D = $PriceLabel
+@onready var model_root: Node3D = $ModelRoot
+
+## Rigged customer models, chosen by customer index (see tools/customer_models).
+const MODEL_PATHS := [
+	"res://resources/customers/collector.glb",
+	"res://resources/customers/kid.glb",
+	"res://resources/customers/regular.glb",
+]
+var anim_player: AnimationPlayer = null
+var current_anim := ""
 @onready var credit_card_area: Area3D = $CreditCardArea
 
 var shelves: Array[Shelf3D] = []
@@ -38,7 +48,34 @@ func setup(available_shelves: Array[Shelf3D], checkout: CheckoutCounter3D, scan_
 	checkout_point = checkout
 	scan_card_scene = scan_scene
 	_configure_duelist_profile(card_pool, customer_index)
+	_apply_model(customer_index)
 	return _select_shelf()
+
+func _apply_model(index: int) -> void:
+	if not model_root:
+		return
+	var path: String = MODEL_PATHS[posmod(index, MODEL_PATHS.size())]
+	var packed := load(path) as PackedScene
+	if packed == null:
+		push_warning("Customer model missing: " + path)
+		return
+	for child in model_root.get_children():
+		child.queue_free()
+	var model := packed.instantiate() as Node3D
+	# Models are authored facing forward (+Z in glTF); the customer walks along -Z.
+	model.rotation.y = PI
+	model_root.add_child(model)
+	anim_player = model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	current_anim = ""
+	_play_anim("idle")
+
+func _play_anim(anim_name: String) -> void:
+	if anim_player == null or current_anim == anim_name:
+		return
+	if not anim_player.has_animation(anim_name):
+		return
+	anim_player.play(anim_name)
+	current_anim = anim_name
 
 func can_initiate_duel() -> bool:
 	return state == State.WAITING and not has_dueled_player and duel_deck.size() >= DUEL_DECK_SIZE
@@ -63,8 +100,10 @@ func _physics_process(delta: float) -> void:
 			_move_towards(_get_checkout_target(), delta)
 		State.WAITING:
 			velocity = Vector3.ZERO
+			_play_anim("idle")
 		State.DONE:
 			velocity = Vector3.ZERO
+			_play_anim("idle")
 
 func _move_towards(target: Vector3, delta: float) -> void:
 	var direction = target - global_position
@@ -74,6 +113,7 @@ func _move_towards(target: Vector3, delta: float) -> void:
 		return
 
 	direction = direction.normalized()
+	_play_anim("walk")
 	look_at(global_position + direction, Vector3.UP)
 	rotation.x = 0.0
 	rotation.z = 0.0
@@ -93,6 +133,7 @@ func _get_checkout_target() -> Vector3:
 
 func _on_reached_target() -> void:
 	if state == State.WALK_TO_SHELF:
+		_play_anim("browse")
 		_pick_cards()
 		state = State.WALK_TO_CHECKOUT
 		_update_status("Heading to checkout")
