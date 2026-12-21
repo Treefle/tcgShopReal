@@ -3,6 +3,8 @@ class_name DuelScene
 
 ## Duel screen. The rules live in DuelEngine (scripts/duel/duel_engine.gd);
 ## this script shows the state, asks the player for choices and runs the AI.
+## Turns are plan, then reveal: you plan cards and attacks, lock in, and both
+## sides' plans resolve together (DESIGN.md §40.4).
 
 signal duel_finished(winner_name: String, loser_name: String, is_player_victory: bool)
 signal duel_closed
@@ -11,7 +13,6 @@ signal choice_made(index: int)
 const MAX_COPIES_PER_CARD := 2
 const PLAYER := 0
 const OPPONENT := 1
-const AI_STEP_SECONDS := 0.35
 const CHOICE_CANCELLED := -1
 
 @onready var turn_label: Label = $Margin/VBox/TopRow/TurnLabel
@@ -45,10 +46,10 @@ var configured_opponent_style := ""
 var configured_player_deck: Array[CardData] = []
 var configured_opponent_deck: Array[CardData] = []
 var close_button: Button = null
+var clear_plan_button: Button = null
 
 var _attacker_uids: Array[int] = []
 var _target_uids: Array[int] = []
-var _ai_running := false
 var _choosing := false
 var _choice_overlay: Control = null
 var _duel_serial := 0
@@ -59,6 +60,14 @@ func _ready() -> void:
 	attack_button.pressed.connect(_on_attack_pressed)
 	end_turn_button.pressed.connect(_on_end_turn_pressed)
 	new_duel_button.pressed.connect(_on_new_duel_pressed)
+	play_card_button.text = "Plan Card"
+	attack_button.text = "Plan Attack"
+	end_turn_button.text = "Lock In & Reveal"
+	clear_plan_button = Button.new()
+	clear_plan_button.text = "Clear Plan"
+	clear_plan_button.pressed.connect(_on_clear_plan_pressed)
+	actions_row.add_child(clear_plan_button)
+	actions_row.move_child(clear_plan_button, end_turn_button.get_index())
 	_create_close_button()
 	start_new_duel()
 
@@ -103,7 +112,7 @@ func start_new_duel() -> void:
 	if not configured_opponent_style.is_empty():
 		_log("Opponent style: %s" % configured_opponent_style)
 	engine.start()
-	_maybe_run_ai()
+	_maybe_ai_plan()
 
 func _load_cards_from_directory(directory_path: String) -> Array[CardData]:
 	var loaded_cards: Array[CardData] = []
@@ -177,7 +186,7 @@ func _on_play_card_pressed() -> void:
 	if not _player_can_act():
 		return
 	var hand_index := hand_selector.selected
-	var reason := engine.can_play(PLAYER, hand_index)
+	var reason := engine.can_plan_play(PLAYER, hand_index)
 	if not reason.is_empty():
 		_log(reason)
 		return
@@ -187,8 +196,7 @@ func _on_play_card_pressed() -> void:
 	var choices = await _ask_choices(effects, card)
 	if serial != _duel_serial or choices == null:
 		return
-	engine.play_card(PLAYER, hand_index, choices)
-	_maybe_run_ai()
+	engine.plan_play(PLAYER, hand_index, choices)
 
 func _on_attack_pressed() -> void:
 	if not _player_can_act():
@@ -203,30 +211,35 @@ func _on_attack_pressed() -> void:
 		return
 	var attacker_uid := _attacker_uids[a_index]
 	var target_uid := _target_uids[t_index]
-	var reason := engine.can_attack_target(PLAYER, attacker_uid, target_uid)
+	var reason := engine.can_plan_attack(PLAYER, attacker_uid, target_uid)
 	if not reason.is_empty():
 		_log(reason)
 		return
 	var attacker := engine.unit_by_uid(attacker_uid)
-	var effects := CardRules.effects_for(attacker.card, CardRules.TRIGGER_ON_ATTACK)
+	var attacker_card: CardData = attacker.card if attacker else engine.planned_card_for_uid(PLAYER, attacker_uid)
+	var effects := CardRules.effects_for(attacker_card, CardRules.TRIGGER_ON_ATTACK)
 	var serial := _duel_serial
 	var choices = await _ask_choices(effects, null)
 	if serial != _duel_serial or choices == null:
 		return
-	engine.attack(PLAYER, attacker_uid, target_uid, choices)
-	_maybe_run_ai()
+	engine.plan_attack(PLAYER, attacker_uid, target_uid, choices)
 
 func _on_end_turn_pressed() -> void:
 	if not _player_can_act():
 		return
-	engine.end_turn()
-	_maybe_run_ai()
+	engine.lock_in(PLAYER)
+	_maybe_ai_plan()
+
+func _on_clear_plan_pressed() -> void:
+	if not _player_can_act():
+		return
+	engine.clear_plan(PLAYER)
 
 func _on_new_duel_pressed() -> void:
 	start_new_duel()
 
 func _player_can_act() -> bool:
-	return engine != null and not engine.over and engine.active == PLAYER and not _ai_running and not _choosing
+	return engine != null and not engine.over and engine.phase == DuelEngine.Phase.PLAN and not _side(PLAYER).locked and not _choosing
 
 ## Asks the player for each choice the effects need. Returns null if cancelled.
 ## Choices with one option are taken without asking.
@@ -239,7 +252,7 @@ func _ask_choices(effects: Array, playing_card: CardData) -> Variant:
 		var title := ""
 		match need:
 			"target":
-				title = "Choose a target character (%s)" % _effect_summary(effects, CardRules.TARGET_KINDS)
+				title = "Choose a target character (%s). If it's gone at the reveal, one is picked for you." % _effect_summary(effects, CardRules.TARGET_KINDS)
 				for u in _side(OPPONENT).field:
 					labels.append("Enemy: %s" % engine.describe_unit(u))
 					values.append(u.uid)
@@ -265,14 +278,16 @@ func _ask_choices(effects: Array, playing_card: CardData) -> Variant:
 					values.append(i)
 		if values.is_empty():
 			continue
-		if values.size() == 1:
-			choices[need] = values[0]
-			continue
-		var picked: int = await _choose(title, labels)
+		var picked := 0
+		if values.size() > 1:
+			picked = await _choose(title, labels)
 		if picked == CHOICE_CANCELLED:
 			_log("Cancelled.")
 			return null
-		choices[need] = values[picked]
+		if need == "discard":
+			choices["discard_card"] = _side(PLAYER).discard[values[picked]]
+		else:
+			choices[need] = values[picked]
 	return choices
 
 func _effect_summary(effects: Array, kinds: Array) -> String:
@@ -317,40 +332,14 @@ func _choose(title: String, labels: Array[String]) -> int:
 
 # --- AI --------------------------------------------------------------------
 
-func _maybe_run_ai() -> void:
-	if engine == null or engine.over or _ai_running:
+## The AI plans its whole turn as soon as the turn starts, from what it can
+## see then. Its plan stays hidden until the reveal.
+func _maybe_ai_plan() -> void:
+	if engine == null or engine.over or engine.phase != DuelEngine.Phase.PLAN:
 		return
-	if not _side(engine.active).is_ai:
-		return
-	_run_ai_turn()
-
-func _run_ai_turn() -> void:
-	_ai_running = true
-	_update_ui()
-	var serial := _duel_serial
-	var ai_index := engine.active
-	for _step in range(200):
-		await get_tree().create_timer(AI_STEP_SECONDS).timeout
-		if serial != _duel_serial or engine.over or engine.active != ai_index:
-			break
-		var action := engine.ai_next_action(ai_index)
-		match action["type"]:
-			"play":
-				if not engine.play_card(ai_index, int(action["hand_index"])):
-					engine.end_turn()
-					break
-			"attack":
-				if not engine.attack(ai_index, int(action["attacker"]), int(action["target"])):
-					engine.end_turn()
-					break
-			_:
-				engine.end_turn()
-				break
-	if serial == _duel_serial:
-		if not engine.over and engine.active == ai_index:
-			engine.end_turn()
-		_ai_running = false
-		_update_ui()
+	for i in range(engine.sides.size()):
+		if _side(i).is_ai and not _side(i).locked:
+			engine.ai_plan(i)
 
 # --- Results ---------------------------------------------------------------
 
@@ -381,9 +370,13 @@ func _side(index: int) -> DuelEngine.Side:
 func _update_ui() -> void:
 	if engine == null or engine.sides.size() < 2:
 		return
-	var active_side := _side(engine.active)
 	turn_label.text = "Turn %d" % engine.turn_number
-	phase_label.text = "Duel over" if engine.over else "%s's turn" % active_side.name
+	if engine.over:
+		phase_label.text = "Duel over"
+	elif _side(PLAYER).locked:
+		phase_label.text = "Locked in. Waiting for the reveal."
+	else:
+		phase_label.text = "Plan your cards and attacks, then lock in"
 
 	player_summary.text = _build_player_summary(PLAYER)
 	opponent_summary.text = _build_player_summary(OPPONENT)
@@ -399,10 +392,22 @@ func _update_ui() -> void:
 
 	attacker_selector.clear()
 	_attacker_uids.clear()
+	var planned_attackers := _planned_attackers()
 	for u in human.field:
-		var state: String = "Ready" if u.can_attack and engine.active == PLAYER else ("Paralyzed" if u.paralyzed else "Resting")
+		var state := "Ready"
+		if u.uid in planned_attackers:
+			state = "Attack planned"
+		elif u.paralyzed:
+			state = "Paralyzed"
+		elif not u.can_attack:
+			state = "Resting"
 		attacker_selector.add_item("%s %d/%d (%s)" % [u.display_name(), engine.attack_of(u), u.hp(), state])
 		_attacker_uids.append(u.uid)
+	for uid in engine.planned_haste_uids(PLAYER):
+		var card := engine.planned_card_for_uid(PLAYER, uid)
+		var haste_state: String = "Attack planned" if uid in planned_attackers else "Planned, Haste"
+		attacker_selector.add_item("%s %d/%d (%s)" % [card.card_name, card.attack, card.hp, haste_state])
+		_attacker_uids.append(uid)
 	if attacker_selector.item_count > 0:
 		attacker_selector.select(0)
 
@@ -424,6 +429,7 @@ func _update_ui() -> void:
 	play_card_button.disabled = not allow_input
 	attack_button.disabled = not allow_input
 	end_turn_button.disabled = not allow_input
+	clear_plan_button.disabled = not allow_input or human.plan.is_empty()
 	hand_selector.disabled = _choosing
 	attacker_selector.disabled = _choosing
 	target_selector.disabled = _choosing
@@ -436,11 +442,25 @@ func _update_ui() -> void:
 	_update_stack_visual(discard_count, discard_stack_front, discard_stack_mid, discard_stack_back)
 	_refresh_hand_preview(human, allow_input)
 
+func _planned_attackers() -> Array:
+	var result: Array = []
+	for entry in _side(PLAYER).plan:
+		if entry["type"] == "attack":
+			result.append(int(entry["attacker"]))
+	return result
+
 func _build_player_summary(index: int) -> String:
 	var side := _side(index)
 	var lines: Array[String] = []
-	lines.append("%s%s" % [side.name, "  (your turn)" if engine.active == index and not engine.over else ""])
-	lines.append("Life: %d    Energy: %d/%d" % [side.life, side.energy, side.max_energy])
+	var status := ""
+	if not engine.over:
+		status = "  (locked in)" if side.locked else "  (planning)"
+	lines.append("%s%s" % [side.name, status])
+	if side.is_ai:
+		# The AI's plan is hidden, so its energy left would give it away.
+		lines.append("Life: %d    Energy: %d" % [side.life, side.max_energy])
+	else:
+		lines.append("Life: %d    Energy: %d/%d" % [side.life, side.energy, side.max_energy])
 	lines.append("Deck: %d  Hand: %d  Discard: %d" % [side.deck.size(), side.hand.size(), side.discard.size()])
 	if side.spell_discount > 0:
 		lines.append("Next spell costs %d less" % side.spell_discount)
@@ -451,7 +471,22 @@ func _build_player_summary(index: int) -> String:
 		lines.append("  (empty)")
 	for u in side.field:
 		lines.append("  %s" % engine.describe_unit(u))
+	if not side.is_ai and not side.plan.is_empty():
+		lines.append("Your plan (resolves at the reveal):")
+		for entry in side.plan:
+			lines.append("  %s" % _describe_plan_entry(entry))
 	return "\n".join(lines)
+
+func _describe_plan_entry(entry: Dictionary) -> String:
+	if entry["type"] == "play":
+		return "Play %s" % (entry["card"] as CardData).card_name
+	var attacker := engine.unit_by_uid(int(entry["attacker"]))
+	var attacker_name: String = attacker.display_name() if attacker else engine.planned_card_for_uid(PLAYER, int(entry["attacker"])).card_name
+	var target_name := "the enemy hero"
+	if int(entry["target"]) != DuelEngine.HERO:
+		var target := engine.unit_by_uid(int(entry["target"]))
+		target_name = target.display_name() if target else "a character that's gone"
+	return "%s attacks %s" % [attacker_name, target_name]
 
 func _refresh_hand_preview(side: DuelEngine.Side, can_interact: bool) -> void:
 	for child in hand_preview_container.get_children():

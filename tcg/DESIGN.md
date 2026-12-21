@@ -503,8 +503,8 @@ The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 
 ### 40.2 Calls made where the doc doesn't say
 1. Energy refills each turn to your turn count (Hearthstone-style, §9). Unspent energy doesn't carry over.
-2. Turns alternate. §17 says simultaneous but not how it works (see §40.3).
-3. The player goes first and also draws on the first turn. The second player gets nothing extra.
+2. Turns are simultaneous, played as plan, then reveal (Buddy's choice, Dec 20; see §40.4).
+3. Both sides draw at the start of every turn, the first turn included. The player has initiative on turn 1.
 4. Each character attacks once per turn. A paralyzed character still strikes back and still counts as Taunt.
 5. Ward blocks the first damage from any source, or the first paralyze from the opponent. A buff from its own side doesn't use it up, and neither does 0 damage after DEF. When Ward blocks part of a card, it blocks that card's other effects on the same character too (Frostbolt's damage and paralyze both).
 6. Lifelink counts strike-back damage and damage to the hero.
@@ -521,5 +521,20 @@ The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 17. Decks keep the old limit of 2 copies per card.
 
 ### 40.3 Open
-- Simultaneous turns (§17) aren't built. It needs a decision on how they work with "at end of turn", Haste and Paralyze.
 - Not run in Godot yet. The scripts were syntax-checked with gdtoolkit only.
+
+### 40.4 Simultaneous turns: plan, then reveal (Buddy, Dec 20, 2026)
+Both sides take each turn at the same time.
+1. **Start of turn (both sides):** energy refills to the turn count, each side draws 1, Fortify ticks, and characters get ready unless paralyzed.
+2. **Plan (in secret):** each side picks cards and attacks, then locks in. A planned card costs its energy right away and leaves the hand, but enters play only at the reveal. Attacks can come from ready characters or from a Haste character planned this turn. Targets can only be what's on the board now, since the other side's plans are hidden. The AI plans as soon as the turn starts, from what it can see then. Clear Plan takes everything back.
+3. **Reveal:** all plays resolve first, then all attacks. Each alternates between the sides, one at a time, starting with the side that has **initiative**. The player has initiative on turn 1, and it passes to the other side every turn.
+4. **End of turn (both sides):** "At end of turn" triggers for both sides, then "until end of turn" effects end.
+
+Calls made for the reveal:
+- If a card's chosen target is gone when it resolves, a new target is picked automatically (an enemy for damage and paralyze, your own character for buffs).
+- If an attack's target is gone, the attack is lost. If the other side revealed a Taunt character, the attack goes to that Taunt instead (the one with the least HP).
+- A planned attacker that died before attacks resolve loses its attack.
+- If a planned character would overfill the board at the reveal, it goes back to hand.
+- "Reduce the cost of your next spell" counts as soon as the card is planned, so the next spell you plan that turn gets it.
+- Paralyze revealed this turn stops attacks on the controller's next turn, not attacks already planned this turn.
+- Cards drawn or returned during the reveal can be played next turn.

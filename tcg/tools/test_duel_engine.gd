@@ -28,6 +28,12 @@ func _initialize() -> void:
 	_test_tokens()
 	_test_counters()
 	_test_energy_and_draw()
+	_test_planning_costs_and_hides()
+	_test_reveal_order_and_initiative()
+	_test_revealed_taunt_redirects()
+	_test_attack_lost_when_target_gone()
+	_test_planned_haste_attack()
+	_test_clear_plan()
 	_soak_ai_games(200)
 	print("%d checks, %d failed." % [checks, failures])
 	quit(1 if failures > 0 else 0)
@@ -62,7 +68,7 @@ func _vanilla(attack: int, hp: int, defense: int = 0, text: String = "") -> Card
 	card.description = text
 	return card
 
-## A fresh engine on the first player's turn with filler decks and empty hands.
+## A fresh engine in turn 1's planning phase with filler decks and empty hands.
 func _engine() -> DuelEngine:
 	var filler: Array[CardData] = []
 	for _i in range(30):
@@ -75,18 +81,24 @@ func _engine() -> DuelEngine:
 	(e.sides[0] as DuelEngine.Side).energy = 99
 	return e
 
-func _play(e: DuelEngine, side: int, card: CardData, choices: Dictionary = {}) -> bool:
+## Resolves a card right away (skips planning).
+func _play(e: DuelEngine, side: int, card: CardData, choices: Dictionary = {}) -> void:
+	e.resolve_play_now(side, card, choices)
+
+## Plans a card from hand during the planning phase.
+func _plan(e: DuelEngine, side: int, card: CardData, choices: Dictionary = {}) -> bool:
 	var s: DuelEngine.Side = e.sides[side]
 	s.hand.append(card)
 	s.energy = maxi(s.energy, 99)
-	return e.play_card(side, s.hand.size() - 1, choices)
+	return e.plan_play(side, s.hand.size() - 1, choices)
+
+func _reveal(e: DuelEngine) -> void:
+	e.lock_in(0)
+	e.lock_in(1)
 
 ## Puts a character straight onto the board for a side (ready to attack).
 func _put(e: DuelEngine, side: int, card: CardData) -> DuelEngine.Unit:
-	var previous := e.active
-	e.active = side
 	_play(e, side, card)
-	e.active = previous
 	var u: DuelEngine.Unit = (e.sides[side] as DuelEngine.Side).field.back()
 	u.can_attack = true
 	return u
@@ -109,7 +121,7 @@ func _test_def_reduces_combat_only() -> void:
 	var e := _engine()
 	var attacker := _put(e, 0, _vanilla(3, 5))
 	var defender := _put(e, 1, _vanilla(1, 4, 1))
-	e.attack(0, attacker.uid, defender.uid)
+	e.resolve_attack_now(0, attacker.uid, defender.uid)
 	_check(defender.hp() == 2, "DEF 1 turns a 3 ATK hit into 2 damage (hp %d)" % defender.hp())
 	_check(attacker.hp() == 4, "defender strikes back for 1")
 	# Spell damage ignores DEF (§39.6 #3).
@@ -121,9 +133,9 @@ func _test_taunt() -> void:
 	var attacker := _put(e, 0, _vanilla(2, 2))
 	var taunt := _put(e, 1, _card("Emerald Defender"))
 	var other := _put(e, 1, _vanilla(1, 1))
-	_check(not e.can_attack_target(0, attacker.uid, DuelEngine.HERO).is_empty(), "Taunt blocks attacks on the hero")
-	_check(not e.can_attack_target(0, attacker.uid, other.uid).is_empty(), "Taunt blocks attacks on other characters")
-	_check(e.can_attack_target(0, attacker.uid, taunt.uid).is_empty(), "the Taunt character can be attacked")
+	_check(not e.can_plan_attack(0, attacker.uid, DuelEngine.HERO).is_empty(), "Taunt blocks attacks on the hero")
+	_check(not e.can_plan_attack(0, attacker.uid, other.uid).is_empty(), "Taunt blocks attacks on other characters")
+	_check(e.can_plan_attack(0, attacker.uid, taunt.uid).is_empty(), "the Taunt character can be attacked")
 
 func _test_haste() -> void:
 	var e := _engine()
@@ -152,28 +164,26 @@ func _test_lifelink() -> void:
 	var e := _engine()
 	var lifelinker := _put(e, 0, _card("Cursed Soul"))
 	var life_before: int = (e.sides[0] as DuelEngine.Side).life
-	e.attack(0, lifelinker.uid, DuelEngine.HERO)
+	e.resolve_attack_now(0, lifelinker.uid, DuelEngine.HERO)
 	_check((e.sides[0] as DuelEngine.Side).life == life_before + 1, "Lifelink gains life equal to damage dealt")
 
 func _test_fortify() -> void:
 	var e := _engine()
 	var golem := _put(e, 0, _card("Bronze Builder"))
 	_check(golem.defense() == 0, "Fortify starts at +0")
-	e.end_turn()
-	e.end_turn()
+	e.end_round()
 	_check(golem.defense() == 1, "Fortify adds +1 DEF at the start of your turn")
 	for _i in range(30):
-		e.end_turn()
+		e.end_round()
 	_check(golem.fortify == DuelEngine.FORTIFY_CAP, "Fortify stops at +10")
 
 func _test_paralyze() -> void:
 	var e := _engine()
 	var enemy := _put(e, 1, _vanilla(3, 3))
 	_play(e, 0, _card("Glacial Prison"), {"target": enemy.uid})
-	e.end_turn()
+	e.end_round()
 	_check(not enemy.can_attack and enemy.paralyzed, "paralyzed character can't attack on its controller's next turn")
-	e.end_turn()
-	e.end_turn()
+	e.end_round()
 	_check(enemy.can_attack, "it can attack again the turn after")
 
 func _test_equipment_and_temp_buffs() -> void:
@@ -182,7 +192,7 @@ func _test_equipment_and_temp_buffs() -> void:
 	_play(e, 0, _card("Sword of Fire"), {"ally": hero.uid})
 	_play(e, 0, _card("Forest Fury"), {"ally": hero.uid})
 	_check(e.attack_of(hero) == 7 and hero.hp() == 5, "equipment +3/+0 and +3/+3 until end of turn stack (%d/%d)" % [e.attack_of(hero), hero.hp()])
-	e.end_turn()
+	e.end_round()
 	_check(e.attack_of(hero) == 4 and hero.hp() == 2, "temporary buff ends, equipment stays (%d/%d)" % [e.attack_of(hero), hero.hp()])
 	_check((e.sides[0] as DuelEngine.Side).discard.has(_card("Sword of Fire")), "the equipment item card goes to the discard pile")
 
@@ -217,11 +227,13 @@ func _test_enemy_spell_trigger() -> void:
 func _test_spell_discount() -> void:
 	var e := _engine()
 	var side: DuelEngine.Side = e.sides[0]
-	_play(e, 0, _card("Energy Boost"))
-	_check(e.cost_of(0, _card("Earthquake")) == 2, "next spell costs 1 less")
+	_plan(e, 0, _card("Energy Boost"))
+	_check(e.cost_of(0, _card("Earthquake")) == 2, "a planned discount makes the next planned spell cost 1 less")
 	_check(e.cost_of(0, _card("Dagger of Shadow")) == 4, "items don't get the spell discount")
-	_play(e, 0, _card("Tornado"))
+	_plan(e, 0, _card("Tornado"))
 	_check(side.spell_discount == 0 and e.cost_of(0, _card("Earthquake")) == 3, "the discount is used up by the next spell")
+	_reveal(e)
+	_check(side.spell_discount == 0, "the reveal doesn't add the discount a second time")
 
 func _test_tokens() -> void:
 	var e := _engine()
@@ -237,7 +249,7 @@ func _test_tokens() -> void:
 func _test_counters() -> void:
 	var e := _engine()
 	var guardian := _put(e, 0, _card("Forest Guardian"))
-	e.end_turn()
+	e.end_round()
 	_check(guardian.counters == 1 and e.attack_of(guardian) == 2 and guardian.hp() == 3, "end of turn counter adds +1/+1")
 
 func _test_energy_and_draw() -> void:
@@ -250,11 +262,83 @@ func _test_energy_and_draw() -> void:
 	var a: DuelEngine.Side = e.sides[0]
 	var b: DuelEngine.Side = e.sides[1]
 	_check(a.life == 30 and b.life == 30, "heroes start at 30 life")
-	_check(a.hand.size() == 6 and b.hand.size() == 5, "opening hand of 5, plus the first turn's draw")
-	_check(a.energy == 1, "turn 1 has 1 energy")
-	e.end_turn()
-	e.end_turn()
-	_check(a.energy == 2 and a.max_energy == 2, "energy goes up by 1 each turn")
+	_check(a.hand.size() == 6 and b.hand.size() == 6, "opening hand of 5, plus each side's turn 1 draw")
+	_check(a.energy == 1 and b.energy == 1, "turn 1 has 1 energy for both sides")
+	e.end_round()
+	_check(a.energy == 2 and b.max_energy == 2, "energy goes up by 1 each turn")
+
+func _test_planning_costs_and_hides() -> void:
+	var e := _engine()
+	var a: DuelEngine.Side = e.sides[0]
+	a.hand.append(_card("Flame Warrior"))
+	a.energy = 3
+	_check(e.plan_play(0, 0), "a 3-cost card can be planned with 3 energy")
+	_check(a.energy == 0 and a.hand.is_empty() and a.field.is_empty(), "planning pays now, leaves hand and doesn't enter play yet")
+	a.hand.append(_card("Lost Wanderer"))
+	_check(not e.plan_play(0, 0), "planning can't spend energy you don't have")
+	e.lock_in(0)
+	_check(not e.plan_play(0, 0), "no more planning after locking in")
+	e.lock_in(1)
+	_check(a.field.size() == 1 and a.field[0].card == _card("Flame Warrior"), "the planned card enters at the reveal")
+
+func _test_reveal_order_and_initiative() -> void:
+	var e := _engine()
+	_check(e.initiative == 0, "the first player resolves first on turn 1")
+	_plan(e, 0, _vanilla(1, 1, 0, "A"))
+	_plan(e, 1, _vanilla(1, 1, 0, "B"))
+	var log_lines: Array[String] = []
+	e.logged.connect(func(m): log_lines.append(m))
+	_reveal(e)
+	var a_line := -1
+	var b_line := -1
+	for i in range(log_lines.size()):
+		if a_line < 0 and log_lines[i].contains("plays Test 1/1/0 A"):
+			a_line = i
+		if b_line < 0 and log_lines[i].contains("plays Test 1/1/0 B"):
+			b_line = i
+	_check(a_line >= 0 and b_line > a_line, "plays resolve in initiative order")
+	_check(e.initiative == 1 and e.turn_number == 2, "initiative passes to the other side next turn")
+
+func _test_revealed_taunt_redirects() -> void:
+	var e := _engine()
+	var attacker := _put(e, 0, _vanilla(3, 5))
+	var b: DuelEngine.Side = e.sides[1]
+	e.plan_attack(0, attacker.uid, DuelEngine.HERO)
+	_plan(e, 1, _card("Emerald Defender"))
+	_reveal(e)
+	_check(b.life == 30, "a Taunt character revealed this turn takes the attack instead of the hero")
+	_check(b.field.is_empty(), "the 1/2 Taunt is knocked out by the 3 ATK attack")
+
+func _test_attack_lost_when_target_gone() -> void:
+	var e := _engine()
+	var attacker := _put(e, 0, _vanilla(3, 5))
+	var target := _put(e, 1, _vanilla(1, 1))
+	e.plan_attack(0, attacker.uid, target.uid)
+	_plan(e, 0, _card("Arcane Missile"), {"target": target.uid})
+	_reveal(e)
+	_check((e.sides[1] as DuelEngine.Side).life == 30, "the attack is lost when its target died earlier in the reveal")
+	_check(attacker.hp() == 5, "the attacker takes no damage from a lost attack")
+
+func _test_planned_haste_attack() -> void:
+	var e := _engine()
+	_plan(e, 0, _card("Flame Warrior"))
+	var uids := e.planned_haste_uids(0)
+	_check(uids.size() == 1, "a planned Haste character can be given an attack")
+	_check(e.plan_attack(0, int(uids[0]), DuelEngine.HERO), "planning the Haste attack works")
+	_reveal(e)
+	_check((e.sides[1] as DuelEngine.Side).life == 26, "the Haste character enters and attacks the same reveal")
+
+func _test_clear_plan() -> void:
+	var e := _engine()
+	var a: DuelEngine.Side = e.sides[0]
+	a.hand.append(_card("Energy Boost"))
+	a.hand.append(_card("Tornado"))
+	a.energy = 2
+	a.plan_snapshot = {"hand": a.hand.duplicate(), "energy": a.energy, "discount": a.spell_discount}
+	e.plan_play(0, 0)
+	e.plan_play(0, 0)
+	e.clear_plan(0)
+	_check(a.hand.size() == 2 and a.energy == 2 and a.spell_discount == 0 and a.plan.is_empty(), "Clear Plan returns cards, energy and discount")
 
 func _soak_ai_games(count: int) -> void:
 	var finished := 0
@@ -265,19 +349,11 @@ func _soak_ai_games(count: int) -> void:
 		var e := DuelEngine.new()
 		e.setup(deck_a, deck_b, "AI A", "AI B", true, true, game % 2)
 		e.start()
-		for _step in range(3000):
+		for _round in range(400):
 			if e.over:
 				break
-			var action := e.ai_next_action(e.active)
-			match action["type"]:
-				"play":
-					if not e.play_card(e.active, int(action["hand_index"])):
-						e.end_turn()
-				"attack":
-					if not e.attack(e.active, int(action["attacker"]), int(action["target"])):
-						e.end_turn()
-				_:
-					e.end_turn()
+			e.ai_plan(0)
+			e.ai_plan(1)
 			for u in e.all_units():
 				if u.is_dead():
 					bad_states += 1
