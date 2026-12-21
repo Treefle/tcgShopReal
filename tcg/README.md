@@ -35,11 +35,10 @@ Following **Pokemon TCG rules**:
 
 ### Duel Prototype (New)
 - Playable duel scene: `scenes/duel_scene.tscn`
-- Human vs AI turn-based match flow
-- Inkwell-style dual-purpose resource system (`can_be_inked` cards)
-- Creature-first combat with Item/Spell support and Location cards
-- Elemental triangle combat modifier (Fire > Earth > Water > Fire)
-- Rules and deckbuilding spec in `DUEL_RULES.md`
+- Human vs AI turn-based match flow, 30 hero life, energy +1 per turn
+- Keywords (Taunt, Haste, Ward, Lifelink, Fortify), DEF, triggers, equipment and death triggers
+- Rules engine in `scripts/duel/`; rules in `DESIGN.md` §17–§21, §39.6 and §40
+- Headless checks: `godot --headless --path . -s tools/test_duel_engine.gd`
 
 ## Project Structure
 

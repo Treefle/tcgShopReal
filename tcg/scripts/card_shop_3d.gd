@@ -566,7 +566,10 @@ func _try_start_customer_duel() -> void:
 func _on_duel_finished(winner_name: String, loser_name: String, is_player_victory: bool) -> void:
 	if active_duel_customer and not active_duel_customer.is_queued_for_deletion():
 		active_duel_customer.mark_duel_complete()
-	_show_toast("Duel Result: %s defeated %s" % [winner_name, loser_name])
+	if winner_name.is_empty():
+		_show_toast("Duel Result: draw")
+	else:
+		_show_toast("Duel Result: %s defeated %s" % [winner_name, loser_name])
 	
 	if is_player_victory:
 		var reward_cards = _generate_duel_victory_reward()

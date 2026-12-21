@@ -1,14 +1,18 @@
 extends Control
 class_name DuelScene
 
+## Duel screen. The rules live in DuelEngine (scripts/duel/duel_engine.gd);
+## this script shows the state, asks the player for choices and runs the AI.
+
 signal duel_finished(winner_name: String, loser_name: String, is_player_victory: bool)
 signal duel_closed
+signal choice_made(index: int)
 
-const STARTING_LIFE := 20
-const STARTING_HAND_SIZE := 5
-const DECK_SIZE := 30
-const MAX_FIELD_SIZE := 3
 const MAX_COPIES_PER_CARD := 2
+const PLAYER := 0
+const OPPONENT := 1
+const AI_STEP_SECONDS := 0.35
+const CHOICE_CANCELLED := -1
 
 @onready var turn_label: Label = $Margin/VBox/TopRow/TurnLabel
 @onready var phase_label: Label = $Margin/VBox/TopRow/PhaseLabel
@@ -17,7 +21,6 @@ const MAX_COPIES_PER_CARD := 2
 @onready var hand_selector: OptionButton = $Margin/VBox/ActionsRow/HandSelector
 @onready var attacker_selector: OptionButton = $Margin/VBox/ActionsRow/AttackerSelector
 @onready var target_selector: OptionButton = $Margin/VBox/ActionsRow/TargetSelector
-@onready var play_ink_button: Button = $Margin/VBox/ActionsRow/PlayInkButton
 @onready var play_card_button: Button = $Margin/VBox/ActionsRow/PlayCardButton
 @onready var attack_button: Button = $Margin/VBox/ActionsRow/AttackButton
 @onready var end_turn_button: Button = $Margin/VBox/ActionsRow/EndTurnButton
@@ -34,11 +37,8 @@ const MAX_COPIES_PER_CARD := 2
 @onready var discard_stack_mid: Panel = $Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardStackRoot/StackMid
 @onready var discard_stack_back: Panel = $Margin/VBox/BoardRow/PlayerDiscardPanel/PlayerDiscardStackRoot/StackBack
 
+var engine: DuelEngine = null
 var all_cards: Array[CardData] = []
-var players: Array[Dictionary] = []
-var current_player_index := 0
-var turn_number := 1
-var duel_over := false
 var configured_player_name := "Player"
 var configured_opponent_name := "AI Opponent"
 var configured_opponent_style := ""
@@ -46,9 +46,15 @@ var configured_player_deck: Array[CardData] = []
 var configured_opponent_deck: Array[CardData] = []
 var close_button: Button = null
 
+var _attacker_uids: Array[int] = []
+var _target_uids: Array[int] = []
+var _ai_running := false
+var _choosing := false
+var _choice_overlay: Control = null
+var _duel_serial := 0
+
 func _ready() -> void:
 	randomize()
-	play_ink_button.pressed.connect(_on_play_ink_pressed)
 	play_card_button.pressed.connect(_on_play_card_pressed)
 	attack_button.pressed.connect(_on_attack_pressed)
 	end_turn_button.pressed.connect(_on_end_turn_pressed)
@@ -58,7 +64,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		_close_duel()
+		if _choosing:
+			choice_made.emit(CHOICE_CANCELLED)
+		else:
+			_close_duel()
 
 func configure_match(player_deck: Array[CardData], opponent_deck: Array[CardData], opponent_name: String, opponent_style: String = "") -> void:
 	configured_player_deck = player_deck.duplicate()
@@ -70,42 +79,31 @@ func configure_match(player_deck: Array[CardData], opponent_deck: Array[CardData
 		start_new_duel()
 
 func start_new_duel() -> void:
+	if _choosing:
+		choice_made.emit(CHOICE_CANCELLED)
+	_duel_serial += 1
 	all_cards = _load_cards_from_directory("res://resources/cards")
 	if all_cards.is_empty():
 		push_warning("No cards found in res://resources/cards")
 
-	players.clear()
-	var player_deck = configured_player_deck if not configured_player_deck.is_empty() else _build_deck(all_cards)
-	var ai_deck = configured_opponent_deck if not configured_opponent_deck.is_empty() else _build_deck(all_cards)
-	players.append(_create_player_state(configured_player_name, false, player_deck.duplicate()))
-	players.append(_create_player_state(configured_opponent_name, true, ai_deck.duplicate()))
+	var player_deck: Array[CardData] = configured_player_deck if not configured_player_deck.is_empty() else _build_deck(all_cards)
+	var ai_deck: Array[CardData] = configured_opponent_deck if not configured_opponent_deck.is_empty() else _build_deck(all_cards)
 
-	for player in players:
-		_draw_cards(player, STARTING_HAND_SIZE)
+	if engine:
+		engine.logged.disconnect(_log)
+		engine.state_changed.disconnect(_update_ui)
+		engine.game_over.disconnect(_on_game_over)
+	engine = DuelEngine.new()
+	engine.logged.connect(_log)
+	engine.state_changed.connect(_update_ui)
+	engine.game_over.connect(_on_game_over)
+	engine.setup(player_deck.duplicate(), ai_deck.duplicate(), configured_player_name, configured_opponent_name, false, true, PLAYER)
 
-	current_player_index = 0
-	turn_number = 1
-	duel_over = false
 	log_text.clear()
-	_log("New duel started. First to reduce opponent life to 0 wins.")
 	if not configured_opponent_style.is_empty():
 		_log("Opponent style: %s" % configured_opponent_style)
-	_start_turn(false)
-
-func _create_player_state(name: String, is_ai: bool, deck: Array[CardData]) -> Dictionary:
-	return {
-		"name": name,
-		"is_ai": is_ai,
-		"life": STARTING_LIFE,
-		"deck": deck,
-		"hand": [] as Array[CardData],
-		"discard": [] as Array[CardData],
-		"inkwell": [] as Array[CardData],
-		"available_ink": 0,
-		"field": [] as Array[Dictionary],
-		"location": null,
-		"has_inked_this_turn": false
-	}
+	engine.start()
+	_maybe_run_ai()
 
 func _load_cards_from_directory(directory_path: String) -> Array[CardData]:
 	var loaded_cards: Array[CardData] = []
@@ -116,41 +114,43 @@ func _load_cards_from_directory(directory_path: String) -> Array[CardData]:
 	dir.list_dir_begin()
 	var file_name := dir.get_next()
 	while file_name != "":
-		if not dir.current_is_dir() and file_name.ends_with(".tres"):
-			var card = load(directory_path + "/" + file_name) as CardData
-			if card:
+		if not dir.current_is_dir() and (file_name.ends_with(".tres") or file_name.ends_with(".tres.remap")):
+			var card = load(directory_path + "/" + file_name.trim_suffix(".remap")) as CardData
+			if card and card.card_type != CardData.CardType.ENERGY:
 				loaded_cards.append(card)
 		file_name = dir.get_next()
 	dir.list_dir_end()
 	return loaded_cards
 
 func _build_deck(card_pool: Array[CardData]) -> Array[CardData]:
-	var creatures: Array[CardData] = []
+	var characters: Array[CardData] = []
 	var support: Array[CardData] = []
 	var locations: Array[CardData] = []
 
 	for card in card_pool:
 		match card.card_type:
 			CardData.CardType.CHARACTER:
-				creatures.append(card)
+				characters.append(card)
 			CardData.CardType.LOCATION:
 				locations.append(card)
+			CardData.CardType.ENERGY:
+				pass
 			_:
 				support.append(card)
 
 	var deck: Array[CardData] = []
 	var copy_count := {}
 
-	deck.append_array(_pick_with_copy_limit(creatures, 20, copy_count))
+	deck.append_array(_pick_with_copy_limit(characters, 20, copy_count))
 	deck.append_array(_pick_with_copy_limit(support, 8, copy_count))
 	deck.append_array(_pick_with_copy_limit(locations, 2, copy_count))
 
-	if deck.size() < DECK_SIZE:
-		deck.append_array(_pick_with_copy_limit(card_pool, DECK_SIZE - deck.size(), copy_count))
+	if deck.size() < DuelEngine.DECK_SIZE:
+		deck.append_array(_pick_with_copy_limit(card_pool, DuelEngine.DECK_SIZE - deck.size(), copy_count))
 
 	deck.shuffle()
-	if deck.size() > DECK_SIZE:
-		deck.resize(DECK_SIZE)
+	if deck.size() > DuelEngine.DECK_SIZE:
+		deck.resize(DuelEngine.DECK_SIZE)
 	return deck
 
 func _pick_with_copy_limit(source: Array[CardData], amount: int, copy_count: Dictionary) -> Array[CardData]:
@@ -171,58 +171,196 @@ func _pick_with_copy_limit(source: Array[CardData], amount: int, copy_count: Dic
 		picks.append(candidate)
 	return picks
 
-func _draw_cards(player: Dictionary, count: int) -> void:
-	for _i in range(count):
-		var deck: Array[CardData] = player["deck"]
-		if deck.is_empty():
-			player["life"] = int(player["life"]) - 1
-			_log("%s takes 1 fatigue damage." % player["name"])
-			continue
-		var card = deck.pop_back()
-		(player["hand"] as Array[CardData]).append(card)
-
-func _start_turn(should_draw: bool = true) -> void:
-	if duel_over:
-		return
-
-	var player = players[current_player_index]
-	player["available_ink"] = (player["inkwell"] as Array[CardData]).size()
-	player["has_inked_this_turn"] = false
-	for creature in player["field"]:
-		creature["can_attack"] = not bool(creature.get("summoning_sick", false))
-		creature["summoning_sick"] = false
-
-	if should_draw:
-		_draw_cards(player, 1)
-
-	_log("%s starts turn %d." % [player["name"], turn_number])
-	_update_ui()
-
-	if bool(player["is_ai"]):
-		_run_ai_turn()
-
-func _on_play_ink_pressed() -> void:
-	if duel_over or _is_ai_turn():
-		return
-	_play_selected_card_as_ink(players[current_player_index])
+# --- Player actions --------------------------------------------------------
 
 func _on_play_card_pressed() -> void:
-	if duel_over or _is_ai_turn():
+	if not _player_can_act():
 		return
-	_play_selected_card(players[current_player_index], players[1 - current_player_index])
+	var hand_index := hand_selector.selected
+	var reason := engine.can_play(PLAYER, hand_index)
+	if not reason.is_empty():
+		_log(reason)
+		return
+	var card: CardData = _side(PLAYER).hand[hand_index]
+	var effects := CardRules.effects_for(card, CardRules.TRIGGER_ON_PLAY)
+	var serial := _duel_serial
+	var choices = await _ask_choices(effects, card)
+	if serial != _duel_serial or choices == null:
+		return
+	engine.play_card(PLAYER, hand_index, choices)
+	_maybe_run_ai()
 
 func _on_attack_pressed() -> void:
-	if duel_over or _is_ai_turn():
+	if not _player_can_act():
 		return
-	_attack_selected(players[current_player_index], players[1 - current_player_index])
+	var a_index := attacker_selector.selected
+	var t_index := target_selector.selected
+	if a_index < 0 or a_index >= _attacker_uids.size():
+		_log("Select one of your characters to attack with.")
+		return
+	if t_index < 0 or t_index >= _target_uids.size():
+		_log("Select a target.")
+		return
+	var attacker_uid := _attacker_uids[a_index]
+	var target_uid := _target_uids[t_index]
+	var reason := engine.can_attack_target(PLAYER, attacker_uid, target_uid)
+	if not reason.is_empty():
+		_log(reason)
+		return
+	var attacker := engine.unit_by_uid(attacker_uid)
+	var effects := CardRules.effects_for(attacker.card, CardRules.TRIGGER_ON_ATTACK)
+	var serial := _duel_serial
+	var choices = await _ask_choices(effects, null)
+	if serial != _duel_serial or choices == null:
+		return
+	engine.attack(PLAYER, attacker_uid, target_uid, choices)
+	_maybe_run_ai()
 
 func _on_end_turn_pressed() -> void:
-	if duel_over or _is_ai_turn():
+	if not _player_can_act():
 		return
-	_end_turn()
+	engine.end_turn()
+	_maybe_run_ai()
 
 func _on_new_duel_pressed() -> void:
 	start_new_duel()
+
+func _player_can_act() -> bool:
+	return engine != null and not engine.over and engine.active == PLAYER and not _ai_running and not _choosing
+
+## Asks the player for each choice the effects need. Returns null if cancelled.
+## Choices with one option are taken without asking.
+func _ask_choices(effects: Array, playing_card: CardData) -> Variant:
+	var choices := {}
+	var playing_character := playing_card != null and playing_card.card_type == CardData.CardType.CHARACTER
+	for need in CardRules.choices_needed(effects):
+		var labels: Array[String] = []
+		var values: Array[int] = []
+		var title := ""
+		match need:
+			"target":
+				title = "Choose a target character (%s)" % _effect_summary(effects, CardRules.TARGET_KINDS)
+				for u in _side(OPPONENT).field:
+					labels.append("Enemy: %s" % engine.describe_unit(u))
+					values.append(u.uid)
+				for u in _side(PLAYER).field:
+					labels.append("Yours: %s" % engine.describe_unit(u))
+					values.append(u.uid)
+			"ally":
+				title = "Choose a character to %s" % _effect_summary(effects, CardRules.ALLY_KINDS)
+				if playing_character:
+					labels.append("This character: %s" % playing_card.card_name)
+					values.append(DuelEngine.SELF)
+				for u in _side(PLAYER).field:
+					labels.append("Yours: %s" % engine.describe_unit(u))
+					values.append(u.uid)
+				for u in _side(OPPONENT).field:
+					labels.append("Enemy: %s" % engine.describe_unit(u))
+					values.append(u.uid)
+			"discard":
+				title = "Choose a card to return from your discard pile"
+				var discard: Array[CardData] = _side(PLAYER).discard
+				for i in range(discard.size()):
+					labels.append("%s [%s] C%d" % [discard[i].card_name, discard[i].get_type_name(), discard[i].energy_cost])
+					values.append(i)
+		if values.is_empty():
+			continue
+		if values.size() == 1:
+			choices[need] = values[0]
+			continue
+		var picked: int = await _choose(title, labels)
+		if picked == CHOICE_CANCELLED:
+			_log("Cancelled.")
+			return null
+		choices[need] = values[picked]
+	return choices
+
+func _effect_summary(effects: Array, kinds: Array) -> String:
+	var parts: Array[String] = []
+	for effect in effects:
+		if effect["kind"] in kinds:
+			parts.append(CardRules.describe_effect(effect))
+	return ", ".join(parts)
+
+func _choose(title: String, labels: Array[String]) -> int:
+	_choosing = true
+	_update_ui()
+	_choice_overlay = PanelContainer.new()
+	_choice_overlay.set_anchors_preset(Control.PRESET_CENTER)
+	_choice_overlay.custom_minimum_size = Vector2(520, 0)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 6)
+	_choice_overlay.add_child(vbox)
+	var heading := Label.new()
+	heading.text = title
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(heading)
+	for i in range(labels.size()):
+		var button := Button.new()
+		button.text = labels[i]
+		button.pressed.connect(func(): choice_made.emit(i))
+		vbox.add_child(button)
+	var cancel := Button.new()
+	cancel.text = "Cancel"
+	cancel.pressed.connect(func(): choice_made.emit(CHOICE_CANCELLED))
+	vbox.add_child(cancel)
+	add_child(_choice_overlay)
+	_choice_overlay.position = (size - _choice_overlay.get_combined_minimum_size()) * 0.5
+
+	var picked: int = await choice_made
+	if is_instance_valid(_choice_overlay):
+		_choice_overlay.queue_free()
+	_choice_overlay = null
+	_choosing = false
+	_update_ui()
+	return picked
+
+# --- AI --------------------------------------------------------------------
+
+func _maybe_run_ai() -> void:
+	if engine == null or engine.over or _ai_running:
+		return
+	if not _side(engine.active).is_ai:
+		return
+	_run_ai_turn()
+
+func _run_ai_turn() -> void:
+	_ai_running = true
+	_update_ui()
+	var serial := _duel_serial
+	var ai_index := engine.active
+	for _step in range(200):
+		await get_tree().create_timer(AI_STEP_SECONDS).timeout
+		if serial != _duel_serial or engine.over or engine.active != ai_index:
+			break
+		var action := engine.ai_next_action(ai_index)
+		match action["type"]:
+			"play":
+				if not engine.play_card(ai_index, int(action["hand_index"])):
+					engine.end_turn()
+					break
+			"attack":
+				if not engine.attack(ai_index, int(action["attacker"]), int(action["target"])):
+					engine.end_turn()
+					break
+			_:
+				engine.end_turn()
+				break
+	if serial == _duel_serial:
+		if not engine.over and engine.active == ai_index:
+			engine.end_turn()
+		_ai_running = false
+		_update_ui()
+
+# --- Results ---------------------------------------------------------------
+
+func _on_game_over(winner_index: int) -> void:
+	if winner_index < 0:
+		duel_finished.emit("", "", false)
+		return
+	var winner_side := _side(winner_index)
+	var loser_side := _side(1 - winner_index)
+	duel_finished.emit(winner_side.name, loser_side.name, winner_index == PLAYER)
 
 func _create_close_button() -> void:
 	close_button = Button.new()
@@ -231,394 +369,122 @@ func _create_close_button() -> void:
 	actions_row.add_child(close_button)
 
 func _close_duel() -> void:
+	_duel_serial += 1
 	duel_closed.emit()
 	queue_free()
 
-func _play_selected_card_as_ink(player: Dictionary) -> void:
-	if bool(player["has_inked_this_turn"]):
-		_log("You can only ink once per turn.")
-		return
+# --- UI --------------------------------------------------------------------
 
-	var hand: Array[CardData] = player["hand"]
-	var hand_index := hand_selector.selected
-	if hand_index < 0 or hand_index >= hand.size():
-		_log("Select a hand card first.")
-		return
-
-	var card = hand[hand_index]
-	if not card.can_be_inked:
-		_log("%s cannot be placed into the inkwell." % card.card_name)
-		return
-
-	hand.remove_at(hand_index)
-	(player["inkwell"] as Array[CardData]).append(card)
-	player["has_inked_this_turn"] = true
-	player["available_ink"] = int(player["available_ink"]) + 1
-	_log("%s inks %s." % [player["name"], card.card_name])
-	_update_ui()
-
-func _play_selected_card(active_player: Dictionary, opposing_player: Dictionary) -> void:
-	var hand: Array[CardData] = active_player["hand"]
-	var hand_index := hand_selector.selected
-	if hand_index < 0 or hand_index >= hand.size():
-		_log("Select a hand card first.")
-		return
-
-	var card = hand[hand_index]
-	if int(active_player["available_ink"]) < card.energy_cost:
-		_log("Not enough ink to play %s." % card.card_name)
-		return
-
-	if card.card_type == CardData.CardType.CHARACTER and (active_player["field"] as Array).size() >= MAX_FIELD_SIZE:
-		_log("Field is full. Max %d creatures." % MAX_FIELD_SIZE)
-		return
-
-	hand.remove_at(hand_index)
-	active_player["available_ink"] = int(active_player["available_ink"]) - card.energy_cost
-
-	if card.card_type == CardData.CardType.CHARACTER:
-		(active_player["field"] as Array).append({
-			"card": card,
-			"current_hp": card.hp,
-			"bonus_attack": 0,
-			"can_attack": false,
-			"summoning_sick": true
-		})
-		_log("%s plays creature %s." % [active_player["name"], card.card_name])
-	elif card.card_type == CardData.CardType.LOCATION:
-		var existing_location: CardData = active_player["location"]
-		if existing_location:
-			_send_to_discard(active_player, existing_location)
-		active_player["location"] = card
-		_log("%s establishes location %s." % [active_player["name"], card.card_name])
-	else:
-		_resolve_support_card(active_player, opposing_player, card)
-		_send_to_discard(active_player, card)
-
-	_cleanup_dead_creatures(active_player)
-	_cleanup_dead_creatures(opposing_player)
-	_check_for_winner()
-	_update_ui()
-
-func _resolve_support_card(active_player: Dictionary, opposing_player: Dictionary, card: CardData) -> void:
-	var enemy_field: Array[Dictionary] = opposing_player["field"]
-	var ally_field: Array[Dictionary] = active_player["field"]
-
-	if card.card_type == CardData.CardType.ITEM:
-		if ally_field.is_empty():
-			active_player["life"] = int(active_player["life"]) + 1
-			_log("%s plays %s and gains 1 life." % [active_player["name"], card.card_name])
-			return
-		var target: Dictionary = ally_field[0]
-		target["bonus_attack"] = int(target.get("bonus_attack", 0)) + 1
-		target["current_hp"] = int(target["current_hp"]) + 1
-		_log("%s equips %s: %s gets +1/+1." % [active_player["name"], card.card_name, target["card"].card_name])
-		return
-
-	if enemy_field.is_empty():
-		opposing_player["life"] = int(opposing_player["life"]) - 2
-		_log("%s uses %s for 2 direct damage." % [active_player["name"], card.card_name])
-		return
-
-	var enemy_target: Dictionary = enemy_field[0]
-	enemy_target["current_hp"] = int(enemy_target["current_hp"]) - 2
-	_log("%s casts %s dealing 2 damage to %s." % [active_player["name"], card.card_name, enemy_target["card"].card_name])
-
-func _attack_selected(active_player: Dictionary, opposing_player: Dictionary) -> void:
-	var attacker_idx := attacker_selector.selected
-	var target_idx := target_selector.selected
-
-	var attackers: Array[Dictionary] = active_player["field"]
-	if attacker_idx < 0 or attacker_idx >= attackers.size():
-		_log("Select an attacker.")
-		return
-
-	var attacker: Dictionary = attackers[attacker_idx]
-	if not bool(attacker.get("can_attack", false)):
-		_log("Selected creature cannot attack this turn.")
-		return
-
-	if target_idx <= 0:
-		var face_damage = max(1, _calculate_attack_power(active_player, attacker))
-		opposing_player["life"] = int(opposing_player["life"]) - face_damage
-		attacker["can_attack"] = false
-		_log("%s attacks directly for %d." % [attacker["card"].card_name, face_damage])
-		_check_for_winner()
-		_update_ui()
-		return
-
-	var defenders: Array[Dictionary] = opposing_player["field"]
-	var defender_idx := target_idx - 1
-	if defender_idx < 0 or defender_idx >= defenders.size():
-		_log("Invalid target selected.")
-		return
-
-	var defender: Dictionary = defenders[defender_idx]
-	var attacker_card: CardData = attacker["card"]
-	var defender_card: CardData = defender["card"]
-
-	var attacker_advantage = CardData.get_elemental_bonus(attacker_card.element, defender_card.element)
-	var defender_advantage = CardData.get_elemental_bonus(defender_card.element, attacker_card.element)
-
-	var damage_to_defender = max(0, _calculate_attack_power(active_player, attacker) + attacker_advantage)
-	var damage_to_attacker = max(0, _calculate_attack_power(opposing_player, defender) + defender_advantage)
-
-	defender["current_hp"] = int(defender["current_hp"]) - damage_to_defender
-	attacker["current_hp"] = int(attacker["current_hp"]) - damage_to_attacker
-	attacker["can_attack"] = false
-
-	_log("%s (%s) attacks %s (%s): %d dealt, %d received." % [
-		attacker_card.card_name,
-		attacker_card.get_element_name(),
-		defender_card.card_name,
-		defender_card.get_element_name(),
-		damage_to_defender,
-		damage_to_attacker
-	])
-
-	_cleanup_dead_creatures(active_player)
-	_cleanup_dead_creatures(opposing_player)
-	_check_for_winner()
-	_update_ui()
-
-func _calculate_attack_power(player: Dictionary, creature: Dictionary) -> int:
-	var card: CardData = creature["card"]
-	var power = card.attack + int(creature.get("bonus_attack", 0))
-	var location: CardData = player["location"]
-	if location and location.element == card.element:
-		power += max(1, location.location_power_bonus)
-	return max(0, power)
-
-func _cleanup_dead_creatures(player: Dictionary) -> void:
-	var field: Array[Dictionary] = player["field"]
-	for i in range(field.size() - 1, -1, -1):
-		if int(field[i]["current_hp"]) <= 0:
-			_log("%s is knocked out." % field[i]["card"].card_name)
-			_send_to_discard(player, field[i]["card"])
-			field.remove_at(i)
-
-func _send_to_discard(player: Dictionary, card: CardData) -> void:
-	if card == null:
-		return
-	(player["discard"] as Array[CardData]).append(card)
-
-func _end_turn() -> void:
-	if duel_over:
-		return
-	current_player_index = 1 - current_player_index
-	if current_player_index == 0:
-		turn_number += 1
-	_start_turn(true)
-
-func _run_ai_turn() -> void:
-	await get_tree().create_timer(0.25).timeout
-	if duel_over:
-		return
-
-	var ai = players[current_player_index]
-	var enemy = players[1 - current_player_index]
-
-	_play_first_inkable(ai)
-	await get_tree().create_timer(0.2).timeout
-
-	while _play_best_affordable_card(ai, enemy):
-		await get_tree().create_timer(0.2).timeout
-		if duel_over:
-			return
-
-	_ai_attack_phase(ai, enemy)
-	await get_tree().create_timer(0.2).timeout
-	if not duel_over:
-		_end_turn()
-
-func _play_first_inkable(player: Dictionary) -> void:
-	if bool(player["has_inked_this_turn"]):
-		return
-	var hand: Array[CardData] = player["hand"]
-	for i in range(hand.size()):
-		var card = hand[i]
-		if card.can_be_inked:
-			hand.remove_at(i)
-			(player["inkwell"] as Array[CardData]).append(card)
-			player["has_inked_this_turn"] = true
-			player["available_ink"] = int(player["available_ink"]) + 1
-			_log("%s inks %s." % [player["name"], card.card_name])
-			_update_ui()
-			return
-
-func _play_best_affordable_card(player: Dictionary, opponent: Dictionary) -> bool:
-	var hand: Array[CardData] = player["hand"]
-	var playable_index := -1
-	var highest_cost := -1
-
-	for i in range(hand.size()):
-		var card = hand[i]
-		if card.energy_cost > int(player["available_ink"]):
-			continue
-		if card.card_type == CardData.CardType.CHARACTER and (player["field"] as Array).size() >= MAX_FIELD_SIZE:
-			continue
-		if card.energy_cost > highest_cost:
-			highest_cost = card.energy_cost
-			playable_index = i
-
-	if playable_index == -1:
-		return false
-
-	hand_selector.select(playable_index)
-	_play_selected_card(player, opponent)
-	return true
-
-func _ai_attack_phase(ai: Dictionary, enemy: Dictionary) -> void:
-	var field: Array[Dictionary] = ai["field"]
-	for i in range(field.size()):
-		if duel_over:
-			return
-		if not bool(field[i].get("can_attack", false)):
-			continue
-		attacker_selector.select(i)
-		if (enemy["field"] as Array).is_empty():
-			target_selector.select(0)
-			_attack_selected(ai, enemy)
-			continue
-		var weakest_idx := _find_weakest_enemy(enemy)
-		target_selector.select(weakest_idx + 1)
-		_attack_selected(ai, enemy)
-
-func _find_weakest_enemy(player: Dictionary) -> int:
-	var field: Array[Dictionary] = player["field"]
-	var lowest_hp := 99999
-	var lowest_idx := 0
-	for i in range(field.size()):
-		var hp = int(field[i]["current_hp"])
-		if hp < lowest_hp:
-			lowest_hp = hp
-			lowest_idx = i
-	return lowest_idx
-
-func _check_for_winner() -> void:
-	if duel_over:
-		return
-	for player in players:
-		if int(player["life"]) <= 0:
-			duel_over = true
-			var loser_index = players.find(player)
-			var winner_index = 1 - loser_index
-			var winner = players[winner_index]
-			var is_player_win = (winner_index == 0)
-			_log("%s wins the duel!" % winner["name"])
-			duel_finished.emit(str(winner["name"]), str(player["name"]), is_player_win)
-			_update_ui()
-			return
-
-func _is_ai_turn() -> bool:
-	return bool(players[current_player_index]["is_ai"])
+func _side(index: int) -> DuelEngine.Side:
+	return engine.sides[index]
 
 func _update_ui() -> void:
-	var active = players[current_player_index]
-	var waiting = players[1 - current_player_index]
+	if engine == null or engine.sides.size() < 2:
+		return
+	var active_side := _side(engine.active)
+	turn_label.text = "Turn %d" % engine.turn_number
+	phase_label.text = "Duel over" if engine.over else "%s's turn" % active_side.name
 
-	turn_label.text = "Turn %d" % turn_number
-	phase_label.text = "%s turn" % active["name"]
+	player_summary.text = _build_player_summary(PLAYER)
+	opponent_summary.text = _build_player_summary(OPPONENT)
 
-	var human = players[0]
-	var ai = players[1]
-	player_summary.text = _build_player_summary(human)
-	opponent_summary.text = _build_player_summary(ai)
-
+	var human := _side(PLAYER)
+	var previous_hand := hand_selector.selected
 	hand_selector.clear()
-	var hand: Array[CardData] = active["hand"]
-	for i in range(hand.size()):
-		var card = hand[i]
-		hand_selector.add_item("%d) %s [%s] C%d" % [i + 1, card.card_name, card.get_type_name(), card.energy_cost])
+	for i in range(human.hand.size()):
+		var card: CardData = human.hand[i]
+		hand_selector.add_item("%d) %s [%s] C%d" % [i + 1, card.card_name, card.get_type_name(), engine.cost_of(PLAYER, card)])
 	if hand_selector.item_count > 0:
-		hand_selector.select(0)
+		hand_selector.select(clampi(previous_hand, 0, hand_selector.item_count - 1))
 
 	attacker_selector.clear()
-	var field: Array[Dictionary] = active["field"]
-	for i in range(field.size()):
-		var creature: Dictionary = field[i]
-		var card: CardData = creature["card"]
-		var can_attack = "Ready" if bool(creature.get("can_attack", false)) else "Resting"
-		attacker_selector.add_item("%d) %s %dHP (%s)" % [i + 1, card.card_name, int(creature["current_hp"]), can_attack])
+	_attacker_uids.clear()
+	for u in human.field:
+		var state: String = "Ready" if u.can_attack and engine.active == PLAYER else ("Paralyzed" if u.paralyzed else "Resting")
+		attacker_selector.add_item("%s %d/%d (%s)" % [u.display_name(), engine.attack_of(u), u.hp(), state])
+		_attacker_uids.append(u.uid)
 	if attacker_selector.item_count > 0:
 		attacker_selector.select(0)
 
 	target_selector.clear()
-	target_selector.add_item("Opponent Core")
-	var enemy_field: Array[Dictionary] = waiting["field"]
-	for i in range(enemy_field.size()):
-		var enemy_creature: Dictionary = enemy_field[i]
-		var enemy_card: CardData = enemy_creature["card"]
-		target_selector.add_item("%d) %s %dHP" % [i + 1, enemy_card.card_name, int(enemy_creature["current_hp"])])
-	target_selector.select(0)
+	_target_uids.clear()
+	var taunts := engine.taunt_units(OPPONENT)
+	if taunts.is_empty():
+		target_selector.add_item("Enemy hero (%d life)" % _side(OPPONENT).life)
+		_target_uids.append(DuelEngine.HERO)
+	for u in _side(OPPONENT).field:
+		if not taunts.is_empty() and not u.has("Taunt"):
+			continue
+		target_selector.add_item("%s %d/%d DEF %d%s" % [u.display_name(), engine.attack_of(u), u.hp(), u.defense(), " (Taunt)" if u.has("Taunt") else ""])
+		_target_uids.append(u.uid)
+	if target_selector.item_count > 0:
+		target_selector.select(0)
 
-	var allow_input = not duel_over and not _is_ai_turn()
-	play_ink_button.disabled = not allow_input
+	var allow_input := _player_can_act()
 	play_card_button.disabled = not allow_input
 	attack_button.disabled = not allow_input
 	end_turn_button.disabled = not allow_input
+	hand_selector.disabled = _choosing
+	attacker_selector.disabled = _choosing
+	target_selector.disabled = _choosing
 
-	if players.size() >= 1:
-		var human_player = players[0]
-		var deck_count = (human_player["deck"] as Array).size()
-		var discard_count = (human_player["discard"] as Array).size()
-		player_deck_count_label.text = str(deck_count)
-		player_discard_count_label.text = str(discard_count)
-		_update_stack_visual(deck_count, deck_stack_front, deck_stack_mid, deck_stack_back)
-		_update_stack_visual(discard_count, discard_stack_front, discard_stack_mid, discard_stack_back)
-		_refresh_hand_preview(human_player, allow_input and current_player_index == 0)
+	var deck_count := human.deck.size()
+	var discard_count := human.discard.size()
+	player_deck_count_label.text = str(deck_count)
+	player_discard_count_label.text = str(discard_count)
+	_update_stack_visual(deck_count, deck_stack_front, deck_stack_mid, deck_stack_back)
+	_update_stack_visual(discard_count, discard_stack_front, discard_stack_mid, discard_stack_back)
+	_refresh_hand_preview(human, allow_input)
 
-func _build_player_summary(player: Dictionary) -> String:
-	var location_text = "None"
-	var location: CardData = player["location"]
-	if location:
-		location_text = "%s (%s +%d)" % [location.card_name, location.get_element_name(), max(1, location.location_power_bonus)]
-	return "%s\nLife: %d\nDeck: %d  Hand: %d  Discard: %d\nInk: %d/%d\nField: %d/%d\nLocation: %s" % [
-		player["name"],
-		int(player["life"]),
-		(player["deck"] as Array).size(),
-		(player["hand"] as Array).size(),
-		(player["discard"] as Array).size(),
-		int(player["available_ink"]),
-		(player["inkwell"] as Array).size(),
-		(player["field"] as Array).size(),
-		MAX_FIELD_SIZE,
-		location_text
-	]
+func _build_player_summary(index: int) -> String:
+	var side := _side(index)
+	var lines: Array[String] = []
+	lines.append("%s%s" % [side.name, "  (your turn)" if engine.active == index and not engine.over else ""])
+	lines.append("Life: %d    Energy: %d/%d" % [side.life, side.energy, side.max_energy])
+	lines.append("Deck: %d  Hand: %d  Discard: %d" % [side.deck.size(), side.hand.size(), side.discard.size()])
+	if side.spell_discount > 0:
+		lines.append("Next spell costs %d less" % side.spell_discount)
+	if side.location:
+		lines.append("Location: %s" % side.location.card_name)
+	lines.append("Board (%d/%d):" % [side.field.size(), DuelEngine.MAX_FIELD_SIZE])
+	if side.field.is_empty():
+		lines.append("  (empty)")
+	for u in side.field:
+		lines.append("  %s" % engine.describe_unit(u))
+	return "\n".join(lines)
 
-func _refresh_hand_preview(player: Dictionary, can_interact: bool) -> void:
+func _refresh_hand_preview(side: DuelEngine.Side, can_interact: bool) -> void:
 	for child in hand_preview_container.get_children():
 		child.queue_free()
 
-	var hand: Array[CardData] = player["hand"]
-	if hand.is_empty():
+	if side.hand.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "No cards in hand"
 		empty_label.add_theme_color_override("font_color", Color(0.7, 0.7, 0.78, 1.0))
 		hand_preview_container.add_child(empty_label)
 		return
 
-	for i in range(hand.size()):
-		var card = hand[i]
+	for i in range(side.hand.size()):
+		var card: CardData = side.hand[i]
 		var card_button := Button.new()
 		card_button.custom_minimum_size = Vector2(170, 78)
 		card_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		card_button.text = "%s\n%s %s • C%d" % [
-			card.card_name,
-			card.get_element_name(),
-			card.get_type_name(),
-			card.energy_cost
-		]
+		var stats := ""
+		if card.card_type == CardData.CardType.CHARACTER:
+			stats = " • %d/%d DEF %d" % [card.attack, card.hp, card.defense]
+		card_button.text = "%s\n%s • C%d%s" % [card.card_name, card.get_type_name(), engine.cost_of(PLAYER, card), stats]
+		card_button.tooltip_text = card.description
 		card_button.disabled = not can_interact
 		card_button.pressed.connect(_on_hand_preview_pressed.bind(i))
 		hand_preview_container.add_child(card_button)
 
 func _on_hand_preview_pressed(hand_index: int) -> void:
-	if duel_over or _is_ai_turn():
+	if not _player_can_act():
 		return
 	if hand_index < 0 or hand_index >= hand_selector.item_count:
 		return
 	hand_selector.select(hand_index)
+	_log("%s: %s" % [_side(PLAYER).hand[hand_index].card_name, _side(PLAYER).hand[hand_index].description])
 
 func _update_stack_visual(count: int, front: CanvasItem, mid: CanvasItem, back: CanvasItem) -> void:
 	front.visible = count > 0

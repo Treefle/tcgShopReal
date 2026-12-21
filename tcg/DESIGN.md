@@ -5,7 +5,7 @@ Central design reference for the Godot TCG shop sim. Build from this document. U
 ## 1. Current state (as of this document)
 
 - Shop, shelves, booster packs, store clock, and daily report exist (see `STORE_SYSTEM.md`).
-- **No dueling code exists.** Dueling is a placeholder for now.
+- **Duel rules engine exists** (`scripts/duel/`, §40). The duel screen is still the plain text-and-dropdown layout.
 - Card is a flat quad (0.064 × 0.089 m, already real-size) textured from a SubViewport render of a 2D card UI. Hover scales the whole card up. This is being replaced.
 - `CardData` has: name, id, description, type, rarity, HP/ATK/DEF/energy cost, art, colors, price, set name/number, foil. No condition or grade fields yet.
 - Shelves are built from boxes plus `ShelfSlot3D` areas. No stands yet.
@@ -114,7 +114,7 @@ Reference: a **local card shop**. Small and busy: display cases, bins, a counter
 - Opponent: AI.
 - Decks: built from the player's shop collection.
 - Card rules keep HP / ATK / DEF / energy cost as fields.
-- Not built yet. Design only.
+- Rules engine built (§40). The angled table view and real card visuals aren't built yet.
 
 ## 10. Build order
 
@@ -470,8 +470,8 @@ Trigger multipliers: On play × 1, When this dies × 1, On attack × 1.5, At end
 
 Still open:
 - `card_data_generated.json` is an older generated set of 200 cards that reuses ids 013–212 with different names. Running the importer could bring back cards that were deleted or combined.
-- The element field and the elemental triangle in `DUEL_RULES.md` aren't used by any card. `DUEL_RULES.md` (20 life, ink) is older than §17.
-- The duel code (`duel_scene.gd`) is the old placeholder and doesn't use keywords, triggers, DEF, equipment or death triggers yet.
+- The element field and the elemental triangle in `DUEL_RULES.md` aren't used by any card, and the duel no longer uses them (§40). `DUEL_RULES.md` (20 life, ink) is older than §17 and is marked superseded.
+- Done: the duel code now follows §17–§21 and these decisions (§40).
 
 ### 39.7 Combine pass (Dec 20, 2026)
 - 47 names had more than one card (3 more were energy cards, removed in §39.6). Each is now one card: 213 → 131 cards (114 characters before, now 72; spells 60 → 37; items 26 → 22).
@@ -480,3 +480,46 @@ Still open:
 - Two over-budget 1-cost pingers (Rift Breaker 154, Wind Walker 110) were folded into other versions. Three remain (039, 103, 161).
 - The art files of removed versions are left in `resources/card_art` and are no longer used by any card.
 - The full list of what each combined card kept is in `CARD_BALANCE.md`.
+
+## 40. Duel rules as built (Dec 21, 2026; not run in Godot)
+
+The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
+
+**Files**
+- `scripts/duel/card_rules.gd` (`CardRules`): reads card text into keywords and "Trigger: Effect" abilities.
+- `scripts/duel/duel_engine.gd` (`DuelEngine`): the rules and the AI, with no scene dependencies.
+- `scripts/duel_scene.gd`: shows the duel, asks the player for targets, runs the AI turn. The Play Ink button is gone.
+- `tools/test_duel_engine.gd`: headless rule checks plus 200 AI-vs-AI games. From the `tcg` folder: `godot --headless --path . --import` once, then `godot --headless --path . -s tools/test_duel_engine.gd`.
+- `tools/check_duel_text.py`: checks every card's text is something the engine runs.
+
+### 40.1 Rules followed
+- 30 hero life, energy +1 per turn with no maximum, no hand limit, 7 board slots, 30-card deck, opening hand of 5, draw 1 a turn (§17, §19).
+- The attacker picks the target and the defender strikes back. Combat damage = max(0, ATK − DEF). Spell and effect damage ignores DEF (§39.6 #3).
+- Taunt, Haste, Ward, Lifelink and Fortify (+1 DEF at the start of your turns, cap +10) (§20, §23).
+- All six triggers and every allowed effect in §21. Death triggers resolve after the card is in the discard pile, so Phoenix King can return itself.
+- Spells and items are one-time. Equipment bonuses stay until the character leaves play. Locations stay in play (§39.6 #1, #5).
+- Paralyze and damage on one card hit the same target (§39.6 #4).
+- Ink, the inkwell and the elemental triangle are gone, since §17 replaced them. Any old energy card in a deck is skipped.
+
+### 40.2 Calls made where the doc doesn't say
+1. Energy refills each turn to your turn count (Hearthstone-style, §9). Unspent energy doesn't carry over.
+2. Turns alternate. §17 says simultaneous but not how it works (see §40.3).
+3. The player goes first and also draws on the first turn. The second player gets nothing extra.
+4. Each character attacks once per turn. A paralyzed character still strikes back and still counts as Taunt.
+5. Ward blocks the first damage from any source, or the first paralyze from the opponent. A buff from its own side doesn't use it up, and neither does 0 damage after DEF. When Ward blocks part of a card, it blocks that card's other effects on the same character too (Frostbolt's damage and paralyze both).
+6. Lifelink counts strike-back damage and damage to the hero.
+7. "Target character" and "a character" can be any character on either side. On one card, every "target character" effect shares one target, and every "Give a character" effect shares one character (Cleric Mace gives +2/+3 and Ward to the same one). A card with both makes two picks (Elf Bow buffs yours and hits theirs).
+8. A character's On play resolves before the opponent's "Whenever an opponent's character enters" triggers. Tokens count as entering.
+9. Tokens are 1/1 with no text and don't go to the discard pile.
+10. "Reduce the cost of your next spell" works on spell cards only (not items), stacks, and is used up by the next spell.
+11. "Draw a card if you control a character" counts the character that's playing it.
+12. When a temporary +HP ends, the character drops to at least 1 HP and isn't knocked out by it.
+13. An empty deck deals 1 fatigue damage per missed draw (kept from the old code).
+14. Both heroes reaching 0 at once is a draw.
+15. Locations: one per side, a new one replaces the old, and `location_power_bonus` adds ATK to your characters. No location cards exist yet.
+16. Picks during a death trigger or a reaction are automatic (the highest-cost card from the discard pile). The player picks targets and the returned card when they play a card or attack.
+17. Decks keep the old limit of 2 copies per card.
+
+### 40.3 Open
+- Simultaneous turns (§17) aren't built. It needs a decision on how they work with "at end of turn", Haste and Paralyze.
+- Not run in Godot yet. The scripts were syntax-checked with gdtoolkit only.

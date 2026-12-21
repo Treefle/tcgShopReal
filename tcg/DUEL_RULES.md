@@ -1,3 +1,5 @@
+> **Superseded.** These are the old placeholder rules (20 life, ink, elements). The duel now follows `DESIGN.md` §17–§21, §39.6 and §40.
+
 # Duel Rules (Creature-First TCG)
 
 This ruleset is designed to be **easy to execute** but **strategically deep**, with most cards as creatures and a clean elemental triangle.

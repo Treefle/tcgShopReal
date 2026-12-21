@@ -300,10 +300,6 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PlayInkButton" type="Button" parent="Margin/VBox/ActionsRow"]
-layout_mode = 2
-text = "Play Ink"
-
 [node name="PlayCardButton" type="Button" parent="Margin/VBox/ActionsRow"]
 layout_mode = 2
 text = "Play Card"
