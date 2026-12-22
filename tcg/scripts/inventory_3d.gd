@@ -14,7 +14,7 @@ var card_pool: Array[CardData] = []
 
 const PRODUCT_BOOSTER_PACK_ID := "product_booster_pack"
 const PRODUCT_BOOSTER_BOX_ID := "product_booster_box"
-const BOOSTER_BOX_PACK_COUNT := 10
+const BOOSTER_BOX_PACK_COUNT := 20 # DESIGN.md §25
 
 func _ready() -> void:
 	_load_cards(cards_path)
@@ -35,8 +35,10 @@ func _load_cards(directory_path: String) -> void:
 	dir.list_dir_begin()
 	var file_name = dir.get_next()
 	while file_name != "":
-		if not dir.current_is_dir() and file_name.ends_with(".tres"):
-			var card_path = directory_path + "/" + file_name
+		# Exported builds list each card as "name.tres.remap".
+		var resource_name = file_name.trim_suffix(".remap")
+		if not dir.current_is_dir() and resource_name.ends_with(".tres"):
+			var card_path = directory_path + "/" + resource_name
 			var card = load(card_path) as CardData
 			if card:
 				card_pool.append(card)
@@ -85,6 +87,9 @@ func add_card(card: CardData) -> bool:
 
 func can_add() -> bool:
 	return cards.size() < max_capacity
+
+func free_space() -> int:
+	return max_capacity - cards.size()
 
 func remaining_count() -> int:
 	return cards.size()

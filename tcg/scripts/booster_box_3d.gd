@@ -47,5 +47,5 @@ func _update_display() -> void:
 			price_label.visible = false
 
 	if info_label:
-		info_label.text = "10 Booster Packs\nRare Chances Inside"
+		info_label.text = "%d Booster Packs\nRare Chances Inside" % Inventory3D.BOOSTER_BOX_PACK_COUNT
 		info_label.visible = true

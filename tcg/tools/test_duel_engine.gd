@@ -78,7 +78,7 @@ func _engine() -> DuelEngine:
 	e.start()
 	for s in e.sides:
 		s.hand.clear()
-	(e.sides[0] as DuelEngine.Side).energy = 99
+	(e.sides[0] as DuelEngine.DuelSide).energy = 99
 	return e
 
 ## Resolves a card right away (skips planning).
@@ -87,7 +87,7 @@ func _play(e: DuelEngine, side: int, card: CardData, choices: Dictionary = {}) -
 
 ## Plans a card from hand during the planning phase.
 func _plan(e: DuelEngine, side: int, card: CardData, choices: Dictionary = {}) -> bool:
-	var s: DuelEngine.Side = e.sides[side]
+	var s: DuelEngine.DuelSide = e.sides[side]
 	s.hand.append(card)
 	s.energy = maxi(s.energy, 99)
 	return e.plan_play(side, s.hand.size() - 1, choices)
@@ -99,7 +99,7 @@ func _reveal(e: DuelEngine) -> void:
 ## Puts a character straight onto the board for a side (ready to attack).
 func _put(e: DuelEngine, side: int, card: CardData) -> DuelEngine.Unit:
 	_play(e, side, card)
-	var u: DuelEngine.Unit = (e.sides[side] as DuelEngine.Side).field.back()
+	var u: DuelEngine.Unit = (e.sides[side] as DuelEngine.DuelSide).field.back()
 	u.can_attack = true
 	return u
 
@@ -140,9 +140,9 @@ func _test_taunt() -> void:
 func _test_haste() -> void:
 	var e := _engine()
 	_play(e, 0, _card("Flame Warrior"))
-	var haste: DuelEngine.Unit = (e.sides[0] as DuelEngine.Side).field.back()
+	var haste: DuelEngine.Unit = (e.sides[0] as DuelEngine.DuelSide).field.back()
 	_play(e, 0, _vanilla(2, 2))
-	var plain: DuelEngine.Unit = (e.sides[0] as DuelEngine.Side).field.back()
+	var plain: DuelEngine.Unit = (e.sides[0] as DuelEngine.DuelSide).field.back()
 	_check(haste.can_attack, "Haste character can attack the turn it's played")
 	_check(not plain.can_attack, "a character without Haste can't attack the turn it's played")
 
@@ -163,9 +163,9 @@ func _test_ward_blocks_whole_spell() -> void:
 func _test_lifelink() -> void:
 	var e := _engine()
 	var lifelinker := _put(e, 0, _card("Cursed Soul"))
-	var life_before: int = (e.sides[0] as DuelEngine.Side).life
+	var life_before: int = (e.sides[0] as DuelEngine.DuelSide).life
 	e.resolve_attack_now(0, lifelinker.uid, DuelEngine.HERO)
-	_check((e.sides[0] as DuelEngine.Side).life == life_before + 1, "Lifelink gains life equal to damage dealt")
+	_check((e.sides[0] as DuelEngine.DuelSide).life == life_before + 1, "Lifelink gains life equal to damage dealt")
 
 func _test_fortify() -> void:
 	var e := _engine()
@@ -194,14 +194,14 @@ func _test_equipment_and_temp_buffs() -> void:
 	_check(e.attack_of(hero) == 7 and hero.hp() == 5, "equipment +3/+0 and +3/+3 until end of turn stack (%d/%d)" % [e.attack_of(hero), hero.hp()])
 	e.end_round()
 	_check(e.attack_of(hero) == 4 and hero.hp() == 2, "temporary buff ends, equipment stays (%d/%d)" % [e.attack_of(hero), hero.hp()])
-	_check((e.sides[0] as DuelEngine.Side).discard.has(_card("Sword of Fire")), "the equipment item card goes to the discard pile")
+	_check((e.sides[0] as DuelEngine.DuelSide).discard.has(_card("Sword of Fire")), "the equipment item card goes to the discard pile")
 
 func _test_death_trigger_returns_itself() -> void:
 	var e := _engine()
 	var phoenix := _put(e, 1, _card("Phoenix King"))
 	_play(e, 0, _card("Thunder Rage"), {"target": phoenix.uid})
 	_play(e, 0, _card("Arcane Missile"), {"target": phoenix.uid})
-	var side: DuelEngine.Side = e.sides[1]
+	var side: DuelEngine.DuelSide = e.sides[1]
 	_check(not e._is_on_board(phoenix), "Phoenix King is knocked out")
 	_check(side.hand.has(_card("Phoenix King")), "When this dies returns Phoenix King itself to hand")
 
@@ -209,24 +209,24 @@ func _test_enter_trigger() -> void:
 	var e := _engine()
 	_put(e, 1, _card("Pure Mirror"))
 	_play(e, 0, _vanilla(1, 1))
-	_check((e.sides[0] as DuelEngine.Side).field.is_empty(), "Pure Mirror pings an entering 1/1 to death")
+	_check((e.sides[0] as DuelEngine.DuelSide).field.is_empty(), "Pure Mirror pings an entering 1/1 to death")
 	_play(e, 0, _card("Holy Knight"))
-	var knight: DuelEngine.Unit = (e.sides[0] as DuelEngine.Side).field.back()
+	var knight: DuelEngine.Unit = (e.sides[0] as DuelEngine.DuelSide).field.back()
 	_check(knight.hp() == 2 and not knight.ward, "Ward blocks the entry ping")
 
 func _test_enemy_spell_trigger() -> void:
 	var e := _engine()
 	_put(e, 1, _card("Obsidian Oath"))
-	var before: int = (e.sides[0] as DuelEngine.Side).life
+	var before: int = (e.sides[0] as DuelEngine.DuelSide).life
 	_play(e, 0, _card("Renewal"))
-	_check((e.sides[0] as DuelEngine.Side).life == before + 2 - 1, "enemy spell trigger deals 1 to the caster's hero")
-	before = (e.sides[0] as DuelEngine.Side).life
+	_check((e.sides[0] as DuelEngine.DuelSide).life == before + 2 - 1, "enemy spell trigger deals 1 to the caster's hero")
+	before = (e.sides[0] as DuelEngine.DuelSide).life
 	_play(e, 0, _card("Soul Gem"))
-	_check((e.sides[0] as DuelEngine.Side).life == before + 1, "items don't set off the spell trigger")
+	_check((e.sides[0] as DuelEngine.DuelSide).life == before + 1, "items don't set off the spell trigger")
 
 func _test_spell_discount() -> void:
 	var e := _engine()
-	var side: DuelEngine.Side = e.sides[0]
+	var side: DuelEngine.DuelSide = e.sides[0]
 	_plan(e, 0, _card("Energy Boost"))
 	_check(e.cost_of(0, _card("Earthquake")) == 2, "a planned discount makes the next planned spell cost 1 less")
 	_check(e.cost_of(0, _card("Dagger of Shadow")) == 4, "items don't get the spell discount")
@@ -238,7 +238,7 @@ func _test_spell_discount() -> void:
 func _test_tokens() -> void:
 	var e := _engine()
 	_play(e, 0, _card("Portal Open"))
-	var side: DuelEngine.Side = e.sides[0]
+	var side: DuelEngine.DuelSide = e.sides[0]
 	_check(side.field.size() == 2, "Portal Open makes two tokens")
 	var token: DuelEngine.Unit = side.field[0]
 	_check(e.attack_of(token) == 1 and token.hp() == 1 and token.is_token, "tokens are 1/1")
@@ -259,8 +259,8 @@ func _test_energy_and_draw() -> void:
 	var e := DuelEngine.new()
 	e.setup(filler.duplicate(), filler.duplicate(), "A", "B", false, false, 0)
 	e.start()
-	var a: DuelEngine.Side = e.sides[0]
-	var b: DuelEngine.Side = e.sides[1]
+	var a: DuelEngine.DuelSide = e.sides[0]
+	var b: DuelEngine.DuelSide = e.sides[1]
 	_check(a.life == 30 and b.life == 30, "heroes start at 30 life")
 	_check(a.hand.size() == 6 and b.hand.size() == 6, "opening hand of 5, plus each side's turn 1 draw")
 	_check(a.energy == 1 and b.energy == 1, "turn 1 has 1 energy for both sides")
@@ -269,7 +269,7 @@ func _test_energy_and_draw() -> void:
 
 func _test_planning_costs_and_hides() -> void:
 	var e := _engine()
-	var a: DuelEngine.Side = e.sides[0]
+	var a: DuelEngine.DuelSide = e.sides[0]
 	a.hand.append(_card("Flame Warrior"))
 	a.energy = 3
 	_check(e.plan_play(0, 0), "a 3-cost card can be planned with 3 energy")
@@ -302,7 +302,7 @@ func _test_reveal_order_and_initiative() -> void:
 func _test_revealed_taunt_redirects() -> void:
 	var e := _engine()
 	var attacker := _put(e, 0, _vanilla(3, 5))
-	var b: DuelEngine.Side = e.sides[1]
+	var b: DuelEngine.DuelSide = e.sides[1]
 	e.plan_attack(0, attacker.uid, DuelEngine.HERO)
 	_plan(e, 1, _card("Emerald Defender"))
 	_reveal(e)
@@ -316,7 +316,7 @@ func _test_attack_lost_when_target_gone() -> void:
 	e.plan_attack(0, attacker.uid, target.uid)
 	_plan(e, 0, _card("Arcane Missile"), {"target": target.uid})
 	_reveal(e)
-	_check((e.sides[1] as DuelEngine.Side).life == 30, "the attack is lost when its target died earlier in the reveal")
+	_check((e.sides[1] as DuelEngine.DuelSide).life == 30, "the attack is lost when its target died earlier in the reveal")
 	_check(attacker.hp() == 5, "the attacker takes no damage from a lost attack")
 
 func _test_planned_haste_attack() -> void:
@@ -326,11 +326,11 @@ func _test_planned_haste_attack() -> void:
 	_check(uids.size() == 1, "a planned Haste character can be given an attack")
 	_check(e.plan_attack(0, int(uids[0]), DuelEngine.HERO), "planning the Haste attack works")
 	_reveal(e)
-	_check((e.sides[1] as DuelEngine.Side).life == 26, "the Haste character enters and attacks the same reveal")
+	_check((e.sides[1] as DuelEngine.DuelSide).life == 26, "the Haste character enters and attacks the same reveal")
 
 func _test_clear_plan() -> void:
 	var e := _engine()
-	var a: DuelEngine.Side = e.sides[0]
+	var a: DuelEngine.DuelSide = e.sides[0]
 	a.hand.append(_card("Energy Boost"))
 	a.hand.append(_card("Tornado"))
 	a.energy = 2

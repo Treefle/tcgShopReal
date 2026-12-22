@@ -40,17 +40,15 @@ func record_cards_collected(cards: Array[CardData]) -> void:
 	for card in cards:
 		record_card_collected(card)
 
-## Record booster pack opening
-func record_booster_opened(card_count: int = 10) -> void:
+## Record booster pack opening. The cards are counted by record_cards_collected()
+## when the player collects them, so they must not be added here too.
+func record_booster_opened() -> void:
 	total_boosters_opened += 1
-	total_cards_collected += card_count
 	stats_changed.emit()
 
-## Record booster box opening
-func record_box_opened(pack_count: int = 10) -> void:
+## Record booster box opening. Its packs are counted as each one is opened.
+func record_box_opened() -> void:
 	total_boxes_opened += 1
-	total_boosters_opened += pack_count
-	total_cards_collected += (pack_count * 10)
 	stats_changed.emit()
 
 ## Record duel result

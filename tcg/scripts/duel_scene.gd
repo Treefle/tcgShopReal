@@ -364,7 +364,7 @@ func _close_duel() -> void:
 
 # --- UI --------------------------------------------------------------------
 
-func _side(index: int) -> DuelEngine.Side:
+func _side(index: int) -> DuelEngine.DuelSide:
 	return engine.sides[index]
 
 func _update_ui() -> void:
@@ -488,7 +488,7 @@ func _describe_plan_entry(entry: Dictionary) -> String:
 		target_name = target.display_name() if target else "a character that's gone"
 	return "%s attacks %s" % [attacker_name, target_name]
 
-func _refresh_hand_preview(side: DuelEngine.Side, can_interact: bool) -> void:
+func _refresh_hand_preview(side: DuelEngine.DuelSide, can_interact: bool) -> void:
 	for child in hand_preview_container.get_children():
 		child.queue_free()
 

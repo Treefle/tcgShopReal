@@ -87,8 +87,6 @@ var store_has_been_open := false  # Track if store was ever opened
 var ui_initialized := false
 var frame_counter := 0
 
-const BOOSTER_BOX_PACK_COUNT := 10
-
 func _ready() -> void:
 	print("CardShop3D _ready starting")
 	
@@ -773,9 +771,15 @@ func _try_open_inventory_product() -> void:
 
 	if inventory.is_booster_box(product):
 		open_cooldown_left = open_box_cooldown
-		# Simulate opening a box and getting 10 packs
+		# The packs the player doesn't open go back to inventory, so they must fit.
+		if inventory.free_space() < Inventory3D.BOOSTER_BOX_PACK_COUNT - 1:
+			inventory.add_card(product)
+			_show_toast("Not enough inventory space to open a booster box")
+			is_opening_product = false
+			return
+
 		opened_box_packs.clear()
-		for i in range(10):
+		for i in range(Inventory3D.BOOSTER_BOX_PACK_COUNT):
 			var pack: CardData = CardData.new()
 			pack.card_name = "Booster Pack #%d" % (i + 1)
 			pack.card_id = "booster_pack_%d" % i
@@ -795,7 +799,7 @@ func _try_open_inventory_product() -> void:
 	if inventory.is_booster_pack(product):
 		open_cooldown_left = open_pack_cooldown
 		var pulled_cards = booster_pack_system.open_pack()
-		GameStats.record_booster_opened(pulled_cards.size())
+		GameStats.record_booster_opened()
 		# Show cards in the pack opening UI instead of immediately adding to inventory
 		_show_pack_opening_interface(pulled_cards)
 		print("Opened Booster Pack: showing %d cards." % pulled_cards.size())
@@ -811,8 +815,10 @@ func _open_selected_pack() -> void:
 		return
 
 	open_cooldown_left = open_pack_cooldown
+	var unopened_packs := inventory.add_booster_pack_products(opened_box_packs.size() - 1)
+	_show_toast("%d unopened packs added to inventory" % unopened_packs)
 	var pulled_cards = booster_pack_system.open_pack()
-	GameStats.record_booster_opened(pulled_cards.size())
+	GameStats.record_booster_opened()
 	# Show cards in the pack opening UI
 	_show_pack_opening_interface(pulled_cards)
 	print("Opened Pack #%d: showing %d cards." % [selected_pack_index + 1, pulled_cards.size()])
@@ -1041,7 +1047,7 @@ func _get_celebration_color(rank: int) -> Color:
 
 func _trigger_box_open_celebration(added_packs: int) -> void:
 	var subtitle := "Cracked open a booster box! %d packs added." % added_packs
-	if added_packs < BOOSTER_BOX_PACK_COUNT:
+	if added_packs < Inventory3D.BOOSTER_BOX_PACK_COUNT:
 		subtitle += " Inventory is full, so some packs could not fit."
 	_show_celebration_banner("📦 BOX BREAK! 📦", subtitle, Color(0.4, 0.7, 1.0, 1.0), 3)
 

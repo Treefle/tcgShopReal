@@ -42,8 +42,10 @@ func load_cards_from_directory(directory_path: String) -> void:
 	var file_name = dir.get_next()
 	
 	while file_name != "":
-		if not dir.current_is_dir() and file_name.ends_with(".tres"):
-			var card_path = directory_path + "/" + file_name
+		# Exported builds list each card as "name.tres.remap".
+		var resource_name = file_name.trim_suffix(".remap")
+		if not dir.current_is_dir() and resource_name.ends_with(".tres"):
+			var card_path = directory_path + "/" + resource_name
 			var card = load(card_path) as CardData
 			if card:
 				add_card_to_pool(card)

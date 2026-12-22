@@ -72,7 +72,7 @@ Edit `GameStateManager.gd` to change when customers stop spawning:
 | Key | Action | Effect |
 |-----|--------|--------|
 | **O** | `toggle_store` | Opens/closes the store |
-| **E** | `end_day` (optional) | Manually trigger end of day for testing |
+| **F10** | `end_day` (optional) | Manually trigger end of day for testing |
 | **B** | Build Mode | Toggle building mode (existing) |
 | **Left Click** | Scan Card | Scan a card (existing) |
 | **Right Click** | Checkout | Checkout with card (existing) |

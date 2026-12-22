@@ -59,10 +59,10 @@ end_day={
 "ctrl_pressed": false,
 "meta_pressed": false,
 "pressed": false,
-"keycode": 69,
+"keycode": 4194341,
 "physical_keycode": 0,
-"key_label": 69,
-"unicode": 101,
+"key_label": 0,
+"unicode": 0,
 "location": 0,
 "echo": false,
 "script": null

@@ -29,6 +29,3 @@ outline_render_priority = 0
 modulate = Color(0.1326, 0.51, 0.1326, 1)
 text = "$0"
 font_size = 24
-
-[node name="CardViewport" type="SubViewport" parent="." unique_id=527663314]
-transparent_bg = true

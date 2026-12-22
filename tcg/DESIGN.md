@@ -481,7 +481,7 @@ Still open:
 - The art files of removed versions are left in `resources/card_art` and are no longer used by any card.
 - The full list of what each combined card kept is in `CARD_BALANCE.md`.
 
-## 40. Duel rules as built (Dec 21, 2026; not run in Godot)
+## 40. Duel rules as built (Dec 21, 2026; rule checks pass in Godot 4.8, not playtested)
 
 The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 

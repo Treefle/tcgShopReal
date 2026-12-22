@@ -63,7 +63,8 @@ class Unit:
 	func display_name() -> String:
 		return card.card_name if card else "Token"
 
-class Side:
+# Not called Side: that is a built-in Godot enum, and the clash stops this script compiling.
+class DuelSide:
 	var index := 0
 	var name := ""
 	var is_ai := false
@@ -108,8 +109,8 @@ func setup(deck_a: Array[CardData], deck_b: Array[CardData], name_a: String, nam
 	winner = -1
 	_next_uid = 1
 
-func _make_side(index: int, side_name: String, is_ai: bool, deck: Array[CardData]) -> Side:
-	var side := Side.new()
+func _make_side(index: int, side_name: String, is_ai: bool, deck: Array[CardData]) -> DuelSide:
+	var side := DuelSide.new()
 	side.index = index
 	side.name = side_name
 	side.is_ai = is_ai
@@ -141,9 +142,9 @@ func _begin_round() -> void:
 		return
 	turn_number += 1
 	phase = Phase.PLAN
-	_log("=== Turn %d. Plan in secret, then lock in to reveal. %s resolves first." % [turn_number, (sides[initiative] as Side).name])
+	_log("=== Turn %d. Plan in secret, then lock in to reveal. %s resolves first." % [turn_number, (sides[initiative] as DuelSide).name])
 	for i in _order():
-		var side: Side = sides[i]
+		var side: DuelSide = sides[i]
 		side.turns_taken += 1
 		# Energy: +1 per turn, no maximum (§17). The pool refills each turn.
 		side.max_energy = side.turns_taken
@@ -174,7 +175,7 @@ func end_round() -> void:
 		return
 	phase = Phase.RESOLVE
 	for i in _order():
-		for u in (sides[i] as Side).field.duplicate():
+		for u in (sides[i] as DuelSide).field.duplicate():
 			if _is_on_board(u) and not u.is_dead():
 				_resolve(i, CardRules.effects_for(u.card, CardRules.TRIGGER_END_OF_TURN), u, {}, {})
 	_process_deaths()
@@ -193,7 +194,7 @@ func end_round() -> void:
 	initiative = 1 - initiative
 	_begin_round()
 
-func _draw(side: Side, count: int) -> void:
+func _draw(side: DuelSide, count: int) -> void:
 	for _i in range(count):
 		if side.deck.is_empty():
 			side.life -= FATIGUE_DAMAGE
@@ -206,7 +207,7 @@ func _draw(side: Side, count: int) -> void:
 func cost_of(side_index: int, card: CardData) -> int:
 	var cost := card.energy_cost
 	if card.card_type == CardData.CardType.SPELL:
-		cost = maxi(0, cost - (sides[side_index] as Side).spell_discount)
+		cost = maxi(0, cost - (sides[side_index] as DuelSide).spell_discount)
 	return cost
 
 func _plan_closed_reason(side_index: int) -> String:
@@ -214,13 +215,13 @@ func _plan_closed_reason(side_index: int) -> String:
 		return "The duel is over."
 	if phase != Phase.PLAN:
 		return "Wait for the reveal to finish."
-	if (sides[side_index] as Side).locked:
+	if (sides[side_index] as DuelSide).locked:
 		return "You've already locked in this turn."
 	return ""
 
 func planned_character_count(side_index: int) -> int:
 	var count := 0
-	for entry in (sides[side_index] as Side).plan:
+	for entry in (sides[side_index] as DuelSide).plan:
 		if entry["type"] == "play" and (entry["card"] as CardData).card_type == CardData.CardType.CHARACTER:
 			count += 1
 	return count
@@ -230,7 +231,7 @@ func can_plan_play(side_index: int, hand_index: int) -> String:
 	var closed := _plan_closed_reason(side_index)
 	if not closed.is_empty():
 		return closed
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	if hand_index < 0 or hand_index >= side.hand.size():
 		return "Select a card in your hand first."
 	var card: CardData = side.hand[hand_index]
@@ -251,7 +252,7 @@ func plan_play(side_index: int, hand_index: int, choices: Dictionary = {}) -> bo
 	if not reason.is_empty():
 		_log_for(side_index, reason)
 		return false
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	var card: CardData = side.hand[hand_index]
 	side.energy -= cost_of(side_index, card)
 	if card.card_type == CardData.CardType.SPELL and side.spell_discount > 0:
@@ -274,19 +275,19 @@ func plan_play(side_index: int, hand_index: int, choices: Dictionary = {}) -> bo
 ## Unit ids reserved for characters planned this turn that have Haste.
 func planned_haste_uids(side_index: int) -> Array:
 	var result: Array = []
-	for entry in (sides[side_index] as Side).plan:
+	for entry in (sides[side_index] as DuelSide).plan:
 		if entry["type"] == "play" and int(entry["uid"]) > 0 and CardRules.has_keyword(entry["card"], "Haste"):
 			result.append(int(entry["uid"]))
 	return result
 
 func planned_card_for_uid(side_index: int, uid: int) -> CardData:
-	for entry in (sides[side_index] as Side).plan:
+	for entry in (sides[side_index] as DuelSide).plan:
 		if entry["type"] == "play" and int(entry["uid"]) == uid:
 			return entry["card"]
 	return null
 
 func _has_planned_attack(side_index: int, attacker_uid: int) -> bool:
-	for entry in (sides[side_index] as Side).plan:
+	for entry in (sides[side_index] as DuelSide).plan:
 		if entry["type"] == "attack" and int(entry["attacker"]) == attacker_uid:
 			return true
 	return false
@@ -327,11 +328,11 @@ func plan_attack(side_index: int, attacker_uid: int, target_uid: int, choices: D
 	if not reason.is_empty():
 		_log_for(side_index, reason)
 		return false
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	side.plan.append({"type": "attack", "attacker": attacker_uid, "target": target_uid, "choices": choices.duplicate()})
 	var attacker := unit_by_uid(attacker_uid)
 	var attacker_name: String = attacker.display_name() if attacker else planned_card_for_uid(side_index, attacker_uid).card_name
-	var target_name: String = (sides[1 - side_index] as Side).name if target_uid == HERO else unit_by_uid(target_uid).display_name()
+	var target_name: String = (sides[1 - side_index] as DuelSide).name if target_uid == HERO else unit_by_uid(target_uid).display_name()
 	_log_for(side_index, "Planned: %s attacks %s." % [attacker_name, target_name])
 	state_changed.emit()
 	return true
@@ -341,7 +342,7 @@ func plan_attack(side_index: int, attacker_uid: int, target_uid: int, choices: D
 func clear_plan(side_index: int) -> void:
 	if not _plan_closed_reason(side_index).is_empty():
 		return
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	if side.plan.is_empty():
 		return
 	side.hand.assign(side.plan_snapshot["hand"])
@@ -355,17 +356,17 @@ func clear_plan(side_index: int) -> void:
 func lock_in(side_index: int) -> void:
 	if not _plan_closed_reason(side_index).is_empty():
 		return
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	side.locked = true
 	_log("%s locks in." % side.name)
-	if (sides[0] as Side).locked and (sides[1] as Side).locked:
+	if (sides[0] as DuelSide).locked and (sides[1] as DuelSide).locked:
 		_reveal()
 	else:
 		state_changed.emit()
 
 func _interleave(kind: String) -> Array:
-	var a: Array = (sides[initiative] as Side).plan.filter(func(e): return e["type"] == kind)
-	var b: Array = (sides[1 - initiative] as Side).plan.filter(func(e): return e["type"] == kind)
+	var a: Array = (sides[initiative] as DuelSide).plan.filter(func(e): return e["type"] == kind)
+	var b: Array = (sides[1 - initiative] as DuelSide).plan.filter(func(e): return e["type"] == kind)
 	var result: Array = []
 	for i in range(maxi(a.size(), b.size())):
 		if i < a.size():
@@ -376,7 +377,7 @@ func _interleave(kind: String) -> Array:
 
 func _reveal() -> void:
 	phase = Phase.RESOLVE
-	_log("--- Reveal: plays first, then attacks. %s goes first. ---" % (sides[initiative] as Side).name)
+	_log("--- Reveal: plays first, then attacks. %s goes first. ---" % (sides[initiative] as DuelSide).name)
 	for pair in _interleave("play"):
 		if over:
 			break
@@ -392,7 +393,7 @@ func _reveal() -> void:
 	end_round()
 
 func _resolve_planned_play(side_index: int, entry: Dictionary) -> void:
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	var card: CardData = entry["card"]
 	if card.card_type == CardData.CardType.CHARACTER and side.field.size() >= MAX_FIELD_SIZE:
 		side.hand.append(card)
@@ -404,7 +405,7 @@ func _resolve_planned_attack(side_index: int, entry: Dictionary) -> void:
 	var foe_index := 1 - side_index
 	var attacker := unit_by_uid(int(entry["attacker"]))
 	if attacker == null or attacker.is_dead() or attacker.owner != side_index:
-		_log("A planned attack from %s is lost: the attacker isn't in play." % (sides[side_index] as Side).name)
+		_log("A planned attack from %s is lost: the attacker isn't in play." % (sides[side_index] as DuelSide).name)
 		return
 	if not attacker.can_attack:
 		_log("%s can't attack now, so its planned attack is lost." % attacker.display_name())
@@ -434,7 +435,7 @@ func _resolve_planned_attack(side_index: int, entry: Dictionary) -> void:
 ## Resolves a card right away, with no cost. The reveal uses this; tests call
 ## it directly. discount_counted: the spell discount was added when planned.
 func resolve_play_now(side_index: int, card: CardData, choices: Dictionary = {}, reserved_uid: int = 0, discount_counted: bool = false) -> void:
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	var context := {"card": card, "discount_counted": discount_counted}
 	match card.card_type:
 		CardData.CardType.CHARACTER:
@@ -477,11 +478,11 @@ func _summon(side_index: int, card: CardData, is_token: bool, reserved_uid: int 
 	u.base_defense = card.defense
 	u.ward = u.has("Ward")
 	u.can_attack = u.has("Haste")
-	(sides[side_index] as Side).field.append(u)
+	(sides[side_index] as DuelSide).field.append(u)
 	return u
 
 func _create_token(side_index: int, attack: int, hp: int) -> void:
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	if side.field.size() >= MAX_FIELD_SIZE:
 		_log("%s's board is full, so no token is created." % side.name)
 		return
@@ -498,7 +499,7 @@ func _create_token(side_index: int, attack: int, hp: int) -> void:
 func _fire_enter_triggers(entering: Unit) -> void:
 	if not _is_on_board(entering):
 		return
-	var foe: Side = sides[1 - entering.owner]
+	var foe: DuelSide = sides[1 - entering.owner]
 	for u in foe.field.duplicate():
 		if not _is_on_board(u) or u.is_dead() or not _is_on_board(entering) or entering.is_dead():
 			continue
@@ -507,7 +508,7 @@ func _fire_enter_triggers(entering: Unit) -> void:
 			_resolve(u.owner, effects, u, {}, {"entering": entering})
 
 func _fire_enemy_spell_triggers(caster_index: int) -> void:
-	var foe: Side = sides[1 - caster_index]
+	var foe: DuelSide = sides[1 - caster_index]
 	for u in foe.field.duplicate():
 		if _is_on_board(u) and not u.is_dead():
 			_resolve(u.owner, CardRules.effects_for(u.card, CardRules.TRIGGER_ENEMY_SPELL), u, {}, {})
@@ -517,8 +518,8 @@ func _fire_enemy_spell_triggers(caster_index: int) -> void:
 func _resolve(side_index: int, effects: Array, source: Unit, choices: Dictionary, context: Dictionary) -> void:
 	if effects.is_empty():
 		return
-	var side: Side = sides[side_index]
-	var foe: Side = sides[1 - side_index]
+	var side: DuelSide = sides[side_index]
+	var foe: DuelSide = sides[1 - side_index]
 	var needs := CardRules.choices_needed(effects)
 	var target: Unit = null
 	var ally: Unit = null
@@ -649,7 +650,7 @@ func _damage_unit(target: Unit, amount: int, source: Unit, source_name: String) 
 	_apply_lifelink(source, amount)
 	return amount
 
-func _damage_hero(side: Side, amount: int, source: Unit, source_name: String) -> void:
+func _damage_hero(side: DuelSide, amount: int, source: Unit, source_name: String) -> void:
 	if amount <= 0:
 		return
 	side.life -= amount
@@ -659,7 +660,7 @@ func _damage_hero(side: Side, amount: int, source: Unit, source_name: String) ->
 func _apply_lifelink(source: Unit, amount: int) -> void:
 	if source == null or amount <= 0 or not source.has("Lifelink"):
 		return
-	var owner: Side = sides[source.owner]
+	var owner: DuelSide = sides[source.owner]
 	owner.life += amount
 	_log("Lifelink: %s gains %d life (%d)." % [owner.name, amount, owner.life])
 
@@ -667,14 +668,14 @@ func _apply_lifelink(source: Unit, amount: int) -> void:
 
 func attack_of(u: Unit) -> int:
 	var power := u.base_attack + u.perm_attack + u.temp_attack + u.counters
-	var location: CardData = (sides[u.owner] as Side).location
+	var location: CardData = (sides[u.owner] as DuelSide).location
 	if location:
 		power += location.location_power_bonus
 	return maxi(0, power)
 
 func taunt_units(side_index: int) -> Array:
 	var result: Array = []
-	for u in (sides[side_index] as Side).field:
+	for u in (sides[side_index] as DuelSide).field:
 		if u.has("Taunt") and not u.is_dead():
 			result.append(u)
 	return result
@@ -691,7 +692,7 @@ func resolve_attack_now(side_index: int, attacker_uid: int, target_uid: int, cho
 			return false
 	var attacker := unit_by_uid(attacker_uid)
 	var foe_index := 1 - side_index
-	var foe: Side = sides[foe_index]
+	var foe: DuelSide = sides[foe_index]
 	var defender: Unit = null if target_uid == HERO else unit_by_uid(target_uid)
 	attacker.can_attack = false
 	_log("%s attacks %s." % [attacker.display_name(), foe.name if defender == null else defender.display_name()])
@@ -721,13 +722,13 @@ func _process_deaths() -> void:
 	for _guard in range(64):
 		var dead: Array = []
 		for s in _order():
-			for u in (sides[s] as Side).field:
+			for u in (sides[s] as DuelSide).field:
 				if u.is_dead():
 					dead.append(u)
 		if dead.is_empty():
 			return
 		for u in dead:
-			var owner: Side = sides[u.owner]
+			var owner: DuelSide = sides[u.owner]
 			owner.field.erase(u)
 			_log("%s is knocked out." % u.display_name())
 			# Tokens aren't cards, so they don't go to the discard pile.
@@ -742,8 +743,8 @@ func _process_deaths() -> void:
 func _check_winner() -> void:
 	if over:
 		return
-	var a_down := (sides[0] as Side).life <= 0
-	var b_down := (sides[1] as Side).life <= 0
+	var a_down := (sides[0] as DuelSide).life <= 0
+	var b_down := (sides[1] as DuelSide).life <= 0
 	if not a_down and not b_down:
 		return
 	over = true
@@ -753,7 +754,7 @@ func _check_winner() -> void:
 		_log("Both heroes fall at once. The duel is a draw.")
 	else:
 		winner = 1 if a_down else 0
-		_log("%s wins the duel!" % (sides[winner] as Side).name)
+		_log("%s wins the duel!" % (sides[winner] as DuelSide).name)
 	game_over.emit(winner)
 
 func _after_action() -> void:
@@ -767,7 +768,7 @@ func unit_by_uid(uid: int) -> Unit:
 	if uid <= 0:
 		return null
 	for s in sides:
-		for u in (s as Side).field:
+		for u in (s as DuelSide).field:
 			if u.uid == uid:
 				return u
 	return null
@@ -775,11 +776,11 @@ func unit_by_uid(uid: int) -> Unit:
 func all_units() -> Array:
 	var result: Array = []
 	for s in sides:
-		result.append_array((s as Side).field)
+		result.append_array((s as DuelSide).field)
 	return result
 
 func _is_on_board(u: Unit) -> bool:
-	return u != null and u in (sides[u.owner] as Side).field
+	return u != null and u in (sides[u.owner] as DuelSide).field
 
 func describe_unit(u: Unit) -> String:
 	var tags: Array[String] = []
@@ -810,13 +811,13 @@ func _log(message: String) -> void:
 
 ## Logs only for a side that isn't the AI, so planning stays hidden.
 func _log_for(side_index: int, message: String) -> void:
-	if not (sides[side_index] as Side).is_ai:
+	if not (sides[side_index] as DuelSide).is_ai:
 		logged.emit(message)
 
 # --- Automatic choices (AI, and choices the player wasn't asked for) -------
 
 func auto_target(side_index: int, effects: Array) -> Unit:
-	var enemies: Array = (sides[1 - side_index] as Side).field.filter(func(u): return not u.is_dead())
+	var enemies: Array = (sides[1 - side_index] as DuelSide).field.filter(func(u): return not u.is_dead())
 	if enemies.is_empty():
 		return null
 	var damage := 0
@@ -843,7 +844,7 @@ func auto_target(side_index: int, effects: Array) -> Unit:
 	return best
 
 func auto_ally(side_index: int, effects: Array, _source: Unit) -> Unit:
-	var own: Array = (sides[side_index] as Side).field.filter(func(u): return not u.is_dead())
+	var own: Array = (sides[side_index] as DuelSide).field.filter(func(u): return not u.is_dead())
 	if own.is_empty():
 		return null
 	var kinds: Array = effects.map(func(e): return e["kind"])
@@ -863,7 +864,7 @@ func auto_ally(side_index: int, effects: Array, _source: Unit) -> Unit:
 	return best
 
 func auto_discard(side_index: int) -> int:
-	var discard: Array[CardData] = (sides[side_index] as Side).discard
+	var discard: Array[CardData] = (sides[side_index] as DuelSide).discard
 	var best := -1
 	var best_score := -1.0
 	for i in range(discard.size()):
@@ -878,7 +879,7 @@ func auto_discard(side_index: int) -> int:
 func ai_plan(side_index: int) -> void:
 	if not _plan_closed_reason(side_index).is_empty():
 		return
-	var side: Side = sides[side_index]
+	var side: DuelSide = sides[side_index]
 	for _i in range(40):
 		var best_index := -1
 		var best_score := 0.0
@@ -923,7 +924,7 @@ func _ai_choices(side_index: int, card: CardData) -> Dictionary:
 	if "discard" in needs:
 		var d := auto_discard(side_index)
 		if d >= 0:
-			choices["discard_card"] = (sides[side_index] as Side).discard[d]
+			choices["discard_card"] = (sides[side_index] as DuelSide).discard[d]
 	return choices
 
 func _ai_attack_choices(side_index: int, card: CardData) -> Dictionary:
@@ -950,8 +951,8 @@ func _ai_card_score(side_index: int, card: CardData) -> float:
 	return 5.0 + cost * 2.0 if useful else 0.0
 
 func _ai_effect_useful(side_index: int, effect: Dictionary) -> bool:
-	var side: Side = sides[side_index]
-	var foe: Side = sides[1 - side_index]
+	var side: DuelSide = sides[side_index]
+	var foe: DuelSide = sides[1 - side_index]
 	match effect["kind"]:
 		CardRules.TARGET_DAMAGE, CardRules.PARALYZE:
 			return not foe.field.is_empty()
@@ -965,13 +966,13 @@ func _ai_effect_useful(side_index: int, effect: Dictionary) -> bool:
 
 func _ai_attack_target(side_index: int, attacker: Unit) -> int:
 	var foe_index := 1 - side_index
-	var foe: Side = sides[foe_index]
+	var foe: DuelSide = sides[foe_index]
 	var atk := attack_of(attacker)
 	var taunts := taunt_units(foe_index)
 	var candidates: Array = taunts if not taunts.is_empty() else foe.field
 	if taunts.is_empty():
 		var ready_attack := 0
-		for u in (sides[side_index] as Side).field:
+		for u in (sides[side_index] as DuelSide).field:
 			if u.can_attack:
 				ready_attack += attack_of(u)
 		if ready_attack >= foe.life:

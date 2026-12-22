@@ -9,15 +9,11 @@ class_name Card3D
 
 @onready var card_mesh: MeshInstance3D = $CardMesh
 @onready var price_label: Label3D = $PriceLabel
-@onready var card_viewport: SubViewport = $CardViewport
 @onready var card_body: MeshInstance3D = $CardBody
 
-const CARD_UI_SCENE := preload("res://scenes/card.tscn")
-## Face aspect of a real card: 63 / 89 of width to height, so 200 x 283 px.
-const CARD_UI_BASE_SIZE := Vector2(200, 283)
-const CARD_UI_SCALE := 4.0
+## Width / height of a real card face (63 x 89 mm).
+const FACE_ASPECT := 63.0 / 89.0
 
-var card_ui: Card = null
 var card_base_scale := Vector3.ONE
 
 ## World scale of a card object. 1.0 is the real 63 x 89 mm card. Lowered so the card
@@ -26,7 +22,6 @@ const CARD_WORLD_SCALE := 1.0
 
 func _ready() -> void:
 	scale = Vector3.ONE * CARD_WORLD_SCALE
-	_ensure_card_ui()
 	_update_material()
 	_setup_body()
 	card_base_scale = scale
@@ -52,31 +47,33 @@ func set_card_data(data: CardData) -> void:
 func get_card_data() -> CardData:
 	return card_data
 
+## The 3D face is the card art itself, filling the whole face. Text stays on the 2D
+## card UI. Don't draw a card UI in a SubViewport here: with one per shelf card, a
+## full shelf redraws 36 of them.
 func _update_material() -> void:
 	if not card_mesh:
 		return
 
 	var material := StandardMaterial3D.new()
 	var texture: Texture2D = null
+	if card_data:
+		texture = card_data.card_art if card_data.card_art else _try_load_card_art(card_data)
 
-	if card_viewport and card_ui and card_data:
-		card_ui.card_data = card_data
-		# card.gd's update_card_display() re-shows the stats row and other text, so re-hide them after every data update.
-		_apply_full_art_layout()
-		texture = card_viewport.get_texture()
-	elif card_data and card_data.card_art:
-		texture = card_data.card_art
-	elif card_data:
-		texture = _try_load_card_art(card_data)
-
+	# Part of the art that is shown. Trims the longer side so the art isn't stretched.
+	var shown := Vector2.ONE
 	if texture:
 		material.albedo_texture = texture
+		var art_aspect := float(texture.get_width()) / float(texture.get_height())
+		if art_aspect > FACE_ASPECT:
+			shown.x = FACE_ASPECT / art_aspect
+		else:
+			shown.y = art_aspect / FACE_ASPECT
 	else:
 		material.albedo_color = Color(0.95, 0.92, 0.85)
 
-	material.uv1_scale = Vector3(-1.0, -1.0, 1.0)
-	material.uv1_offset = Vector3(1.0, 1.0, 0.0)
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Negative scale turns the art the right way round on this mesh.
+	material.uv1_scale = Vector3(-shown.x, -shown.y, 1.0)
+	material.uv1_offset = Vector3((1.0 + shown.x) * 0.5, (1.0 + shown.y) * 0.5, 0.0)
 	material.roughness = 0.8
 	material.metallic = 0.0
 	card_mesh.material_override = material
@@ -100,38 +97,3 @@ func _try_load_card_art(card: CardData) -> Texture2D:
 		return texture
 
 	return null
-
-## The 3D face shows only the art, filling the whole card face. Text stays on the
-## 2D card UI (inspect panel). Hides everything except the art and stretches the face.
-func _apply_full_art_layout() -> void:
-	var panel := card_ui.get_node_or_null("CardPanel") as Control
-	if panel == null:
-		return
-	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	panel.position = Vector2.ZERO
-	panel.size = CARD_UI_BASE_SIZE
-	var vb := panel.get_node_or_null("VBoxContainer") as Control
-	if vb == null:
-		return
-	vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for child in vb.get_children():
-		if child.name != "ArtContainer":
-			child.visible = false
-	var art := vb.get_node_or_null("ArtContainer") as Control
-	if art:
-		art.custom_minimum_size = Vector2.ZERO
-		art.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-
-func _ensure_card_ui() -> void:
-	if not card_viewport:
-		return
-	if not card_ui:
-		card_ui = CARD_UI_SCENE.instantiate()
-		card_ui.position = Vector2.ZERO
-		card_ui.scale = Vector2.ONE * CARD_UI_SCALE
-		card_viewport.add_child(card_ui)
-		_apply_full_art_layout()
-	card_viewport.size = (CARD_UI_BASE_SIZE * CARD_UI_SCALE).round()
-	card_viewport.transparent_bg = true
-	card_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
