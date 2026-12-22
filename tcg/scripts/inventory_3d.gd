@@ -7,7 +7,8 @@ class_name Inventory3D
 @export var starting_booster_packs := 6
 @export var starting_booster_boxes := 2
 @export var booster_pack_price := 5
-@export var booster_box_price := 45
+## Bulk discount on a box, compared with buying its packs one by one.
+@export_range(0.0, 1.0, 0.01) var booster_box_discount := 0.05
 
 var cards: Array[CardData] = []
 var card_pool: Array[CardData] = []
@@ -160,7 +161,7 @@ func _create_booster_box_product() -> CardData:
 	product.description = "Contains %d booster packs. Open again to open packs into cards." % BOOSTER_BOX_PACK_COUNT
 	product.card_type = CardData.CardType.ITEM
 	product.rarity = CardData.Rarity.RARE
-	product.price = booster_box_price
+	product.price = roundi(booster_pack_price * BOOSTER_BOX_PACK_COUNT * (1.0 - booster_box_discount))
 	product.set_name = "Store Product"
 	product.set_number = "BX"
 	return product

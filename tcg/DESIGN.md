@@ -293,6 +293,7 @@ Resolved:
 - **"The customer was right":** shown as feedback only. No score change, no sale penalty.
 - **Cash vs. trade-up:** the customer chooses.
 - **Box wholesale cost:** set in the balance pass, not now.
+- **Box sale price:** about 5% less than its 20 packs bought singly ($95 at $5 a pack).
 - **Grading turnaround:** 1 in-game day.
 
 Open: none for this section.
