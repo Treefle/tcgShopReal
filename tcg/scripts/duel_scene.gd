@@ -461,9 +461,16 @@ func _build_player_summary(index: int) -> String:
 		lines.append("Life: %d    Energy: %d" % [side.life, side.max_energy])
 	else:
 		lines.append("Life: %d    Energy: %d/%d" % [side.life, side.energy, side.max_energy])
-	lines.append("Deck: %d  Hand: %d  Discard: %d" % [side.deck.size(), side.hand.size(), side.discard.size()])
-	if side.spell_discount > 0:
-		lines.append("Next spell costs %d less" % side.spell_discount)
+	# While the AI plans, show its hand and spell discount as they were at the
+	# start of the turn, so its hidden plan doesn't show (DESIGN.md §40.4).
+	var hand_count := side.hand.size()
+	var discount := side.spell_discount
+	if side.is_ai and engine.phase == DuelEngine.Phase.PLAN and not side.plan_snapshot.is_empty():
+		hand_count = (side.plan_snapshot["hand"] as Array).size()
+		discount = int(side.plan_snapshot["discount"])
+	lines.append("Deck: %d  Hand: %d  Discard: %d" % [side.deck.size(), hand_count, side.discard.size()])
+	if discount > 0:
+		lines.append("Next spell costs %d less" % discount)
 	if side.location:
 		lines.append("Location: %s" % side.location.card_name)
 	lines.append("Board (%d/%d):" % [side.field.size(), DuelEngine.MAX_FIELD_SIZE])

@@ -12,6 +12,7 @@ var total_boxes_opened := 0
 # Duel Stats
 var total_duels_won := 0
 var total_duels_lost := 0
+var total_duels_drawn := 0
 var cards_earned_from_duels := 0
 var total_duel_winstreak := 0
 var current_duel_streak := 0  # Can be negative for losses
@@ -65,6 +66,12 @@ func record_duel_result(player_won: bool, cards_earned: int = 0) -> void:
 		current_duel_streak = 0
 	stats_changed.emit()
 
+## Record a duel where both heroes fell at once. It isn't a win or a loss,
+## so the win streak is left as it was.
+func record_duel_draw() -> void:
+	total_duels_drawn += 1
+	stats_changed.emit()
+
 ## Record shop transaction
 func record_cash_earned(amount: int) -> void:
 	if amount > 0:
@@ -78,7 +85,7 @@ func record_cash_spent(amount: int) -> void:
 
 ## Get total duels played
 func get_total_duels_played() -> int:
-	return total_duels_won + total_duels_lost
+	return total_duels_won + total_duels_lost + total_duels_drawn
 
 ## Get duel win rate as percentage
 func get_duel_win_rate() -> float:
@@ -100,6 +107,7 @@ func get_stats_summary() -> Dictionary:
 		"total_boxes_opened": total_boxes_opened,
 		"total_duels_won": total_duels_won,
 		"total_duels_lost": total_duels_lost,
+		"total_duels_drawn": total_duels_drawn,
 		"duel_win_rate": "%.1f%%" % get_duel_win_rate(),
 		"cards_from_duels": cards_earned_from_duels,
 		"best_streak": total_duel_winstreak,
@@ -117,6 +125,7 @@ func reset_stats() -> void:
 	total_boxes_opened = 0
 	total_duels_won = 0
 	total_duels_lost = 0
+	total_duels_drawn = 0
 	cards_earned_from_duels = 0
 	total_duel_winstreak = 0
 	current_duel_streak = 0

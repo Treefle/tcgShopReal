@@ -17,6 +17,7 @@ func _initialize() -> void:
 	_test_haste()
 	_test_ward()
 	_test_ward_blocks_whole_spell()
+	_test_ward_and_buffs()
 	_test_lifelink()
 	_test_fortify()
 	_test_paralyze()
@@ -159,6 +160,15 @@ func _test_ward_blocks_whole_spell() -> void:
 	var warded := _put(e, 1, _card("Wind Spirit"))
 	_play(e, 0, _card("Frostbolt"), {"target": warded.uid})
 	_check(warded.hp() == 3 and not warded.paralyzed_pending and not warded.ward, "Ward blocks Frostbolt's damage and paralyze together")
+
+func _test_ward_and_buffs() -> void:
+	var e := _engine()
+	var mine := _put(e, 0, _card("Holy Knight"))
+	_play(e, 0, _card("Forest Fury"), {"ally": mine.uid})
+	_check(mine.ward and e.attack_of(mine) == 4, "a buff from its own side doesn't use up Ward (§40.2.5)")
+	var theirs := _put(e, 1, _card("Holy Knight"))
+	_play(e, 0, _card("Cleric Mace"), {"ally": theirs.uid})
+	_check(not theirs.ward and e.attack_of(theirs) == 1 and theirs.hp() == 2, "an enemy's buff uses up Ward and is blocked, with the rest of that card's buffs")
 
 func _test_lifelink() -> void:
 	var e := _engine()

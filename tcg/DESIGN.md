@@ -507,7 +507,7 @@ The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 2. Turns are simultaneous, played as plan, then reveal (Buddy's choice, Dec 20; see §40.4).
 3. Both sides draw at the start of every turn, the first turn included. The player has initiative on turn 1.
 4. Each character attacks once per turn. A paralyzed character still strikes back and still counts as Taunt.
-5. Ward blocks the first damage from any source, or the first paralyze from the opponent. A buff from its own side doesn't use it up, and neither does 0 damage after DEF. When Ward blocks part of a card, it blocks that card's other effects on the same character too (Frostbolt's damage and paralyze both).
+5. Ward blocks the first damage from any source, or the first paralyze from the opponent. A buff from its own side doesn't use it up, and neither does 0 damage after DEF. A buff or Ward from the other side does use it up and is blocked. When Ward blocks part of a card, it blocks that card's other effects on the same character too (Frostbolt's damage and paralyze both).
 6. Lifelink counts strike-back damage and damage to the hero.
 7. "Target character" and "a character" can be any character on either side. On one card, every "target character" effect shares one target, and every "Give a character" effect shares one character (Cleric Mace gives +2/+3 and Ward to the same one). A card with both makes two picks (Elf Bow buffs yours and hits theirs).
 8. A character's On play resolves before the opponent's "Whenever an opponent's character enters" triggers. Tokens count as entering.
@@ -516,10 +516,10 @@ The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 11. "Draw a card if you control a character" counts the character that's playing it.
 12. When a temporary +HP ends, the character drops to at least 1 HP and isn't knocked out by it.
 13. An empty deck deals 1 fatigue damage per missed draw (kept from the old code).
-14. Both heroes reaching 0 at once is a draw.
+14. Both heroes reaching 0 at once is a draw. It's saved as a draw in the shop stats, not a loss, and leaves the win streak as it was.
 15. Locations: one per side, a new one replaces the old, and `location_power_bonus` adds ATK to your characters. No location cards exist yet.
 16. Picks during a death trigger or a reaction are automatic (the highest-cost card from the discard pile). The player picks targets and the returned card when they play a card or attack.
-17. Decks keep the old limit of 2 copies per card.
+17. Decks keep the old limit of 2 copies per card. The player's deck comes only from their own collection (§9); with fewer than 30 playable cards there's no duel.
 
 ### 40.3 Open
 - Not run in Godot yet. The scripts were syntax-checked with gdtoolkit only.
@@ -527,7 +527,7 @@ The duel now follows §17–§21 and the §39.6 decisions for all 131 cards.
 ### 40.4 Simultaneous turns: plan, then reveal (Buddy, Dec 20, 2026)
 Both sides take each turn at the same time.
 1. **Start of turn (both sides):** energy refills to the turn count, each side draws 1, Fortify ticks, and characters get ready unless paralyzed.
-2. **Plan (in secret):** each side picks cards and attacks, then locks in. A planned card costs its energy right away and leaves the hand, but enters play only at the reveal. Attacks can come from ready characters or from a Haste character planned this turn. Targets can only be what's on the board now, since the other side's plans are hidden. The AI plans as soon as the turn starts, from what it can see then. Clear Plan takes everything back.
+2. **Plan (in secret):** each side picks cards and attacks, then locks in. A planned card costs its energy right away and leaves the hand, but enters play only at the reveal. Attacks can come from ready characters or from a Haste character planned this turn. Targets can only be what's on the board now, since the other side's plans are hidden. While the AI plans, its panel shows its hand size and spell discount as they were at the start of the turn. The AI plans as soon as the turn starts, from what it can see then. Clear Plan takes everything back.
 3. **Reveal:** all plays resolve first, then all attacks. Each alternates between the sides, one at a time, starting with the side that has **initiative**. The player has initiative on turn 1, and it passes to the other side every turn.
 4. **End of turn (both sides):** "At end of turn" triggers for both sides, then "until end of turn" effects end.
 

@@ -50,6 +50,7 @@ func _setup_ui() -> void:
 		["Duels", null],
 		["  Won", "duels_won_label"],
 		["  Lost", "duels_lost_label"],
+		["  Drawn", "duels_drawn_label"],
 		["  Win Rate", "win_rate_label"],
 		["  Best Streak", "best_streak_label"],
 		["  Cards Earned", "duel_cards_label"],
@@ -149,6 +150,9 @@ func _update_display() -> void:
 	
 	if stat_labels.has("duels_lost_label"):
 		stat_labels["duels_lost_label"].text = str(stats["total_duels_lost"])
+
+	if stat_labels.has("duels_drawn_label"):
+		stat_labels["duels_drawn_label"].text = str(stats["total_duels_drawn"])
 	
 	if stat_labels.has("win_rate_label"):
 		stat_labels["win_rate_label"].text = str(stats["duel_win_rate"])

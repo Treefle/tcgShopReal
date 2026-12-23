@@ -548,6 +548,18 @@ func _resolve(side_index: int, effects: Array, source: Unit, choices: Dictionary
 		if over:
 			return
 		var kind: String = effect["kind"]
+		# Ward blocks the first spell that targets the character (§20). Only
+		# its own side's buffs leave Ward alone (§40.2.5), so an enemy's "Give
+		# a character" effect uses it up and is blocked.
+		if kind in CardRules.ALLY_KINDS and _is_on_board(ally) and ally.owner != side_index:
+			if blocked.has(ally.uid):
+				_log("Ward already blocked %s for %s." % [card_name, ally.display_name()])
+				continue
+			if ally.ward:
+				ally.ward = false
+				blocked[ally.uid] = true
+				_log("%s's Ward blocks %s." % [ally.display_name(), card_name])
+				continue
 		match kind:
 			CardRules.HERO_DAMAGE:
 				_damage_hero(foe, int(effect["amount"]), source, card_name)

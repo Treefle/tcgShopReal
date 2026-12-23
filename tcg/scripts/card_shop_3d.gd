@@ -565,10 +565,12 @@ func _on_duel_finished(winner_name: String, loser_name: String, is_player_victor
 	if active_duel_customer and not active_duel_customer.is_queued_for_deletion():
 		active_duel_customer.mark_duel_complete()
 	if winner_name.is_empty():
+		# Both heroes fell at once: a draw, not a loss (DESIGN.md §40.2.14).
 		_show_toast("Duel Result: draw")
-	else:
-		_show_toast("Duel Result: %s defeated %s" % [winner_name, loser_name])
-	
+		GameStats.record_duel_draw()
+		return
+	_show_toast("Duel Result: %s defeated %s" % [winner_name, loser_name])
+
 	if is_player_victory:
 		var reward_cards = _generate_duel_victory_reward()
 		if reward_cards and not reward_cards.is_empty():
@@ -702,17 +704,8 @@ func _build_player_duel_deck() -> Array[CardData]:
 		if candidates.size() >= 30:
 			return candidates
 
-	for card in inventory.card_pool:
-		if candidates.size() >= 30:
-			break
-		if not _is_duel_playable_card(card):
-			continue
-		var count = int(copy_count.get(card.card_id, 0))
-		if count >= 2:
-			continue
-		copy_count[card.card_id] = count + 1
-		candidates.append(card)
-
+	# Decks come from the player's own collection only (DESIGN.md §9). Fewer
+	# than 30 playable cards means no duel, not a deck padded with unowned cards.
 	return candidates
 
 func _is_duel_playable_card(card: CardData) -> bool:
